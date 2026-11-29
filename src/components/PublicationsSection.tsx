@@ -1,6 +1,5 @@
 ﻿import { CollapsibleSection } from "./CollapsibleSection";
 import { ResumeRow } from "./ResumeRow";
-import { PublicationFigure, PublicationPreview } from "./PublicationVisuals";
 import { publications, personalInfo, getPublicationBreakdown } from "../data/portfolioData";
 
 export const PublicationsSection = () => (
@@ -25,10 +24,8 @@ export const PublicationsSection = () => (
           award={p.award}
           status={p.status}
           summary={p.highlightPoints}
-          preview={<PublicationPreview paperId={p.id} />}
           action={p.paperUrl && <a href={p.paperUrl} target="_blank" rel="noopener noreferrer" aria-label={`View paper on ${p.paperSource ?? "Google Scholar"}: ${p.title}`}>View paper on {p.paperSource ?? "Google Scholar"} ↗</a>}
         >
-          <PublicationFigure paperId={p.id} />
           <div className="publication-breakdown">
             {getPublicationBreakdown(p).map((item) => (
               <div key={item.label} className="publication-point">
@@ -37,6 +34,14 @@ export const PublicationsSection = () => (
               </div>
             ))}
           </div>
+          <dl className="publication-metrics">
+            {p.metrics.map((m) => (
+              <div key={m.label}>
+                <dt>{m.label}</dt>
+                <dd>{m.value}</dd>
+              </div>
+            ))}
+          </dl>
           <p className="detail-tools publication-meta">
             {p.pages && <span>Proceedings pp. {p.pages} · </span>}
             {p.tags.join(" · ")}
