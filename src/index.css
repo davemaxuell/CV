@@ -1446,8 +1446,12 @@ textarea:focus-visible {
 body { letter-spacing: 0; }
 #about .section-badge { margin-bottom: 24px; }
 .about-copy { max-width: none; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.about-copy p { font-size: 1rem; line-height: 1.7; letter-spacing: 0; }
-.about-copy p:first-child { font-size: 1.125rem; line-height: 1.65; color: var(--ink); }
+.about-copy p { font-size: 1rem; line-height: 1.7; letter-spacing: 0; max-width: 72ch; }
+.about-copy p:first-child { font-size: 1.0625rem; line-height: 1.65; color: var(--ink); }
+.about-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 72ch; font-size: 0.9375rem; line-height: 1.62; color: var(--body); }
+.about-points li { position: relative; padding-left: 15px; }
+.about-points li::before { content: "•"; position: absolute; left: 1px; top: 0; color: var(--accent); opacity: 0.85; }
+.about-points strong { font-weight: 600; color: var(--ink); }
 .resume-trigger { padding: 12px; gap: 12px; }
 .resume-logo { width: 48px; height: 48px; flex-basis: 48px; align-self: center; }
 .resume-heading { padding: 0; }
@@ -1548,7 +1552,7 @@ html { scrollbar-gutter: stable; }
 
 /* Let reviewers scan contribution, academic context, and project evidence. */
 .academic-context { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--ink); }
-.cv-navigation { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 12px; }
+.cv-navigation { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
 .cv-navigation a { padding: 6px 0; font-size: 0.875rem; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 .section-context { margin: -12px 0 24px; font-size: 0.875rem; line-height: 1.7; }
 .section-context a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }

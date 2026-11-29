@@ -37,8 +37,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .academic-portrait { float: right; width: 250px; height: 250px; margin: 0 0 20px 32px; border-radius: 3px; overflow: hidden; }
 .academic-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 56% 75%; transform: scale(1.45); transform-origin: 56% 62%; }
 .academic-email { font-size: 14px; margin-bottom: 16px; }
-.academic-bio p { margin-bottom: 16px; }
-.academic-bio strong { font-weight: 500; }
+.academic-bio p { margin-bottom: 14px; }
+.academic-bio strong { font-weight: 500; color: #202020; }
+.academic-about-points { list-style: none; margin: 0 0 16px; padding: 0; }
+.academic-about-points li { position: relative; padding-left: 15px; font-size: 15px; line-height: 1.6; }
+.academic-about-points li + li { margin-top: 6px; }
+.academic-about-points li::before { content: "•"; position: absolute; left: 1px; top: 0; color: var(--academic-accent); }
 .academic-availability { color: #626262; font-size: 14px; }
 .academic-section { margin-top: 44px; }
 .academic-section-heading { margin-bottom: 0; }
