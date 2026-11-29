@@ -1,0 +1,615 @@
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
+import { Pause, Play, RotateCcw } from "lucide-react";
+
+const DOMAIN = 2.4;
+const GRID = 34;
+
+// Complex non-convex loss surface L(theta1, theta2) with multiple local minima,
+// a central saddle ridge, sinusoidal ripples, and one distinct global minimum.
+function lossAt(x: number, y: number): number {
+  const bowl = 0.11 * (x * x + y * y);
+  const globalWell = -1.68 * Math.exp(-((x - 0.92) ** 2 + (y - 0.42) ** 2) / 0.66);
+  const localWell1 = -0.92 * Math.exp(-((x + 1.15) ** 2 + (y - 0.72) ** 2) / 0.72);
+  const localWell2 = -0.78 * Math.exp(-((x + 0.85) ** 2 + (y + 1.05) ** 2) / 0.62);
+  const localWell3 = -0.58 * Math.exp(-((x - 1.12) ** 2 + (y + 1.12) ** 2) / 0.56);
+  const centralRidge = 0.74 * Math.exp(-((x + 0.05) ** 2 + (y + 0.06) ** 2) / 0.52);
+  const ripples =
+    0.15 * Math.sin(1.65 * x) * Math.cos(1.55 * y) +
+    0.07 * Math.cos(2.35 * x - 1.75 * y);
+  return bowl + globalWell + localWell1 + localWell2 + localWell3 + centralRidge + ripples;
+}
+
+function gradAt(x: number, y: number): [number, number] {
+  const eps = 1e-4;
+  const dx = (lossAt(x + eps, y) - lossAt(x - eps, y)) / (2 * eps);
+  const dy = (lossAt(x, y + eps) - lossAt(x, y - eps)) / (2 * eps);
+  return [dx, dy];
+}
+
+function findExtremum(seedX: number, seedY: number): { x: number; y: number; z: number } {
+  let x = seedX;
+  let y = seedY;
+  for (let i = 0; i < 160; i++) {
+    const [gx, gy] = gradAt(x, y);
+    x -= 0.06 * gx;
+    y -= 0.06 * gy;
+  }
+  return { x, y, z: lossAt(x, y) };
+}
+
+const GLOBAL_MIN = findExtremum(0.92, 0.42);
+const LOCAL_MIN = findExtremum(-1.15, 0.72);
+
+// Curated starting ridges: dramatic curved descents into global min + one local-min trap.
+const START_SEEDS: ReadonlyArray<[number, number]> = [
+  [0.15, 1.88],
+  [0.35, -0.55],
+  [-1.78, -0.35],
+  [1.95, -0.58],
+  [2.05, 1.65],
+];
+
+type Vec3 = { x: number; y: number; z: number };
+
+function computeTrajectory(startX: number, startY: number, maxSteps = 120): Vec3[] {
+  const pts: Vec3[] = [];
+  let x = startX;
+  let y = startY;
+  let vx = 0;
+  let vy = 0;
+  const lr = 0.026;
+  const momentum = 0.85;
+  let settledCount = 0;
+
+  for (let i = 0; i < maxSteps; i++) {
+    pts.push({ x, y, z: lossAt(x, y) });
+    const [gx, gy] = gradAt(x, y);
+    const speed = Math.hypot(vx, vy);
+    const gradNorm = Math.hypot(gx, gy);
+    if (i > 18 && gradNorm < 0.045 && speed < 0.012) {
+      settledCount++;
+      if (settledCount >= 8) break;
+    } else {
+      settledCount = 0;
+    }
+    vx = momentum * vx - lr * gx;
+    vy = momentum * vy - lr * gy;
+    x = Math.max(-DOMAIN + 0.08, Math.min(DOMAIN - 0.08, x + vx));
+    y = Math.max(-DOMAIN + 0.08, Math.min(DOMAIN - 0.08, y + vy));
+  }
+  return pts;
+}
+
+const MESH_ZS: number[][] = [];
+let Z_MIN = Infinity;
+let Z_MAX = -Infinity;
+for (let iy = 0; iy <= GRID; iy++) {
+  const row: number[] = [];
+  const y = -DOMAIN + (2 * DOMAIN * iy) / GRID;
+  for (let ix = 0; ix <= GRID; ix++) {
+    const x = -DOMAIN + (2 * DOMAIN * ix) / GRID;
+    const z = lossAt(x, y);
+    row.push(z);
+    if (z < Z_MIN) Z_MIN = z;
+    if (z > Z_MAX) Z_MAX = z;
+  }
+  MESH_ZS.push(row);
+}
+
+function elevationRgb(t: number): [number, number, number] {
+  const c = Math.max(0, Math.min(1, t));
+  const stops: ReadonlyArray<[number, [number, number, number]]> = [
+    [0.0, [145, 55, 7]],
+    [0.24, [196, 86, 28]],
+    [0.52, [231, 165, 114]],
+    [0.78, [243, 217, 193]],
+    [1.0, [250, 243, 236]],
+  ];
+  for (let i = 0; i < stops.length - 1; i++) {
+    const [t0, rgb0] = stops[i];
+    const [t1, rgb1] = stops[i + 1];
+    if (c <= t1) {
+      const u = (c - t0) / (t1 - t0);
+      return [
+        Math.round(rgb0[0] + (rgb1[0] - rgb0[0]) * u),
+        Math.round(rgb0[1] + (rgb1[1] - rgb0[1]) * u),
+        Math.round(rgb0[2] + (rgb1[2] - rgb0[2]) * u),
+      ];
+    }
+  }
+  return stops[stops.length - 1][1];
+}
+
+export const LossLandscape3D = () => {
+  const reduced = useReducedMotion();
+  const stageRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const hudRef = useRef<HTMLSpanElement>(null);
+
+  const [playing, setPlaying] = useState(!reduced);
+
+  const playingRef = useRef(playing);
+  playingRef.current = playing;
+
+  const initialTrajectory = computeTrajectory(START_SEEDS[0][0], START_SEEDS[0][1]);
+  const stateRef = useRef({
+    yaw: -0.78,
+    pitch: 0.56,
+    dragging: false,
+    lastX: 0,
+    lastY: 0,
+    seedIdx: 0,
+    trajectory: initialTrajectory,
+    progress: reduced ? initialTrajectory.length - 1 : 0,
+    holdTimer: 0,
+    clock: 0,
+    dirty: true,
+  });
+
+  useEffect(() => {
+    setPlaying(!reduced);
+    stateRef.current.dirty = true;
+    if (reduced) {
+      stateRef.current.progress = stateRef.current.trajectory.length - 1;
+    }
+  }, [reduced]);
+
+  const handleRestart = () => {
+    const st = stateRef.current;
+    st.seedIdx = (st.seedIdx + 1) % START_SEEDS.length;
+    const [sx, sy] = START_SEEDS[st.seedIdx];
+    st.trajectory = computeTrajectory(sx, sy);
+    st.progress = 0;
+    st.holdTimer = 0;
+    st.dirty = true;
+    if (!playingRef.current) setPlaying(true);
+  };
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    const canvas = canvasRef.current;
+    if (!stage || !canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const project = (x: number, y: number, z: number, yaw: number, pitch: number) => {
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+      const cosP = Math.cos(pitch);
+      const sinP = Math.sin(pitch);
+
+      const zn = (z - (Z_MIN + Z_MAX) * 0.5) * 1.22;
+
+      const rx = x * cosY - y * sinY;
+      const ry = x * sinY + y * cosY;
+      const rz = zn;
+
+      const py3 = ry * cosP - rz * sinP;
+      const pz3 = ry * sinP + rz * cosP;
+
+      const cameraDist = 7.2;
+      const depth = cameraDist + py3;
+      const wide = width >= 620;
+      const scale = (wide ? Math.min(width * 0.68, height * 1.56) : Math.min(width * 0.88, height * 1.32)) / depth;
+      const cx = wide ? width * 0.42 : width * 0.5;
+      const cy = wide ? height * 0.58 : height * 0.67;
+
+      return {
+        sx: cx + rx * scale,
+        sy: cy - pz3 * scale,
+        depth,
+      };
+    };
+
+    const drawFrame = () => {
+      if (width <= 0 || height <= 0) return;
+      const st = stateRef.current;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      const { yaw, pitch, trajectory, clock } = st;
+
+      const projected: { sx: number; sy: number; depth: number; z: number }[][] = [];
+      for (let iy = 0; iy <= GRID; iy++) {
+        const row: { sx: number; sy: number; depth: number; z: number }[] = [];
+        const y = -DOMAIN + (2 * DOMAIN * iy) / GRID;
+        for (let ix = 0; ix <= GRID; ix++) {
+          const x = -DOMAIN + (2 * DOMAIN * ix) / GRID;
+          const z = MESH_ZS[iy][ix];
+          row.push({ ...project(x, y, z, yaw, pitch), z });
+        }
+        projected.push(row);
+      }
+
+      // Base axes frame
+      const floorZ = Z_MIN - 0.12;
+      const c00 = project(-DOMAIN, -DOMAIN, floorZ, yaw, pitch);
+      const c10 = project(DOMAIN, -DOMAIN, floorZ, yaw, pitch);
+      const c11 = project(DOMAIN, DOMAIN, floorZ, yaw, pitch);
+      const c01 = project(-DOMAIN, DOMAIN, floorZ, yaw, pitch);
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(81, 72, 63, 0.16)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(c00.sx, c00.sy);
+      ctx.lineTo(c10.sx, c10.sy);
+      ctx.lineTo(c11.sx, c11.sy);
+      ctx.lineTo(c01.sx, c01.sy);
+      ctx.closePath();
+      ctx.stroke();
+
+      ctx.fillStyle = "rgba(81, 72, 63, 0.72)";
+      ctx.font = '500 11px "Inter Display", sans-serif';
+      const labelX = project(0, -DOMAIN - 0.34, floorZ, yaw, pitch);
+      const labelY = project(-DOMAIN - 0.34, 0, floorZ, yaw, pitch);
+      ctx.textAlign = "center";
+      ctx.fillText("θ₁", labelX.sx, labelX.sy + 4);
+      ctx.fillText("θ₂", labelY.sx, labelY.sy + 4);
+      ctx.restore();
+
+      // Back-to-front shaded mesh
+      type Quad = { ix: number; iy: number; depth: number; zAvg: number; slopeShade: number };
+      const quads: Quad[] = [];
+      for (let iy = 0; iy < GRID; iy++) {
+        for (let ix = 0; ix < GRID; ix++) {
+          const p00 = projected[iy][ix];
+          const p10 = projected[iy][ix + 1];
+          const p11 = projected[iy + 1][ix + 1];
+          const p01 = projected[iy + 1][ix];
+          const depth = (p00.depth + p10.depth + p11.depth + p01.depth) * 0.25;
+          const zAvg = (p00.z + p10.z + p11.z + p01.z) * 0.25;
+          const dzx = p10.z - p00.z;
+          const dzy = p01.z - p00.z;
+          const slopeShade = Math.max(-0.18, Math.min(0.16, (-dzx * 0.9 - dzy * 0.7) * 0.75));
+          quads.push({ ix, iy, depth, zAvg, slopeShade });
+        }
+      }
+      quads.sort((a, b) => b.depth - a.depth);
+
+      const zRange = Math.max(0.001, Z_MAX - Z_MIN);
+      ctx.lineJoin = "round";
+      for (const q of quads) {
+        const p00 = projected[q.iy][q.ix];
+        const p10 = projected[q.iy][q.ix + 1];
+        const p11 = projected[q.iy + 1][q.ix + 1];
+        const p01 = projected[q.iy + 1][q.ix];
+
+        const t = (q.zAvg - Z_MIN) / zRange;
+        const [r, g, b] = elevationRgb(t);
+        const shade = 1 + q.slopeShade;
+        ctx.beginPath();
+        ctx.moveTo(p00.sx, p00.sy);
+        ctx.lineTo(p10.sx, p10.sy);
+        ctx.lineTo(p11.sx, p11.sy);
+        ctx.lineTo(p01.sx, p01.sy);
+        ctx.closePath();
+        ctx.fillStyle = `rgb(${Math.max(0, Math.min(255, Math.round(r * shade)))}, ${Math.max(0, Math.min(255, Math.round(g * shade)))}, ${Math.max(0, Math.min(255, Math.round(b * shade)))})`;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(51, 42, 36, 0.13)";
+        ctx.lineWidth = 0.65;
+        ctx.stroke();
+      }
+
+      // Prominent local minimum marker
+      const locP = project(LOCAL_MIN.x, LOCAL_MIN.y, LOCAL_MIN.z + 0.04, yaw, pitch);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(locP.sx, locP.sy, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(51, 42, 36, 0.75)";
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+      ctx.font = '500 10.5px "Inter Display", sans-serif';
+      ctx.fillStyle = "rgba(51, 42, 36, 0.8)";
+      ctx.textAlign = "center";
+      ctx.fillText("local min", locP.sx, locP.sy - 8);
+      ctx.restore();
+
+      // Current interpolated optimizer state
+      const stepIdx = Math.min(trajectory.length - 1, Math.floor(st.progress));
+      const frac = st.progress - Math.floor(st.progress);
+      const curPt = trajectory[stepIdx];
+      const nextPt = trajectory[Math.min(trajectory.length - 1, stepIdx + 1)];
+      const bx = curPt.x + (nextPt.x - curPt.x) * frac;
+      const by = curPt.y + (nextPt.y - curPt.y) * frac;
+      const bz = lossAt(bx, by);
+      const [gx, gy] = gradAt(bx, by);
+      const gradNorm = Math.hypot(gx, gy);
+
+      // Tapered glowing descent trail (soft white under-stroke + crisp ink/orange path)
+      if (stepIdx >= 1) {
+        const trailPoints: { sx: number; sy: number }[] = [];
+        for (let i = 0; i <= stepIdx; i++) {
+          const p = project(trajectory[i].x, trajectory[i].y, trajectory[i].z + 0.055, yaw, pitch);
+          trailPoints.push({ sx: p.sx, sy: p.sy });
+        }
+        const headP = project(bx, by, bz + 0.055, yaw, pitch);
+        trailPoints.push({ sx: headP.sx, sy: headP.sy });
+
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        for (let i = 0; i < trailPoints.length; i++) {
+          if (i === 0) ctx.moveTo(trailPoints[i].sx, trailPoints[i].sy);
+          else ctx.lineTo(trailPoints[i].sx, trailPoints[i].sy);
+        }
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
+        ctx.lineWidth = 4.2;
+        ctx.stroke();
+
+        for (let i = 1; i < trailPoints.length; i++) {
+          const ratio = i / trailPoints.length;
+          ctx.beginPath();
+          ctx.moveTo(trailPoints[i - 1].sx, trailPoints[i - 1].sy);
+          ctx.lineTo(trailPoints[i].sx, trailPoints[i].sy);
+          ctx.strokeStyle =
+            ratio > 0.65
+              ? `rgba(179, 71, 11, ${0.55 + 0.45 * ratio})`
+              : `rgba(51, 42, 36, ${0.35 + 0.55 * ratio})`;
+          ctx.lineWidth = 1.6 + ratio * 1.5;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Live steepest-descent tangent vector (-grad L) ahead of the rolling ball
+      const ballP = project(bx, by, bz + 0.07, yaw, pitch);
+      if (gradNorm > 0.07) {
+        const arrowLen = Math.min(0.5, gradNorm * 0.28);
+        const ax = bx - (gx / gradNorm) * arrowLen;
+        const ay = by - (gy / gradNorm) * arrowLen;
+        const az = lossAt(ax, ay) + 0.07;
+        const tipP = project(ax, ay, az, yaw, pitch);
+        const angle = Math.atan2(tipP.sy - ballP.sy, tipP.sx - ballP.sx);
+
+        ctx.save();
+        ctx.strokeStyle = "#b3470b";
+        ctx.fillStyle = "#b3470b";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(ballP.sx, ballP.sy);
+        ctx.lineTo(tipP.sx, tipP.sy);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(tipP.sx, tipP.sy);
+        ctx.lineTo(tipP.sx - 7 * Math.cos(angle - 0.5), tipP.sy - 7 * Math.sin(angle - 0.5));
+        ctx.lineTo(tipP.sx - 7 * Math.cos(angle + 0.5), tipP.sy - 7 * Math.sin(angle + 0.5));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Active optimizer ball
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(ballP.sx, ballP.sy, 9.5, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(179, 71, 11, 0.25)";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(ballP.sx, ballP.sy, 5.2, 0, Math.PI * 2);
+      ctx.fillStyle = "#332a24";
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+      ctx.restore();
+
+      // Global minimum beacon (pulsing ring + unobstructed angled leader to callout)
+      const gmP = project(GLOBAL_MIN.x, GLOBAL_MIN.y, GLOBAL_MIN.z + 0.045, yaw, pitch);
+      const pulse = (clock * 0.72) % 1;
+
+      ctx.save();
+      if (playingRef.current) {
+        ctx.beginPath();
+        ctx.arc(gmP.sx, gmP.sy, 8.5 + pulse * 16, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(179, 71, 11, ${(1 - pulse) * 0.6})`;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.arc(gmP.sx, gmP.sy, 8.5, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255, 245, 214, 0.9)";
+      ctx.fill();
+      ctx.strokeStyle = "#b3470b";
+      ctx.lineWidth = 1.7;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(gmP.sx, gmP.sy, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = "#b3470b";
+      ctx.fill();
+
+      // Compute clean unobstructed anchor in upper-right clear zone
+      const pinEl = pinRef.current;
+      const badgeW = pinEl ? pinEl.offsetWidth || 228 : 228;
+      const badgeH = pinEl ? pinEl.offsetHeight || 56 : 56;
+      const wide = width >= 620;
+      const pinX = wide ? width - badgeW - 18 : Math.round((width - badgeW) * 0.5);
+      const pinY = wide ? 18 : 10;
+
+      if (pinEl) {
+        pinEl.style.transform = `translate3d(${pinX}px, ${pinY}px, 0)`;
+      }
+
+      // Draw crisp elbow leader from Global Minimum dot directly to the callout edge
+      const targetX = wide ? pinX : pinX + badgeW * 0.5;
+      const targetY = wide ? pinY + badgeH * 0.52 : pinY + badgeH;
+
+      ctx.beginPath();
+      ctx.setLineDash([3, 3]);
+      ctx.moveTo(gmP.sx, gmP.sy - 9);
+      if (wide) {
+        const elbowX = Math.max(gmP.sx + 24, targetX - 28);
+        ctx.lineTo(elbowX, targetY);
+        ctx.lineTo(targetX, targetY);
+      } else {
+        ctx.lineTo(gmP.sx, targetY + 10);
+        ctx.lineTo(targetX, targetY);
+      }
+      ctx.strokeStyle = "rgba(179, 71, 11, 0.85)";
+      ctx.lineWidth = 1.35;
+      ctx.stroke();
+      ctx.restore();
+
+      // Update live scalar telemetry
+      if (hudRef.current) {
+        const shiftedLoss = Math.max(0, bz - GLOBAL_MIN.z);
+        const nearGlobal = Math.hypot(bx - GLOBAL_MIN.x, by - GLOBAL_MIN.y) < 0.16 && gradNorm < 0.14;
+        const stuckLocal = !nearGlobal && gradNorm < 0.12 && stepIdx > 30;
+        const status = nearGlobal ? "global min" : stuckLocal ? "local min" : "descending";
+        hudRef.current.textContent = `${status} · step ${String(stepIdx).padStart(3, "0")} · L − L* = ${shiftedLoss.toFixed(2)} · ‖∇L‖ = ${gradNorm.toFixed(2)}`;
+      }
+    };
+
+    const resize = () => {
+      const rect = stage.getBoundingClientRect();
+      width = Math.max(240, Math.round(rect.width));
+      height = Math.max(210, Math.round(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      stateRef.current.dirty = true;
+      drawFrame();
+    };
+
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(stage);
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      const st = stateRef.current;
+      const rect = stage.getBoundingClientRect();
+      const visible = rect.bottom > -40 && rect.top < window.innerHeight + 40;
+
+      if (visible && !document.hidden) {
+        if (playingRef.current) {
+          st.clock += dt;
+          if (!st.dragging) {
+            st.yaw += dt * 0.14;
+          }
+          if (st.progress < st.trajectory.length - 1) {
+            st.progress = Math.min(st.trajectory.length - 1, st.progress + dt * 16);
+          } else {
+            st.holdTimer += dt;
+            if (st.holdTimer > 1.8) {
+              st.holdTimer = 0;
+              st.seedIdx = (st.seedIdx + 1) % START_SEEDS.length;
+              const [sx, sy] = START_SEEDS[st.seedIdx];
+              st.trajectory = computeTrajectory(sx, sy);
+              st.progress = 0;
+            }
+          }
+          st.dirty = true;
+        }
+        if (st.dirty) {
+          drawFrame();
+          st.dirty = false;
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+
+    const onVisibility = () => {
+      lastTime = performance.now();
+      if (!document.hidden) {
+        stateRef.current.dirty = true;
+        drawFrame();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
+
+  return (
+    <figure className="loss-landscape" aria-label="Interactive 3D non-convex gradient descent loss surface">
+      <div className="loss-landscape-header">
+        <span className="loss-landscape-title">3D Non-Convex Loss Surface · Gradient Descent</span>
+        <span ref={hudRef} className="loss-landscape-hud" aria-live="off">
+          descending · step 000 · L − L* = 0.00 · ‖∇L‖ = 0.00
+        </span>
+      </div>
+      <div
+        ref={stageRef}
+        className="loss-landscape-stage"
+        onPointerDown={(e) => {
+          stateRef.current.dragging = true;
+          stateRef.current.lastX = e.clientX;
+          stateRef.current.lastY = e.clientY;
+          (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
+        }}
+        onPointerMove={(e) => {
+          if (!stateRef.current.dragging) return;
+          const dx = e.clientX - stateRef.current.lastX;
+          const dy = e.clientY - stateRef.current.lastY;
+          stateRef.current.lastX = e.clientX;
+          stateRef.current.lastY = e.clientY;
+          stateRef.current.yaw += dx * 0.008;
+          stateRef.current.pitch = Math.max(0.28, Math.min(1.1, stateRef.current.pitch + dy * 0.006));
+          stateRef.current.dirty = true;
+        }}
+        onPointerUp={(e) => {
+          stateRef.current.dragging = false;
+          if ((e.currentTarget as HTMLDivElement).hasPointerCapture(e.pointerId)) {
+            (e.currentTarget as HTMLDivElement).releasePointerCapture(e.pointerId);
+          }
+        }}
+        onPointerCancel={() => {
+          stateRef.current.dragging = false;
+        }}
+      >
+        <canvas ref={canvasRef} className="loss-landscape-canvas" />
+        <div ref={pinRef} className="loss-landscape-pin">
+          <span className="loss-landscape-pin-kicker">Global minimum · L*</span>
+          <span className="loss-landscape-pin-quote">
+            “I will stop learning when all AI reaches this point haha”
+          </span>
+        </div>
+      </div>
+      <figcaption className="loss-landscape-footer">
+        <span className="loss-landscape-hint">Drag to rotate 3D surface · live −∇L vector &amp; local minima</span>
+        <div className="loss-landscape-controls">
+          <button
+            type="button"
+            className="loss-landscape-btn"
+            onClick={handleRestart}
+            aria-label="Drop a new gradient descent starting point"
+          >
+            <RotateCcw size={12} aria-hidden="true" />
+            <span>New start</span>
+          </button>
+          <button
+            type="button"
+            className="loss-landscape-btn"
+            onClick={() => setPlaying((p) => !p)}
+            aria-label={playing ? "Pause gradient descent animation" : "Play gradient descent animation"}
+          >
+            {playing ? <Pause size={12} aria-hidden="true" /> : <Play size={12} aria-hidden="true" />}
+            <span>{playing ? "Pause" : "Play"}</span>
+          </button>
+        </div>
+      </figcaption>
+    </figure>
+  );
+};

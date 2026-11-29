@@ -1,4 +1,5 @@
 ﻿import { SectionBadge } from "./SectionBadge";
+import { LossLandscape3D } from "./LossLandscape3D";
 import { personalInfo } from "../data/portfolioData";
 export const AboutSection = () => (
   <section id="about" data-avatar-context="about" className="cv-section">
@@ -14,6 +15,7 @@ export const AboutSection = () => (
       </ul>
       <p className="about-note">{personalInfo.aboutNote}</p>
     </div>
+    <LossLandscape3D />
     <nav className="cv-navigation" aria-label="CV sections">
       <a href="#experience" data-avatar-context="experience">Experience</a>
       <a href="#publications" data-avatar-context="publications">Research</a>

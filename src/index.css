@@ -1453,6 +1453,127 @@ body { letter-spacing: 0; }
 .about-points li::before { content: "•"; position: absolute; left: 1px; top: 0; color: var(--accent); opacity: 0.85; }
 .about-points strong { font-weight: 600; color: var(--ink); }
 .about-copy p.about-note { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.6; font-style: italic; font-synthesis: style; color: var(--accent); }
+.loss-landscape {
+  margin: 20px 0 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.loss-landscape-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.loss-landscape-title {
+  font-family: "General Sans", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.loss-landscape-hud {
+  font-size: 0.75rem;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+.loss-landscape-stage {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  background: radial-gradient(circle at 50% 62%, #fff8f1 0%, #ffffff 74%);
+}
+.loss-landscape-stage:active {
+  cursor: grabbing;
+}
+.loss-landscape-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.loss-landscape-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  width: min(244px, calc(100% - 20px));
+  padding: 7px 11px;
+  border: 1px solid #e7d1a7;
+  border-radius: 8px;
+  background: rgba(255, 250, 238, 0.96);
+  box-shadow: 0 4px 14px rgba(51, 42, 36, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  will-change: transform;
+}
+.loss-landscape-pin-kicker {
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--accent);
+}
+.loss-landscape-pin-quote {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.loss-landscape-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  color: var(--body);
+}
+.loss-landscape-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.loss-landscape-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: background-color 180ms var(--motion-ease), color 180ms var(--motion-ease), border-color 180ms var(--motion-ease);
+}
+.loss-landscape-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+@media (max-width: 600px) {
+  .loss-landscape-stage {
+    height: 280px;
+  }
+  .loss-landscape-pin {
+    width: min(252px, calc(100% - 16px));
+  }
+}
+@media print {
+  .loss-landscape-controls,
+  .loss-landscape-hint {
+    display: none;
+  }
+}
 .resume-trigger { padding: 12px; gap: 12px; }
 .resume-logo { width: 48px; height: 48px; flex-basis: 48px; align-self: center; }
 .resume-heading { padding: 0; }

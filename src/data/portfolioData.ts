@@ -12,21 +12,16 @@ export const personalInfo = {
   linkedin: "https://www.linkedin.com/in/dave-maxuell-b39185224/",
   scholar: "https://scholar.google.com/citations?user=DpN3XPYAAAAJ&hl=en",
   cvUrl: "https://docs.google.com/document/d/1fJ1FdzzXGrje7FAMMglRCvJLzkBgA7TI/edit#heading=h.fpj7oqtimrw9",
-  aboutLead: "I'm a graduating undergraduate researcher at Busan University of Foreign Studies' Future Convergence Technology Research Institute (미래융합기술연구소, Prof. Pum-Mo Ryu; expected February 2027), where we broadly research Machine Learning and Generative AI. Previously, I also worked as a research intern at UNIST's Interactive Multimodal Machine Learning Lab (Prof. Taehwan Kim), and my work spans LLM/VLM pretraining and post-training, multimodal RAG, embodied VLA/VLN, and production AI agents.",
+  aboutLead: "I'm a graduating undergraduate researcher at Busan University of Foreign Studies' Future Convergence Technology Research Institute (미래융합기술연구소), advised by Prof. Pum-Mo Ryu, where I broadly research Machine Learning, NLP, and transformer-based AI. In my final year, I also worked as a research intern at UNIST's Interactive Multimodal Machine Learning Lab, advised by Prof. Taehwan Kim, focusing on post-training and Vision-Language Navigation models. Throughout my undergrad, my work has spanned LLM pretraining and post-training, multimodal RAG, VLA/VLN, and production AI agents.",
   aboutPoints: [
     {
       label: "Education",
-      text: "Bachelor's candidate in Robotics & Electronics at BUFS (double majors in Computer Science and Finance & Economics; GPA 4.25 / 4.50; expected Feb. 2027).",
+      text: "Bachelor's candidate in Robotics & Electronics at BUFS (double majors in Computer Science and Finance & Economics; GPA 4.25 / 4.50; expected February 2027).",
       avatarContext: "education:bufs"
     },
     {
-      label: "Research & Awards",
-      text: "3 first-author papers across HCLT and KIISE (2 Excellent Paper Awards) and Bronze Prize (3rd / 1,718) in GIBC V2 for pretraining a 46.3M-parameter LLM from scratch.",
-      avatarContext: "publications"
-    },
-    {
       label: "Scholarships",
-      text: "Granted the Global Korea Scholarship (GKS-U) in February 2022; recipient of the Busan Foreign Student Scholarship (2024).",
+      text: "Granted the Global Korea Scholarship (GKS-U) in February 2022; recipient of the Busan Foreign Student Scholarship (2024) and the Daewoong Foundation Global Scholarship Program (GSP) 2025 Scholarship.",
       avatarContext: "recognition"
     },
     {
