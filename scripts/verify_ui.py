@@ -24,17 +24,13 @@ with sync_playwright() as p:
         assert page.evaluate('document.fonts.check(\'400 16px "Inter Display"\')')
         assert page.locator('.about-copy p').first.evaluate('(e)=>getComputedStyle(e).fontFamily').startswith('"Inter Display"')
         assert 'Experimenting: Neural Architecture Search, CFPO, and Decision Models.' in page.locator('.about-points').inner_text()
-        assert 'AdamW' in page.locator('.loss-landscape-title').inner_text()
-        assert page.locator('.loss-landscape-params input[type="range"]').count() == 3
+        assert page.locator('.loss-landscape').count() == 0
         body_box = page.locator('.cv-content').bounding_box()
         if width == 1440:
             usable_width=page.evaluate('document.body.clientWidth')
             assert abs(body_box['x']-((usable_width-1240)/2+288))<1 and abs(body_box['width']-952)<1
             profile_box = page.locator('.profile-sticky').bounding_box()
             assert abs(profile_box['x'] - (usable_width - body_box['x'] - body_box['width'])) < 1
-            copy_box = page.locator('.about-copy').bounding_box()
-            loss_box = page.locator('.loss-landscape').bounding_box()
-            assert loss_box['x'] >= copy_box['x'] + copy_box['width'] - 2
         elif width in (1000,810):
             assert abs(body_box['width']-(page.evaluate('document.body.clientWidth')-64))<1
             assert body_box['y'] >= 208
