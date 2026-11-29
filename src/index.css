@@ -2345,10 +2345,10 @@ html { scrollbar-gutter: stable; }
 }
 .publication-point {
   display: grid;
-  grid-template-columns: 124px minmax(0, 1fr);
-  gap: 6px 20px;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 4px 16px;
   align-items: baseline;
-  padding: 12px 0;
+  padding: 8px 0;
   border-top: 1px solid var(--line);
 }
 .publication-point:first-child {

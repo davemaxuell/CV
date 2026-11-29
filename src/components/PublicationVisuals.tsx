@@ -275,27 +275,24 @@ const Hclt2026GecFigure = () => {
       code: "Regime A",
       title: "Answer-only SFT",
       tag: "Baseline",
-      summary:
-        "Predicts structured error diagnosis and corrected Korean sentence directly after shared transcription/restoration. Establishes the 8B SFT baseline: 52.28% sentence exact match, 39.61 Edit F0.5, 27.02% error-set exact match, and 1.35% syllable CER.",
-      cer: "1.35% syllable CER (baseline)",
+      summary: "Predicts errors and corrections in one shot (52.28% EM, 39.61 Edit F0.5).",
+      cer: "1.35% CER",
       highlightSeries: "base",
     },
     B: {
       code: "Regime B",
       title: "Stepwise-Verification SFT",
       tag: "Negative finding",
-      summary:
-        "Supervises the VLM to emit stepwise verification explanations jointly with answers via SFT alone. At equal model scale, Regime B underperformed answer-only SFT — showing that verification traces require reward optimization rather than imitation alone.",
-      cer: "Underperformed Regime A at equal scale (SFT traces alone insufficient)",
+      summary: "Adds SFT verification traces alone — underperformed Regime A at equal scale.",
+      cer: "SFT traces alone insufficient",
       highlightSeries: "none",
     },
     C: {
       code: "Regime C",
       title: "PRM-Guided GRPO",
       tag: "Best overall",
-      summary:
-        "Extends Regime B with Process Reward Model (PRM)–guided Group Relative Policy Optimization on Qwen3-VL-8B. Leads every accuracy metric: 62.15% corrected-sentence EM (+9.87 pp), 43.66 Edit F0.5 (+4.05 pt), and 28.68% error-set EM (+1.66 pp).",
-      cer: "1.38% syllable CER (+0.03 pp tradeoff vs. 1.35% baseline)",
+      summary: "Adds PRM + GRPO on Qwen3-VL-8B — best overall at 62.15% EM (+9.87 pp) and 43.66 F0.5.",
+      cer: "1.38% CER (+0.03 pp)",
       highlightSeries: "ours",
     },
   };
@@ -465,40 +462,35 @@ const Kiise2026RagFigure = () => {
       short: "Adaptive Indexing",
       title: "Document-Adaptive Indexing",
       metric: "353 pages → 2,392 chunks",
-      detail:
-        "Parses heterogeneous university handbooks and administrative regulations across mixed tables, lists, and multimodal layouts without flattening structural cues.",
+      detail: "Parses mixed handbook layouts and tables into 2,392 structure-aware chunks.",
     },
     {
       num: "02",
       short: "DVS Structure",
       title: "Document Virtual Structure (DVS)",
-      metric: "Verified via component ablations",
-      detail:
-        "Preserves hierarchical section trees and cross-chunk relationships so retrieved passages retain parent policy context instead of isolated flat fragments.",
+      metric: "Validated via ablations",
+      detail: "Links parent sections across chunks so retrieval keeps full policy hierarchy.",
     },
     {
       num: "03",
       short: "Dual-Query",
       title: "Dual-Query Hybrid Retrieval",
       metric: "5 languages bridged",
-      detail:
-        "Bridges multilingual international-student queries and official Korean administrative terminology using dual-query lexical + dense hybrid retrieval.",
+      detail: "Bridges 5 student languages with Korean policy terms via dual-query search.",
     },
     {
       num: "04",
       short: "Reranking",
       title: "Cross-Encoder Reranking",
-      metric: "Top-k evidence precision",
-      detail:
-        "Re-scores candidate retrieved passages with a cross-encoder so the highest-relevance regulatory clauses reach the generator.",
+      metric: "Top-k precision",
+      detail: "Re-scores candidate passages so the most relevant clauses reach generation.",
     },
     {
       num: "05",
       short: "Validation",
-      title: "Answer Validation & Abstention",
-      metric: "50 / 500 unanswerable guard",
-      detail:
-        "Verifies generated responses against retrieved source evidence and rejects unsupported claims — directly tested against 50 unanswerable benchmark queries.",
+      title: "Answer Validation",
+      metric: "50 / 500 unanswerable",
+      detail: "Checks grounding and abstains on unsupported queries (50 unanswerable tests).",
     },
   ] as const;
 
@@ -619,34 +611,30 @@ const Hclt2025DatasetFigure = () => {
     {
       num: "01",
       short: "4 Domains",
-      title: "Administrative Document Collection",
-      metric: "Finance · Insurance · Daily Life · Academic Regs",
-      detail:
-        "Gathered primary institutional guidance across four essential settlement domains navigated by international students in South Korea.",
+      title: "Source Documents",
+      metric: "Finance · Insurance · Daily Life · Regs",
+      detail: "Collected official guides across 4 student settlement domains.",
     },
     {
       num: "02",
       short: "Traceable JSON",
-      title: "OCR, Normalization & Manual Verification",
+      title: "OCR & Manual Verification",
       metric: "Source-traceable schema",
-      detail:
-        "Converted heterogeneous raw documents into clean, source-traceable JSON schemas via OCR extraction, normalization, and manual verification.",
+      detail: "Normalized raw docs into source-traceable JSON via OCR and manual review.",
     },
     {
       num: "03",
       short: "6k Synthesis",
-      title: "GPT-4o-mini Multi-turn Dialogue Synthesis",
-      metric: "6,000 dialogues · KO / EN / UZ · 275 OOD",
-      detail:
-        "Generated natural multi-turn dialogues grounded in JSON sources across Korean, English, and Uzbek — explicitly including 275 out-of-domain safety cases for boundary adherence.",
+      title: "GPT-4o-mini Multi-turn Synthesis",
+      metric: "6,000 dialogues · 275 OOD",
+      detail: "Generated 6,000 grounded dialogues in KO, EN, and UZ (including 275 OOD safety cases).",
     },
     {
       num: "04",
       short: "QLoRA Tuning",
-      title: "Downstream QLoRA Fine-Tuning (4 Models)",
-      metric: "All 4 Qwen & Llama models improved",
-      detail:
-        "Fine-tuned four open-weight Qwen and Llama models with QLoRA; all four improved over base counterparts across BERTScore, ChrF, and LLM-as-Judge, led by Llama 3.2-3B.",
+      title: "QLoRA Fine-Tuning",
+      metric: "All 4 Qwen/Llama improved",
+      detail: "Fine-tuned 4 Qwen and Llama models with QLoRA; Llama 3.2-3B reached 0.91 BERTScore.",
     },
   ] as const;
 
@@ -846,26 +834,20 @@ const Hclt2026OcrFigure = () => {
           {mode === "before" ? (
             <>
               <p className="pub-stage-detail-text">
-                <strong>Base VLM behavior:</strong> Strong language priors silently auto-correct
-                handwritten L2 spelling and phonological mistakes into fluent standard Korean
-                (<strong>39.78%</strong> overall over-correction; <strong>55.5%</strong> on
-                spelling/phonological errors), erasing diagnostic evidence before teachers or GEC
-                systems can inspect it.
+                <strong>Base VLM:</strong> Language priors silently auto-correct learner mistakes —{" "}
+                <strong>39.78%</strong> over-corrected (<strong>55.5%</strong> spelling/phonological),
+                only <strong>41.04%</strong> preserved.
               </p>
-              <span className="pub-tradeoff-note">Only 41.04% of learner errors preserved intact</span>
+              <span className="pub-tradeoff-note">41.04% preserved</span>
             </>
           ) : (
             <>
               <p className="pub-stage-detail-text">
-                <strong>40k Error-Preserving SFT behavior:</strong> Fine-tuning Qwen3.5-4B on
-                40,000 samples from the 60,000-sample synthetic error corpus shifts decoding toward
-                literal visual transcription — lifting error preservation to{" "}
-                <strong>62.30% (+21.26 pp)</strong> and cutting overall over-correction to{" "}
-                <strong>22.63% (−17.15 pp)</strong>.
+                <strong>40k Error-Preserving SFT:</strong> Decodes literal handwriting —{" "}
+                <strong>62.30%</strong> preserved (<strong>+21.26 pp</strong>) and{" "}
+                <strong>22.63%</strong> over-correction (<strong>−17.15 pp</strong>).
               </p>
-              <span className="pub-tradeoff-note">
-                Domain-gap finding: real-handwriting CER rose under synthetic-only SFT
-              </span>
+              <span className="pub-tradeoff-note">Real-handwriting CER rose (domain gap)</span>
             </>
           )}
         </div>
