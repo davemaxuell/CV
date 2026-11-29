@@ -20,7 +20,7 @@ export const ResumeRow = ({
   date: string;
   icon?: ReactNode;
   award?: string;
-  summary?: string;
+  summary?: string | string[];
   status?: string;
   action?: ReactNode;
   avatarContext?: string;
@@ -43,7 +43,19 @@ export const ResumeRow = ({
           <span className="resume-subtitle">{subtitle}</span>
           {status && <span className="resume-status">{status}</span>}
           {award && <span className="resume-award">{award}</span>}
-          {summary && <span className="resume-summary">{summary}</span>}
+          {Array.isArray(summary) ? (
+            summary.length > 0 && (
+              <span className="resume-summary resume-summary--bullets" role="list">
+                {summary.map((point) => (
+                  <span key={point} className="resume-summary-item" role="listitem">
+                    {point}
+                  </span>
+                ))}
+              </span>
+            )
+          ) : (
+            summary && <span className="resume-summary">{summary}</span>
+          )}
         </span>
         <span className="resume-date">{date}</span>
         <ChevronDown className="resume-chevron" size={14} aria-hidden="true" />

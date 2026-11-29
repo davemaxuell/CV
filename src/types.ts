@@ -7,6 +7,7 @@ export interface Experience {
   current?: boolean;
   department?: string;
   highlight?: string;
+  highlightPoints: string[];
   points: string[];
   tools?: string[];
   iconBg?: string;
@@ -20,6 +21,7 @@ export interface Project {
   affiliation?: string;
   period: string;
   description: string;
+  summaryPoints: string[];
   highlights: string[];
   tags: string[];
   image?: string;
@@ -50,6 +52,7 @@ export interface Publication {
   authorRole: 'First author' | 'Second author' | 'Co-author';
   status?: string;
   highlight?: string;
+  highlightPoints: string[];
   award?: string;
   pages?: string;
   paperUrl?: string;
@@ -68,6 +71,7 @@ export interface EducationItem {
   current?: boolean;
   gpa?: string;
   expectedGraduation?: string;
+  highlightPoints: string[];
   details: string[];
   iconType: 'university' | 'language' | 'scholarship';
 }

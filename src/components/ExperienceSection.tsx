@@ -17,7 +17,7 @@ export const ExperienceSection = () => (
           title={e.company}
           subtitle={e.role}
           date={e.period}
-          summary={e.highlight}
+          summary={e.highlightPoints}
           icon={
             <InstitutionLogo
               id={e.id}

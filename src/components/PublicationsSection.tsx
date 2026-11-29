@@ -22,7 +22,7 @@ export const PublicationsSection = () => (
           date={p.year}
           award={p.award}
           status={p.status}
-          summary={p.highlight}
+          summary={p.highlightPoints}
           action={p.paperUrl && <a href={p.paperUrl} target="_blank" rel="noopener noreferrer" aria-label={`View paper on ${p.paperSource ?? "Google Scholar"}: ${p.title}`}>View paper on {p.paperSource ?? "Google Scholar"} ↗</a>}
         >
           <div className="publication-breakdown">

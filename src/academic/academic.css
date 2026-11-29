@@ -69,6 +69,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .academic-venue { font-style: italic; font-size: 14px; }
 .academic-result { color: var(--academic-accent); font-size: 14px; font-weight: 500; }
 .academic-publication-summary { margin-top: 7px; }
+.academic-summary-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.academic-summary-list li { position: relative; padding-left: 14px; }
+.academic-summary-list li::before { content: "•"; position: absolute; left: 1px; top: 0; color: #626262; }
 .academic-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 7px; font-size: 14px; }
 .academic-links:empty { display: none; }
 .academic-links a { padding: 3px 0; text-decoration: underline; }

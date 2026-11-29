@@ -182,6 +182,10 @@ export const experiences: Experience[] = [
     current: true,
     department: "Multilingual Multimodal Document Understanding & VLM Post-Training",
     highlight: "Researched VLM document schema parsing and post-training (+14.6pt accuracy on 1 H100 GPU) and produced 3 HCLT and 1 KIISE papers (2 Excellent Paper Awards).",
+    highlightPoints: [
+      "Researched VLM document schema parsing and post-training (SFT, DPO, GRPO, TPO), lifting accuracy by +14.6pt on 1 H100 GPU.",
+      "Produced 3 HCLT papers and 1 KIISE paper, earning 2 Excellent Paper Awards."
+    ],
     iconType: "lab",
     points: [
       "Conducted research on multilingual RAG, multimodal document understanding, and Korean handwriting analysis using VLMs.",
@@ -198,6 +202,11 @@ export const experiences: Experience[] = [
     current: true,
     department: "Industrial Blueprint VLM-RAG, Risk-Aware VLA & Continuous VLN Lead",
     highlight: "Led continuous VLN research (+8.2pt success rate on R2R-CE/RxR-CE, 3.3pt off SOTA), trained ColQwen VLM-RAG for HD KSOE blueprints, and researched risk-aware VLA backbones.",
+    highlightPoints: [
+      "Led continuous VLN research on R2R-CE/RxR-CE (+8.2pt success rate; within 3.3pt of SOTA).",
+      "Trained ColQwen VLM-RAG with layout-aware chunking for HD KSOE industrial blueprints and CAD tech-packs.",
+      "Researched risk-aware VLA backbones with SFT and GRPO on Qwen3.5-4B in NVIDIA Isaac Sim."
+    ],
     iconType: "lab",
     points: [
       "Worked on HD Korea Shipbuilding & Offshore Engineering (HD KSOE) research on blueprint, product tech-pack, and CAD document understanding using VLM-based RAG; trained ColQwen with layout-aware hierarchical chunking and multi-vector embeddings (1 A6000 GPU).",
@@ -214,6 +223,10 @@ export const experiences: Experience[] = [
     current: false,
     department: "QA Team · Solo On-Premise Regulatory AI Agent",
     highlight: "Solo-designed and deployed an on-premise Qwen3.6 27B + vLLM regulatory AI agent monitoring 22 GMP/FDA sites; reported 88% employee satisfaction.",
+    highlightPoints: [
+      "Solo-designed and deployed an on-premise Qwen3.6 27B + vLLM regulatory AI agent with structured tool calling.",
+      "Automated GMP/FDA monitoring across 22 sites with internal SOP RAG; reported 88% employee satisfaction."
+    ],
     iconType: "pharma",
     points: [
       "Built an automated local AI agent monitoring GMP requirements and FDA-related updates across 22 regulatory and pharmaceutical news websites, receiving a reported employee satisfaction rate of 88%.",
@@ -229,6 +242,10 @@ export const experiences: Experience[] = [
     current: false,
     department: "Financial RAG Evaluation & Hybrid Retrieval Optimization",
     highlight: "Implemented BM25 + BGE-M3 hybrid retrieval, RRF, and BGE-Reranker-v2-M3 across Bank of Korea financial documents; reported score rose from 66% to 89%.",
+    highlightPoints: [
+      "Implemented BM25 + BGE-M3 hybrid retrieval, RRF, and BGE-Reranker-v2-M3 over Bank of Korea financial documents.",
+      "Raised reported end-to-end RAG evaluation score from 66% to 89% through RAGAS and LLM-as-Judge failure analysis."
+    ],
     iconType: "bank",
     points: [
       "Evaluated RAG performance across Bank of Korea internal financial and macroeconomic documents with an LLM-as-Judge pipeline, analyzing hallucinations and retrieval failures with RAGAS metrics.",
@@ -244,6 +261,10 @@ export const experiences: Experience[] = [
     current: false,
     department: "Six-Language Academic & Administrative RAG Pipeline",
     highlight: "Built a six-language RAG chatbot (LangChain, Qdrant, Docling) for 600+ students; reported 91% answer accuracy and 84% satisfaction.",
+    highlightPoints: [
+      "Built a six-language university regulation RAG chatbot using LangChain, Qdrant, and Docling.",
+      "Served 600+ international students with reported 91% answer accuracy and 84% satisfaction."
+    ],
     iconType: "global",
     points: [
       "Developed a six-language end-to-end RAG chatbot grounded in university guidelines and regulations using LangChain, Qdrant, and Docling for parsing.",
@@ -259,6 +280,10 @@ export const experiences: Experience[] = [
     current: false,
     department: "Video-LiDAR Worker Detection & Hazard Decision Logic",
     highlight: "Built video and LiDAR worker detection with crane and lever-control hazard logic using YOLOv8.",
+    highlightPoints: [
+      "Built a real-time video and LiDAR worker-detection system for ship-crane operations using YOLOv8.",
+      "Integrated crane and lever-control constraints into hazard-aware human and obstacle detection logic."
+    ],
     iconType: "industry",
     points: [
       "Developed a real-time worker-detection system using video and LiDAR for ship-crane operations.",
@@ -274,6 +299,10 @@ export const experiences: Experience[] = [
     current: false,
     department: "Undergraduate ML / Deep Learning & PyTorch Labs",
     highlight: "Supported English-taught undergraduate ML and Introductory LLM courses, guiding PyTorch and Hugging Face Transformers labs.",
+    highlightPoints: [
+      "Supported English-taught undergraduate Machine Learning and Introductory LLM courses.",
+      "Guided hands-on deep learning and fine-tuning labs in PyTorch and Hugging Face Transformers."
+    ],
     iconType: "ta",
     points: [
       "Served as a teaching assistant for English-taught undergraduate Machine Learning and Introductory Large Language Models courses.",
@@ -291,6 +320,11 @@ export const publications: Publication[] = [
     paperSource: "KoreaScience",
     pages: "624–629",
     highlight: "Unified Korean handwriting transcription and grammatical error diagnosis in one VLM (50,000 synthetic images, 77,813 error annotations); PRM-guided GRPO on Qwen3-VL-8B raised corrected-sentence exact match by +9.87 percentage points (to 62.15%) and Edit F0.5 by +4.05 points (to 43.66) over answer-only SFT.",
+    highlightPoints: [
+      "Unified Korean handwriting transcription, reference restoration, and grammatical error diagnosis in one VLM (Qwen3-VL-4B/8B).",
+      "Constructed 50,000 One-DM synthetic handwriting images with 77,813 error annotations comparing SFT vs. PRM-guided GRPO.",
+      "8B PRM-GRPO achieved 62.15% corrected-sentence exact match (+9.87 pp) and 43.66 Edit F0.5 (+4.05 pt) over answer-only SFT."
+    ],
     title: "Process-Reward-Guided Stepwise Verification for Grammatical Error Diagnosis and Correction in Korean Handwritten Text",
     conference: "HCLT 2026 (Annual Conference on Human and Language Technology)",
     year: "2026",
@@ -314,6 +348,11 @@ export const publications: Publication[] = [
   {
     id: "pub-kiise-2026",
     highlight: "Architected a five-stage multilingual multimodal RAG pipeline with Document Virtual Structure (DVS) and answer validation; outperformed the Hybrid RAG baseline on a five-language benchmark (353 pages, 500 QA pairs) by +10.46 pp Answer Correctness, +12.15 pp Relevance, and +11.65 pp Faithfulness.",
+    highlightPoints: [
+      "Architected a five-stage multilingual multimodal RAG pipeline with Document Virtual Structure (DVS), dual-query retrieval, reranking, and answer validation.",
+      "Built a five-language benchmark (353 pages, 2,392 chunks, 500 QA pairs including 50 unanswerable) with DVS ablations.",
+      "Outperformed the Hybrid RAG baseline by +10.46 pp Answer Correctness, +12.15 pp Relevance, and +11.65 pp Faithfulness."
+    ],
     title: "Multilingual Multimodal RAG System for International Student Support",
     conference: "KIISE 2026 (Korea Institute of Information Scientists and Engineers)",
     year: "2026",
@@ -339,6 +378,11 @@ export const publications: Publication[] = [
     paperUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=DpN3XPYAAAAJ&citation_for_view=DpN3XPYAAAAJ:u5HHmVD_uO8C",
     pages: "498–503",
     highlight: "Converted four administrative domains into source-traceable JSON schemas and built 6,000 multi-turn dialogues in Korean, English, and Uzbek (275 out-of-domain safety cases); QLoRA fine-tuning improved all four Qwen/Llama models, with Llama 3.2-3B reaching 0.91 BERTScore and 0.71 ChrF.",
+    highlightPoints: [
+      "Converted four administrative domains into source-traceable JSON via OCR, normalization, and manual verification.",
+      "Synthesized 6,000 Korean, English, and Uzbek multi-turn dialogues (including 275 out-of-domain safety cases).",
+      "QLoRA fine-tuning improved all four Qwen/Llama models; Llama 3.2-3B reached 0.91 BERTScore, 0.71 ChrF, and 0.64 LLM-as-Judge."
+    ],
     title: "Building Multilingual Multi-turn Dataset for International Students Assisting Chatbot",
     conference: "HCLT 2025 (Annual Conference on Human and Language Technology)",
     year: "2025",
@@ -367,6 +411,11 @@ export const publications: Publication[] = [
     paperSource: "KoreaScience",
     pages: "241–246",
     highlight: "Tackled VLM language-prior over-correction that silently erases L2 learner mistakes during Korean handwriting OCR; fine-tuning Qwen3.5-4B on 40,000 synthetic error samples raised error preservation from 41.04% to 62.30% (+21.26 pp) and cut over-correction from 39.78% to 22.63%.",
+    highlightPoints: [
+      "Addressed VLM language-prior over-correction that silently erases L2 learner mistakes during Korean handwriting OCR.",
+      "Generated 60,000 synthetic error-preserving handwriting samples and fine-tuned Qwen3.5-4B on 40,000 samples.",
+      "Raised error preservation from 41.04% to 62.30% (+21.26 pp) and cut over-correction from 39.78% to 22.63% (−17.15 pp)."
+    ],
     title: "Synthetic Data Construction and VLM Over-Correction Mitigation for Preserving Learner Errors in Korean Handwriting Recognition",
     conference: "HCLT 2026 (Annual Conference on Human and Language Technology)",
     year: "2026",
@@ -411,6 +460,11 @@ export const projects: Project[] = [
     affiliation: "Team Hunmin-Cheongeum",
     period: "Nov. 2026 – Present",
     description: "Built a voice-first desktop and web AI assistant (TypeScript, React, Electron) helping visually impaired users and newcomers navigate Korean public-service websites in Korean, English, Chinese, and Japanese.",
+    summaryPoints: [
+      "Voice-first desktop and web assistant (TypeScript, React, Electron) helping visually impaired users and newcomers navigate Korean public services in KO, EN, ZH, and JA.",
+      "Connects OpenAI gpt-live-1.1 voice, Stagehand v4 + Playwright browser control, 461+ Korean welfare APIs, and local PDF/HWPX reading.",
+      "Adds screenshot guardrails on sensitive fields so users handle login and final form submissions directly."
+    ],
     highlights: [
       "Connected OpenAI gpt-live-1.1 for real-time voice conversation and read-aloud, gpt-transcribe for speech-to-text, and text-embedding-3-small for saved notes.",
       "Integrated Stagehand v4 and Playwright browser control with official Korean welfare APIs (461+ programs), local PDF/HWPX file reading, and SQLite/pgvector storage to guide users through forms step by step.",
@@ -425,6 +479,11 @@ export const projects: Project[] = [
     period: "Sept. – Oct. 2026",
     result: "Bronze (3rd Place) · out of 1,718 participants",
     description: "Won Bronze (Track 01: Foundational LLM Development) among 1,718 participants in Global Innovation Build Challenge V2 with SLM_v2.1. Pretrained a 46.3M-parameter Llama-style decoder from scratch on 45.0B tokens using one H100.",
+    summaryPoints: [
+      "Won Bronze (Track 01: Foundational LLM Development) among 1,718 participants in Global Innovation Build Challenge V2.",
+      "Pretrained a 46.3M-parameter Llama-style decoder from scratch on 45.0B English tokens in 31.9 hours on one H100.",
+      "Task-tuned V2.1 achieved 52.76% four-task mean accuracy (vs. 47.12% V2 base; 23.85 base WikiText-103 perplexity)."
+    ],
     highlights: [
       "Designed a 12-layer Llama-style decoder (512 hidden size, SwiGLU, RoPE, 16K byte-level BPE tokenizer) trained from random initialization on 45.0B next-token targets.",
       "Curated 22.5B unique English tokens across DCLM-baseline, FineWeb-Edu, Wikipedia, StackExchange, and Project Gutenberg; completed pretraining in 31.9 hours on one H100.",
@@ -446,6 +505,11 @@ export const projects: Project[] = [
     period: "May 2026 – Present",
     result: "Top 80 / 721 teams · Rookie Track",
     description: "Built a VLM-based agent that recognizes Korean handwriting, locates learner errors, and generates feedback, expanding 152 real samples to 5,000 synthetic samples with a Korean-trained OneDM diffusion model.",
+    summaryPoints: [
+      "Built a VLM-based agent to recognize Korean handwriting, localize learner errors, and generate feedback.",
+      "Expanded 152 real samples to 5,000 synthetic error-injected handwriting images using a Korean-trained OneDM diffusion model.",
+      "Paired Qwen SFT, EXAONE 4.5 GRPO for error detection, and Upstage Solar as LLM-as-Judge."
+    ],
     highlights: [
       "Expanded the Korean learner writing dataset from 152 samples to 5,000 synthetic handwritten samples with grammatical errors using a Korean-handwriting-trained OneDM diffusion model.",
       "Trained Qwen with SFT for handwriting recognition, EXAONE 4.5 with GRPO for error detection and classification, and Upstage Solar as LLM-as-Judge and feedback generator (2 H100 and 1 A100 GPUs).",
@@ -461,6 +525,10 @@ export const projects: Project[] = [
     period: "Jul. 2026 – Aug. 2026",
     result: "Top 19 out of 148 model submissions · Official leaderboard",
     description: "Fine-tuned Qwen/Qwen3.5-9B as a score-conditioned Korean essay rationale writer via SFT → DPO distillation from Qwen3.6-35B → GRPO on 2 H100 GPUs.",
+    summaryPoints: [
+      "Fine-tuned Qwen/Qwen3.5-9B as a score-conditioned Korean essay rationale writer via SFT → DPO distillation (from Qwen3.6-35B) → GRPO on 2 H100 GPUs.",
+      "Contributed to Team BUFS_NLP's Top 19 / 148 leaderboard finish (RMSE 0.4690, Spearman 0.6950, LLM-judge 4.4837)."
+    ],
     highlights: [
       "Trained Qwen/Qwen3.5-9B through SFT → DPO distillation (from Qwen3.6-35B) → GRPO post-training to generate rationales aligned to content, organization, and expression scores.",
       "Achieved 4.3926 overall rationale quality (4.877 domain fit, 3.960 score consistency, 4.070 specificity, 4.663 source faithfulness).",
@@ -477,6 +545,10 @@ export const projects: Project[] = [
     affiliation: "Daewoong Foundation Global Scholarship Program | AI & Design Thinking",
     period: "Sept. 2026",
     description: "Built an evidence-first bilingual (EN/KO) regulatory intelligence workspace with Next.js, FastAPI, PostgreSQL/pgvector, and LangGraph hybrid RAG across 767 U.S. FDA warning letters.",
+    summaryPoints: [
+      "Built an evidence-first bilingual (EN/KO) regulatory intelligence workspace using Next.js, FastAPI, and PostgreSQL/pgvector.",
+      "Integrated LangGraph hybrid RAG and structured data modeling across 767 U.S. FDA drug warning letters."
+    ],
     highlights: [
       "Structured U.S. FDA drug warning letters and GMP trends for evidence-grounded regulatory review.",
       "Integrated OpenAI chat/document profiles with embeddings and LangGraph hybrid RAG across 767 FDA letters."
@@ -492,6 +564,10 @@ export const projects: Project[] = [
     affiliation: "KIRD Real Challenge Program",
     period: "Jun. 2025 – Sept. 2025",
     description: "Developed a lightweight multilingual RAG chatbot for foreign residents, implementing the full workflow from document extraction and retrieval to response generation and evaluation.",
+    summaryPoints: [
+      "Built a low-latency multilingual RAG chatbot for foreign residents using compact quantized embeddings on CPU edge servers.",
+      "Implemented end-to-end document extraction, hybrid BM25 + dense retrieval, answer generation, and blind user evaluation."
+    ],
     highlights: [
       "Implemented compact quantized embeddings for rapid CPU-inference edge servers.",
       "Connected document parsing, hybrid BM25 and dense retrieval, and answer generation in one workflow.",
@@ -506,6 +582,10 @@ export const projects: Project[] = [
     affiliation: "Data Analysis & Modeling Project",
     period: "May 2025 – Jun. 2025",
     description: "Performed correlation and lag analysis across exchange rates, presidential statements, search volume, and international tourist arrivals, benchmarking seven statistical, ML, and deep learning models.",
+    summaryPoints: [
+      "Performed correlation and lag analysis across exchange rates, presidential statements, search volume, and tourist arrivals.",
+      "Benchmarked seven models: SARIMAX, XGBoost, LSTM, OLS, VAR, ARIMA residual analysis, and Anomaly Transformer."
+    ],
     highlights: [
       "Benchmarked SARIMAX, XGBoost, LSTM, OLS, VAR, ARIMA residual analysis, and Anomaly Transformer.",
       "Isolated shock volatility in geopolitical events and currency fluctuations with high statistical confidence."
@@ -524,6 +604,10 @@ export const educationList: EducationItem[] = [
     current: true,
     gpa: "4.25 / 4.50",
     expectedGraduation: "Feb. 2027",
+    highlightPoints: [
+      "GPA: 4.25 / 4.50 · Expected graduation: Feb. 2027",
+      "Double majors in Computer Science and Finance & Economics (8th semester)."
+    ],
     details: [
       "Double majors in Computer Science and Finance & Economics (8th semester).",
       "Core Research Focus: Foundation models, multilingual NLP, multimodal learning, RAG, and VLM/VLA."
@@ -535,6 +619,10 @@ export const educationList: EducationItem[] = [
     institution: "Sun Moon University Korean Language Institute",
     degree: "Intensive Korean Language Program",
     period: "2022 – 2023",
+    highlightPoints: [
+      "Completed a one-year intensive Korean language program prior to undergraduate study.",
+      "Achieved TOPIK Level 6 certification (263 / 300 points)."
+    ],
     details: [
       "Completed a one-year Korean language program before undergraduate study in South Korea.",
       "Achieved TOPIK Level 6 certification (263/300 points)."

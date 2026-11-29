@@ -72,7 +72,7 @@ function ExperienceEntries({ items }: { items: Experience[] }) {
     <p className="academic-organization"><InstitutionLogo id={item.id} company={item.company} className="academic-logo" />
       <span>{item.company}{item.id === 'teaching-assistant' && ' · BUFS'}</span>
     </p>
-    {item.highlight && <p>{item.highlight}</p>}
+    {item.highlightPoints.length > 0 && <ul className="academic-summary-list">{item.highlightPoints.map(point => <li key={point}>{point}</li>)}</ul>}
     <details className="academic-details"><summary>Work details</summary>
       {item.department && <p>{item.department}</p>}
       <ul>{item.points.map(point => <li key={point}>{point}</li>)}</ul>
@@ -127,7 +127,7 @@ export default function AcademicPage() {
         <div className="academic-entries">{educationList.map(item => <DatedEntry key={item.id} date={item.period}>
           <h3>{item.degree}</h3>
           <p className="academic-organization"><InstitutionLogo id={item.id} company={item.institution} className="academic-logo" /><span>{item.institution}</span></p>
-          {(item.gpa || item.expectedGraduation) && <p>{item.gpa && `GPA: ${item.gpa}`}{item.gpa && item.expectedGraduation && ' · '}{item.expectedGraduation && `Expected graduation: ${item.expectedGraduation}`}</p>}
+          {item.highlightPoints.length > 0 && <ul className="academic-summary-list">{item.highlightPoints.map(point => <li key={point}>{point}</li>)}</ul>}
           <details className="academic-details"><summary>Program details</summary><ul>{item.details.map(detail => <li key={detail}>{detail}</li>)}</ul></details>
         </DatedEntry>)}</div>
       </Section>
@@ -144,7 +144,7 @@ export default function AcademicPage() {
           <p className="academic-venue">{paper.conference}</p>
           {paper.status && <p className="academic-result">{paper.status}</p>}
           {paper.award && <p className="academic-result">{paper.award.replace(' 🏆', '')}</p>}
-          {paper.highlight && <p className="academic-publication-summary">{paper.highlight}</p>}
+          {paper.highlightPoints.length > 0 && <ul className="academic-summary-list academic-publication-summary">{paper.highlightPoints.map(point => <li key={point}>{point}</li>)}</ul>}
           {paper.paperUrl && <div className="academic-links"><a href={paper.paperUrl} {...external} aria-label={`View paper on ${paper.paperSource ?? "Google Scholar"}: ${paper.title}`}>Paper on {paper.paperSource ?? "Google Scholar"} ↗</a></div>}
           <details className="academic-details"><summary>Research breakdown &amp; results</summary>
             <div className="academic-breakdown">
@@ -169,7 +169,7 @@ export default function AcademicPage() {
         <div className="academic-entries">{projects.map(project => <DatedEntry key={project.id} date={project.period}>
           <h3>{project.title}</h3>
           {project.result && <p className="academic-result">{project.result}</p>}
-          <p>{project.description}</p>
+          {project.summaryPoints.length > 0 && <ul className="academic-summary-list">{project.summaryPoints.map(point => <li key={point}>{point}</li>)}</ul>}
           <div className="academic-links">
             {project.liveUrl && <a href={project.liveUrl} {...external} aria-label={`View project: ${project.title}`}>Live project ↗</a>}
             {project.repositoryUrl && <a className="academic-github-link" href={project.repositoryUrl} {...external} aria-label={`View ${project.title} on GitHub`} title="View on GitHub"><img src="/links/github.svg" alt="" width="18" height="18" /></a>}

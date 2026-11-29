@@ -28,7 +28,11 @@ export const ProjectsSection = ({
                 <p className="project-period">{p.period}</p>
                 <h3>{p.title}</h3>
                 {p.result && <p className="project-result">{p.result}</p>}
-                <p>{p.description}</p>
+                <ul className="project-summary-list">
+                  {p.summaryPoints.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
                 <p className="project-tools">{p.tags.slice(0, 4).join(' · ')}</p>
                 <div className="project-actions">
                   {showDetailsButton && (
