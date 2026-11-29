@@ -11,6 +11,7 @@ export const ResumeRow = ({
   award,
   summary,
   status,
+  preview,
   action,
   avatarContext,
   children,
@@ -22,6 +23,7 @@ export const ResumeRow = ({
   award?: string;
   summary?: string | string[];
   status?: string;
+  preview?: ReactNode;
   action?: ReactNode;
   avatarContext?: string;
   children: ReactNode;
@@ -60,6 +62,18 @@ export const ResumeRow = ({
         <span className="resume-date">{date}</span>
         <ChevronDown className="resume-chevron" size={14} aria-hidden="true" />
       </button>
+      {preview && !open && (
+        <button
+          type="button"
+          className="resume-preview-trigger"
+          aria-expanded={open}
+          aria-controls={id}
+          aria-label={`Explore interactive figure and breakdown for ${title}`}
+          onClick={() => setOpen(true)}
+        >
+          {preview}
+        </button>
+      )}
       {action && <div className="resume-action">{action}</div>}
       <AnimatePresence initial={false}>
         {open && (
