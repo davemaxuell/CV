@@ -12,7 +12,7 @@ export const personalInfo = {
   linkedin: "https://www.linkedin.com/in/dave-maxuell-b39185224/",
   scholar: "https://scholar.google.com/citations?user=DpN3XPYAAAAJ&hl=en",
   cvUrl: "https://docs.google.com/document/d/1fJ1FdzzXGrje7FAMMglRCvJLzkBgA7TI/edit#heading=h.fpj7oqtimrw9",
-  aboutLead: "I'm a graduating undergraduate researcher at Busan University of Foreign Studies' Future Convergence Technology Research Institute (미래융합기술연구소, Prof. Pum-Mo Ryu; expected February 2027), where we broadly research Machine Learning and Generative AI. Alongside my BUFS research, I'm currently a research intern at UNIST's Interactive Multimodal Machine Learning Lab (Prof. Taehwan Kim), working across LLM/VLM pretraining and post-training, multimodal RAG, embodied VLA/VLN, and production AI agents.",
+  aboutLead: "I'm a graduating undergraduate researcher at Busan University of Foreign Studies' Future Convergence Technology Research Institute (미래융합기술연구소, Prof. Pum-Mo Ryu; expected February 2027), where we broadly research Machine Learning and Generative AI. Previously, I also worked as a research intern at UNIST's Interactive Multimodal Machine Learning Lab (Prof. Taehwan Kim), and my work spans LLM/VLM pretraining and post-training, multimodal RAG, embodied VLA/VLN, and production AI agents.",
   aboutPoints: [
     {
       label: "Education",
@@ -23,11 +23,6 @@ export const personalInfo = {
       label: "Research & Awards",
       text: "3 first-author papers across HCLT and KIISE (2 Excellent Paper Awards) and Bronze Prize (3rd / 1,718) in GIBC V2 for pretraining a 46.3M-parameter LLM from scratch.",
       avatarContext: "publications"
-    },
-    {
-      label: "Applied Impact",
-      text: "Raised Bank of Korea financial RAG evaluation from 66% to 89%, deployed an on-premise regulatory agent at Daewoong Pharmaceutical (88% reported satisfaction), and served 600+ students with a six-language RAG chatbot (91% accuracy).",
-      avatarContext: "experience"
     },
     {
       label: "Scholarships",
@@ -55,9 +50,10 @@ export const personalInfo = {
       avatarContext: "contact"
     }
   ],
+  aboutNote: "P.S. I'll keep researching AI until the loss stops descending (∇ L → 0).",
   aboutIntro: [
     "I'm a graduating undergraduate AI researcher and engineer (expected Feb. 2027), working across the full lifecycle from deep learning and LLM/VLM pretraining and post-training (SFT, LoRA/QLoRA, DPO, GRPO) to domain data modeling, enterprise multimodal RAG, and AI agents.",
-    "I conduct research on Machine Learning and Generative AI at Busan University of Foreign Studies' Future Convergence Technology Research Institute (미래융합기술연구소, Prof. Pum-Mo Ryu) and intern at UNIST's Interactive Multimodal Machine Learning Lab (Prof. Taehwan Kim). Across industry and research, my work has raised Bank of Korea financial RAG evaluation from 66% to 89%, deployed an on-premise regulatory agent at Daewoong Pharmaceutical (88% reported satisfaction), served 600+ students with a six-language RAG chatbot (91% accuracy), earned Excellent Paper Awards at HCLT and KIISE, and won a Bronze Prize among 1,718 participants by pretraining a 46.3M-parameter language model from scratch.",
+    "I conduct research on Machine Learning and Generative AI at Busan University of Foreign Studies' Future Convergence Technology Research Institute (미래융합기술연구소, Prof. Pum-Mo Ryu) and previously interned at UNIST's Interactive Multimodal Machine Learning Lab (Prof. Taehwan Kim). Across industry and research, my work has raised Bank of Korea financial RAG evaluation from 66% to 89%, deployed an on-premise regulatory agent at Daewoong Pharmaceutical (88% reported satisfaction), served 600+ students with a six-language RAG chatbot (91% accuracy), earned Excellent Paper Awards at HCLT and KIISE, and won a Bronze Prize among 1,718 participants by pretraining a 46.3M-parameter language model from scratch.",
     "I'm looking for full-time AI engineering and applied ML roles starting in 2027, where I can build and ship production systems around foundation models, AI agents, post-training, and reinforcement learning methods."
   ]
 };

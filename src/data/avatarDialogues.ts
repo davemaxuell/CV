@@ -105,9 +105,9 @@ export const avatarDialogues: Record<string, AvatarDialogue> = {
   'experience:unist-intern': {
     label: 'Research at UNIST',
     lines: [
-      "At UNIST with Prof. Taehwan Kim, I work on HD KSOE blueprint VLM-RAG, risk-aware VLA backbones, and continuous VLN.",
+      "At UNIST with Prof. Taehwan Kim, I worked on HD KSOE blueprint VLM-RAG, risk-aware VLA backbones, and continuous VLN.",
       "I led continuous VLN experiments on R2R-CE and RxR-CE in Matterport3D with Qwen3.5-4B, raising success rate by +8.2pt.",
-      "My UNIST internship also spans ColQwen layout-aware chunking and SFT/GRPO VLA experiments with NVIDIA Isaac Sim.",
+      "My UNIST internship also spanned ColQwen layout-aware chunking and SFT/GRPO VLA experiments with NVIDIA Isaac Sim.",
     ],
   },
   'experience:daewoong-pharma': {
@@ -499,7 +499,7 @@ export const avatarDialogues: Record<string, AvatarDialogue> = {
     lines: [
       "I train and post-train models on NVIDIA GPUs including H100 and A6000 nodes with CUDA acceleration.",
       "From 45B-token pretraining to VLM post-training and vLLM serving, CUDA runs underneath the heavy lifting.",
-      "My UNIST simulation and model-training workflows also rely on NVIDIA's GPU stack and Isaac Sim.",
+      "My UNIST simulation and model-training workflows also relied on NVIDIA's GPU stack and Isaac Sim.",
     ],
   },
   'tech:Claude Code': {

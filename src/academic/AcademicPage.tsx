@@ -124,6 +124,7 @@ export default function AcademicPage() {
               </li>
             ))}
           </ul>
+          <p className="academic-about-note">{personalInfo.aboutNote}</p>
         </div>
         <p className="academic-availability">{personalInfo.status} · <a href={`mailto:${personalInfo.email}`}>Get in touch</a></p>
       </section>

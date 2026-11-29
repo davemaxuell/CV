@@ -43,6 +43,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .academic-about-points li { position: relative; padding-left: 15px; font-size: 15px; line-height: 1.6; }
 .academic-about-points li + li { margin-top: 6px; }
 .academic-about-points li::before { content: "•"; position: absolute; left: 1px; top: 0; color: var(--academic-accent); }
+.academic-bio p.academic-about-note { margin-bottom: 14px; font-size: 14px; font-style: italic; font-synthesis: style; color: var(--academic-accent); }
 .academic-availability { color: #626262; font-size: 14px; }
 .academic-section { margin-top: 44px; }
 .academic-section-heading { margin-bottom: 0; }

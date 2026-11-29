@@ -1452,6 +1452,7 @@ body { letter-spacing: 0; }
 .about-points li { position: relative; padding-left: 15px; }
 .about-points li::before { content: "•"; position: absolute; left: 1px; top: 0; color: var(--accent); opacity: 0.85; }
 .about-points strong { font-weight: 600; color: var(--ink); }
+.about-copy p.about-note { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.6; font-style: italic; font-synthesis: style; color: var(--accent); }
 .resume-trigger { padding: 12px; gap: 12px; }
 .resume-logo { width: 48px; height: 48px; flex-basis: 48px; align-self: center; }
 .resume-heading { padding: 0; }

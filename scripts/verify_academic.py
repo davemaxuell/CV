@@ -27,7 +27,8 @@ with sync_playwright() as p:
         assert page.locator('h1').inner_text() == 'Dave Maxuell'
         assert 'Undergraduate student' in page.locator('.academic-subtitle').inner_text()
         assert 'February 2027' in page.locator('#about').inner_text()
-        assert 'currently a research intern at UNIST' in page.locator('#about').inner_text()
+        assert 'worked as a research intern at UNIST' in page.locator('#about').inner_text()
+        assert 'currently a research intern at UNIST' not in page.locator('#about').inner_text()
         if width == 1440:
             box = page.locator('main').bounding_box()
             assert abs(box['width'] - 960) < 1

@@ -12,6 +12,7 @@ export const AboutSection = () => (
           </li>
         ))}
       </ul>
+      <p className="about-note">{personalInfo.aboutNote}</p>
     </div>
     <nav className="cv-navigation" aria-label="CV sections">
       <a href="#experience" data-avatar-context="experience">Experience</a>
