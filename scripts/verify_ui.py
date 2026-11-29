@@ -23,7 +23,11 @@ with sync_playwright() as p:
         assert page.evaluate('document.fonts.check(\'500 24px "General Sans"\')')
         assert page.evaluate('document.fonts.check(\'400 16px "Inter Display"\')')
         assert page.locator('.about-copy p').first.evaluate('(e)=>getComputedStyle(e).fontFamily').startswith('"Inter Display"')
-        assert 'Experimenting: Neural Architecture Search, CFPO, and Decision Models.' in page.locator('.about-points').inner_text()
+        about_points_text = page.locator('.about-points').inner_text()
+        assert 'Experimenting: Neural Architecture Search, CFPO, and Decision Models.' in about_points_text
+        assert 'LLM-as-a-Judge' in about_points_text
+        assert 'Interests: VLN, Spatial Understanding, and Foundation Models for MLLMs.' in about_points_text
+        assert '2027 Goal' not in about_points_text
         assert page.locator('.loss-landscape').count() == 0
         body_box = page.locator('.cv-content').bounding_box()
         if width == 1440:

@@ -31,7 +31,7 @@ export const personalInfo = {
     },
     {
       label: "Understands",
-      text: "Machine Learning, Deep Learning, Transformers (RoPE/SwiGLU), LM pretraining from scratch, SFT (LoRA/QLoRA, DAgger), preference & RL post-training (DPO, GRPO, PRM), Vision-Language Models & multi-vector document retrieval (ColQwen), hybrid RAG & evaluation (BM25/BGE-M3, reranking, RAGAS), tool-calling AI agents & inference serving, and embodied VLA/VLN.",
+      text: "Machine Learning, Deep Learning, Transformers (RoPE/SwiGLU), LM pretraining from scratch, SFT (LoRA/QLoRA, DAgger), preference & RL post-training (DPO, GRPO, PRM), VLM & multi-vector document retrieval (ColQwen), hybrid RAG & evaluation (BM25/BGE-M3, reranking, RAGAS), LLM-as-a-Judge, tool-calling AI agents & inference serving, and VLA/VLN.",
       avatarContext: "skills"
     },
     {
@@ -45,9 +45,9 @@ export const personalInfo = {
       avatarContext: "tech-stack"
     },
     {
-      label: "2027 Goal",
-      text: "Seeking full-time AI engineering and applied ML roles starting in 2027, building production systems around foundation models, AI agents, post-training, and reinforcement learning.",
-      avatarContext: "contact"
+      label: "Interests",
+      text: "VLN, Spatial Understanding, and Foundation Models for MLLMs.",
+      avatarContext: "about"
     }
   ],
   aboutNote: "P.S. I'll keep researching AI until the loss stops descending (∇ L → 0).",
