@@ -30,8 +30,8 @@ export const personalInfo = {
       avatarContext: "skill:human-languages"
     },
     {
-      label: "Technical Focus",
-      text: "LLM/VLM pretraining & post-training (SFT, LoRA/QLoRA, DPO, GRPO), multimodal document RAG, AI agents, and embodied VLA/VLN.",
+      label: "Understands",
+      text: "Machine Learning, Deep Learning, Transformers (RoPE/SwiGLU), LM pretraining from scratch, SFT (LoRA/QLoRA, DAgger), preference & RL post-training (DPO, GRPO, PRM), Vision-Language Models & multi-vector document retrieval (ColQwen), hybrid RAG & evaluation (BM25/BGE-M3, reranking, RAGAS), tool-calling AI agents & inference serving, and embodied VLA/VLN.",
       avatarContext: "skills"
     },
     {
