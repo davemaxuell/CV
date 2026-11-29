@@ -88,6 +88,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .academic-details p, .academic-details ul, .academic-details dl { margin-top: 8px; }
 .academic-details ul { padding-left: 20px; margin-bottom: 8px; }
 .academic-details li + li { margin-top: 5px; }
+.academic-details .academic-abstract { margin: 10px 0 12px; max-width: 72ch; color: #202020; line-height: 1.65; }
 .academic-breakdown { margin: 12px 0 0; }
 .academic-point { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 18px; align-items: baseline; padding: 10px 0; border-top: 1px solid #e8e8e8; }
 .academic-point:first-child { padding-top: 6px; border-top: 0; }

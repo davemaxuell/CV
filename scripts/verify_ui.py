@@ -60,6 +60,13 @@ with sync_playwright() as p:
         assert page.locator('#experience .resume-summary-item').count()>=14
         assert page.locator('#publications .resume-summary-item').count()==12
         assert page.locator('#publications .resume-preview-trigger').count()==0
+        pub_trigger = page.locator('#publications .resume-trigger').first
+        pub_trigger.click()
+        page.wait_for_timeout(380)
+        assert page.locator('#publications .publication-abstract').first.is_visible()
+        assert 'Abstract' in page.locator('#publications .publication-abstract').first.inner_text()
+        pub_trigger.click()
+        page.wait_for_timeout(260)
         assert page.locator('#projects .project-summary-list li').count()>=14
         assert 'GPA: 4.25 / 4.50 · Expected graduation: Feb. 2027' in page.locator('#education .resume-summary').first.inner_text()
         assert page.locator('#publications .resume-status').all_text_contents()==['Published in proceedings']*2

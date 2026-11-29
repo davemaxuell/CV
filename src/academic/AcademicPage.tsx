@@ -152,7 +152,8 @@ export default function AcademicPage() {
           {paper.award && <p className="academic-result">{paper.award.replace(' 🏆', '')}</p>}
           {paper.highlightPoints.length > 0 && <ul className="academic-summary-list academic-publication-summary">{paper.highlightPoints.map(point => <li key={point}>{point}</li>)}</ul>}
           {paper.paperUrl && <div className="academic-links"><a href={paper.paperUrl} {...external} aria-label={`View paper on ${paper.paperSource ?? "Google Scholar"}: ${paper.title}`}>Paper on {paper.paperSource ?? "Google Scholar"} ↗</a></div>}
-          <details className="academic-details"><summary>Research breakdown &amp; results</summary>
+          <details className="academic-details"><summary>Abstract &amp; research breakdown</summary>
+            <p className="academic-abstract"><strong>Abstract.</strong> {paper.abstract}</p>
             <div className="academic-breakdown">
               {getPublicationBreakdown(paper).map(item => (
                 <div key={item.label} className="academic-point">

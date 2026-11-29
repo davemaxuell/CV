@@ -26,6 +26,10 @@ export const PublicationsSection = () => (
           summary={p.highlightPoints}
           action={p.paperUrl && <a href={p.paperUrl} target="_blank" rel="noopener noreferrer" aria-label={`View paper on ${p.paperSource ?? "Google Scholar"}: ${p.title}`}>View paper on {p.paperSource ?? "Google Scholar"} ↗</a>}
         >
+          <div className="publication-abstract">
+            <span className="publication-abstract-label">Abstract</span>
+            <p className="publication-abstract-body">{p.abstract}</p>
+          </div>
           <div className="publication-breakdown">
             {getPublicationBreakdown(p).map((item) => (
               <div key={item.label} className="publication-point">

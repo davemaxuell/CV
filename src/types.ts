@@ -57,6 +57,7 @@ export interface Publication {
   pages?: string;
   paperUrl?: string;
   paperSource?: string;
+  abstract: string;
   summary: string;
   explanation: PublicationExplanation;
   metrics: { label: string; value: string }[];

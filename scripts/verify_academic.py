@@ -93,6 +93,7 @@ with sync_playwright() as p:
         disclosure.locator('summary').focus()
         page.keyboard.press('Enter')
         assert disclosure.get_attribute('open') is not None
+        assert disclosure.locator('.academic-abstract').is_visible()
         assert disclosure.locator('dl').is_visible()
         page.keyboard.press('Enter')
         assert disclosure.get_attribute('open') is None

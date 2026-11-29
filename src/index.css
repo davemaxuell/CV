@@ -1580,7 +1580,29 @@ html { scrollbar-gutter: stable; }
 .project-grid .project-link { min-height: 40px; padding: 8px 10px; }
 .project-grid .project-link--github { width: 40px; padding: 0; justify-content: center; }
 
-/* Systematic publication breakdown inside expanded rows. */
+/* Systematic publication abstract and breakdown inside expanded rows. */
+.publication-abstract {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fcf9f5;
+  display: grid;
+  gap: 4px;
+}
+.publication-abstract-label {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--accent);
+}
+.publication-abstract-body {
+  margin: 0;
+  max-width: 70ch;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
 .publication-breakdown {
   display: grid;
   gap: 0;
