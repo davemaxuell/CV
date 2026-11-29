@@ -35,6 +35,11 @@ export const personalInfo = {
       avatarContext: "skills"
     },
     {
+      label: "Experimenting",
+      text: "Neural Architecture Search, CFPO, and Decision Models.",
+      avatarContext: "about"
+    },
+    {
       label: "Core Stack",
       text: "Python, PyTorch, Hugging Face, vLLM, CUDA, LangChain/LangGraph, FastAPI, Qdrant, and PostgreSQL/pgvector.",
       avatarContext: "tech-stack"

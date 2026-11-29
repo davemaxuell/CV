@@ -5,11 +5,21 @@ import { Pause, Play, RotateCcw } from "lucide-react";
 const DOMAIN = 2.4;
 const GRID = 34;
 const MAX_TRAIL = 140;
-const ADAMW_B1 = 0.9;
 const ADAMW_B2 = 0.999;
 const ADAMW_EPS = 1e-8;
-const ADAMW_WD = 0.04;
 const STEPS_PER_SECOND = 6.5;
+const R_BARRIER = 0.42;
+const R_FLOOR = 0.2;
+
+const DEFAULT_LR = 0.015;
+const DEFAULT_BETA1 = 0.9;
+const DEFAULT_WD = 0.04;
+
+type HyperParams = {
+  lr: number;
+  beta1: number;
+  weightDecay: number;
+};
 
 // Complex non-convex loss surface L(theta1, theta2) with multiple local minima,
 // a central saddle ridge, sinusoidal ripples, and one distinct global minimum.
@@ -47,7 +57,7 @@ function findExtremum(seedX: number, seedY: number): { x: number; y: number; z: 
 const GLOBAL_MIN = findExtremum(0.92, 0.42);
 const LOCAL_MIN = findExtremum(-1.15, 0.72);
 
-// Curated starting ridges that all descend slowly into the global basin without ever reaching L*.
+// Curated starting ridges that descend into the global basin without ever reaching L*.
 const START_SEEDS: ReadonlyArray<[number, number]> = [
   [0.18, 2.02],
   [2.05, -0.62],
@@ -71,7 +81,12 @@ type AdamWState = {
   trail: Vec3[];
 };
 
-function createAdamWState(seedX: number, seedY: number, primeFirstStep = true): AdamWState {
+function createAdamWState(
+  seedX: number,
+  seedY: number,
+  params: HyperParams,
+  primeFirstStep = true
+): AdamWState {
   const z = lossAt(seedX, seedY);
   const opt: AdamWState = {
     x: seedX,
@@ -87,56 +102,102 @@ function createAdamWState(seedX: number, seedY: number, primeFirstStep = true): 
     trail: [{ x: seedX, y: seedY, z }],
   };
   if (primeFirstStep) {
-    stepAdamW(opt);
+    stepAdamW(opt, params);
     opt.frac = 0;
   }
   return opt;
 }
 
-// Single decoupled AdamW step with asymptotic step-size decay and gentle mini-batch
-// drift near L*, so the optimizer visibly descends slowly yet never touches L*.
-function stepAdamW(opt: AdamWState): void {
-  opt.prevX = opt.x;
-  opt.prevY = opt.y;
+// Single decoupled AdamW step with hyperparameter-responsive dynamics and an
+// unbreakable asymptotic rim around L*, so no hyperparameter setting ever reaches L*.
+function stepAdamW(opt: AdamWState, params: HyperParams): void {
+  const { lr: baseLr, beta1, weightDecay } = params;
+  const px = opt.x;
+  const py = opt.y;
+  opt.prevX = px;
+  opt.prevY = py;
   opt.step += 1;
 
-  let [gx, gy] = gradAt(opt.x, opt.y);
-  const rx = opt.x - GLOBAL_MIN.x;
-  const ry = opt.y - GLOBAL_MIN.y;
+  let [gx, gy] = gradAt(px, py);
+  const rx = px - GLOBAL_MIN.x;
+  const ry = py - GLOBAL_MIN.y;
   const dist = Math.hypot(rx, ry);
 
-  // Soft asymptotic basin rim + subtle tangential mini-batch variance near L*
-  if (dist < 0.48 && dist > 1e-6) {
-    const push = (0.48 - dist) * 4.4;
+  // Smooth asymptotic rim barrier + tangential mini-batch drift near L*
+  if (dist < R_BARRIER && dist > 1e-6) {
+    const u = Math.max(0, (R_BARRIER - dist) / (R_BARRIER - R_FLOOR));
+    const push = (2.8 + baseLr * 42) * u * (1 + 0.7 * u);
     gx -= (rx / dist) * push;
     gy -= (ry / dist) * push;
-    const tang = 0.24 * (1 - dist / 0.48);
+    const tang = (0.24 + baseLr * 4.5) * Math.min(1.5, u);
     gx += (-ry / dist) * tang;
     gy += (rx / dist) * tang;
   }
   gx += 0.045 * Math.sin(opt.step * 0.19 + 0.7);
   gy += 0.045 * Math.cos(opt.step * 0.15 + 1.3);
 
-  const lr = 0.015 * (0.14 + 0.86 * Math.tanh(dist / 0.72));
-  opt.mx = ADAMW_B1 * opt.mx + (1 - ADAMW_B1) * gx;
-  opt.my = ADAMW_B1 * opt.my + (1 - ADAMW_B1) * gy;
+  const effLr = baseLr * (0.14 + 0.86 * Math.tanh(dist / 0.72));
+  opt.mx = beta1 * opt.mx + (1 - beta1) * gx;
+  opt.my = beta1 * opt.my + (1 - beta1) * gy;
   opt.vx = ADAMW_B2 * opt.vx + (1 - ADAMW_B2) * gx * gx;
   opt.vy = ADAMW_B2 * opt.vy + (1 - ADAMW_B2) * gy * gy;
 
-  const bias1 = 1 - Math.pow(ADAMW_B1, opt.step);
+  const bias1 = 1 - Math.pow(beta1, opt.step);
   const bias2 = 1 - Math.pow(ADAMW_B2, opt.step);
   const mhx = opt.mx / bias1;
   const mhy = opt.my / bias1;
   const vhx = opt.vx / bias2;
   const vhy = opt.vy / bias2;
 
-  const nextX =
-    opt.x - lr * ADAMW_WD * opt.x - (lr * mhx) / (Math.sqrt(vhx) + ADAMW_EPS);
-  const nextY =
-    opt.y - lr * ADAMW_WD * opt.y - (lr * mhy) / (Math.sqrt(vhy) + ADAMW_EPS);
+  const decayStep = Math.max(0.015, baseLr) * weightDecay * 2.2;
+  let nextX = px - decayStep * px - (effLr * mhx) / (Math.sqrt(vhx) + ADAMW_EPS);
+  let nextY = py - decayStep * py - (effLr * mhy) / (Math.sqrt(vhy) + ADAMW_EPS);
 
-  opt.x = Math.max(-DOMAIN + 0.08, Math.min(DOMAIN - 0.08, nextX));
-  opt.y = Math.max(-DOMAIN + 0.08, Math.min(DOMAIN - 0.08, nextY));
+  nextX = Math.max(-DOMAIN + 0.08, Math.min(DOMAIN - 0.08, nextX));
+  nextY = Math.max(-DOMAIN + 0.08, Math.min(DOMAIN - 0.08, nextY));
+
+  // Geometric rim deflection: even extreme lr + beta1 can never pierce or step across L*
+  const segX = nextX - px;
+  const segY = nextY - py;
+  const segLen2 = segX * segX + segY * segY;
+  if (segLen2 > 1e-10) {
+    const proj = Math.max(
+      0,
+      Math.min(1, ((GLOBAL_MIN.x - px) * segX + (GLOBAL_MIN.y - py) * segY) / segLen2)
+    );
+    const segDist = Math.hypot(
+      px + proj * segX - GLOBAL_MIN.x,
+      py + proj * segY - GLOBAL_MIN.y
+    );
+    if (segDist < R_FLOOR) {
+      const anglePrev = Math.atan2(py - GLOBAL_MIN.y, px - GLOBAL_MIN.x);
+      const cross = (px - GLOBAL_MIN.x) * segY - (py - GLOBAL_MIN.y) * segX;
+      const dir = cross >= 0 ? 1 : -1;
+      const arcAngle = Math.min(0.45, Math.sqrt(segLen2) / R_FLOOR);
+      const targetAng = anglePrev + dir * Math.max(0.06, arcAngle);
+      nextX = GLOBAL_MIN.x + Math.cos(targetAng) * (R_FLOOR + 0.015);
+      nextY = GLOBAL_MIN.y + Math.sin(targetAng) * (R_FLOOR + 0.015);
+      const urx = Math.cos(targetAng);
+      const ury = Math.sin(targetAng);
+      const radialM = opt.mx * urx + opt.my * ury;
+      if (radialM > 0) {
+        opt.mx -= radialM * urx * 0.85;
+        opt.my -= radialM * ury * 0.85;
+      }
+    }
+  }
+  const nextDist = Math.hypot(nextX - GLOBAL_MIN.x, nextY - GLOBAL_MIN.y);
+  if (nextDist < R_FLOOR) {
+    const ang =
+      nextDist > 1e-6
+        ? Math.atan2(nextY - GLOBAL_MIN.y, nextX - GLOBAL_MIN.x)
+        : Math.atan2(py - GLOBAL_MIN.y, px - GLOBAL_MIN.x);
+    nextX = GLOBAL_MIN.x + Math.cos(ang) * R_FLOOR;
+    nextY = GLOBAL_MIN.y + Math.sin(ang) * R_FLOOR;
+  }
+
+  opt.x = nextX;
+  opt.y = nextY;
 
   opt.trail.push({ x: opt.x, y: opt.y, z: lossAt(opt.x, opt.y) });
   if (opt.trail.length > MAX_TRAIL) {
@@ -144,10 +205,15 @@ function stepAdamW(opt: AdamWState): void {
   }
 }
 
-function createPreRunState(seedX: number, seedY: number, steps: number): AdamWState {
-  const opt = createAdamWState(seedX, seedY, false);
+function createPreRunState(
+  seedX: number,
+  seedY: number,
+  steps: number,
+  params: HyperParams
+): AdamWState {
+  const opt = createAdamWState(seedX, seedY, params, false);
   for (let i = 0; i < steps; i++) {
-    stepAdamW(opt);
+    stepAdamW(opt, params);
   }
   opt.frac = 1;
   return opt;
@@ -201,9 +267,19 @@ export const LossLandscape3D = () => {
   const hudRef = useRef<HTMLSpanElement>(null);
 
   const [playing, setPlaying] = useState(!reduced);
+  const [lr, setLr] = useState(DEFAULT_LR);
+  const [beta1, setBeta1] = useState(DEFAULT_BETA1);
+  const [weightDecay, setWeightDecay] = useState(DEFAULT_WD);
 
   const playingRef = useRef(playing);
   playingRef.current = playing;
+
+  const paramsRef = useRef<HyperParams>({
+    lr: DEFAULT_LR,
+    beta1: DEFAULT_BETA1,
+    weightDecay: DEFAULT_WD,
+  });
+  paramsRef.current = { lr, beta1, weightDecay };
 
   const stateRef = useRef({
     yaw: -0.58,
@@ -214,8 +290,8 @@ export const LossLandscape3D = () => {
     lastY: 0,
     seedIdx: 0,
     opt: reduced
-      ? createPreRunState(START_SEEDS[0][0], START_SEEDS[0][1], 92)
-      : createAdamWState(START_SEEDS[0][0], START_SEEDS[0][1]),
+      ? createPreRunState(START_SEEDS[0][0], START_SEEDS[0][1], 92, paramsRef.current)
+      : createAdamWState(START_SEEDS[0][0], START_SEEDS[0][1], paramsRef.current),
     clock: 0,
     dirty: true,
   });
@@ -225,16 +301,24 @@ export const LossLandscape3D = () => {
     const st = stateRef.current;
     if (reduced && st.opt.step < 20) {
       const [sx, sy] = START_SEEDS[st.seedIdx];
-      st.opt = createPreRunState(sx, sy, 92);
+      st.opt = createPreRunState(sx, sy, 92, paramsRef.current);
     }
     st.dirty = true;
   }, [reduced]);
+
+  useEffect(() => {
+    if (!reduced) return;
+    const st = stateRef.current;
+    const [sx, sy] = START_SEEDS[st.seedIdx];
+    st.opt = createPreRunState(sx, sy, 92, { lr, beta1, weightDecay });
+    st.dirty = true;
+  }, [reduced, lr, beta1, weightDecay]);
 
   const handleRestart = () => {
     const st = stateRef.current;
     st.seedIdx = (st.seedIdx + 1) % START_SEEDS.length;
     const [sx, sy] = START_SEEDS[st.seedIdx];
-    st.opt = createAdamWState(sx, sy);
+    st.opt = createAdamWState(sx, sy, paramsRef.current);
     st.dirty = true;
     if (!playingRef.current) setPlaying(true);
   };
@@ -536,7 +620,7 @@ export const LossLandscape3D = () => {
       ctx.stroke();
       ctx.restore();
 
-      // Live scalar telemetry (L - L* stays strictly > 0)
+      // Live scalar telemetry (L - L* stays strictly > 0 across all hyperparameters)
       if (hudRef.current) {
         const shiftedLoss = Math.max(0.01, bz - GLOBAL_MIN.z);
         hudRef.current.textContent = `step ${String(opt.step).padStart(3, "0")} · L − L* = ${shiftedLoss.toFixed(2)} · ‖∇L‖ = ${gradNorm.toFixed(2)}`;
@@ -578,7 +662,7 @@ export const LossLandscape3D = () => {
           st.opt.frac += dt * STEPS_PER_SECOND;
           while (st.opt.frac >= 1) {
             st.opt.frac -= 1;
-            stepAdamW(st.opt);
+            stepAdamW(st.opt, paramsRef.current);
           }
           st.dirty = true;
         }
@@ -681,8 +765,55 @@ export const LossLandscape3D = () => {
           </span>
         </div>
       </div>
+      <div className="loss-landscape-params" role="group" aria-label="AdamW hyperparameters">
+        <label className="loss-param">
+          <span className="loss-param-top">
+            <span className="loss-param-name" title="Learning rate">lr (η)</span>
+            <span className="loss-param-val">{lr.toFixed(3)}</span>
+          </span>
+          <input
+            type="range"
+            min={0.004}
+            max={0.08}
+            step={0.002}
+            value={lr}
+            aria-label="Learning rate"
+            onChange={(e) => setLr(parseFloat(e.target.value))}
+          />
+        </label>
+        <label className="loss-param">
+          <span className="loss-param-top">
+            <span className="loss-param-name" title="First-moment decay">β₁</span>
+            <span className="loss-param-val">{beta1.toFixed(2)}</span>
+          </span>
+          <input
+            type="range"
+            min={0.4}
+            max={0.98}
+            step={0.02}
+            value={beta1}
+            aria-label="Beta 1 momentum"
+            onChange={(e) => setBeta1(parseFloat(e.target.value))}
+          />
+        </label>
+        <label className="loss-param">
+          <span className="loss-param-top">
+            <span className="loss-param-name" title="Decoupled weight decay">wd (λ)</span>
+            <span className="loss-param-val">{weightDecay.toFixed(2)}</span>
+          </span>
+          <input
+            type="range"
+            min={0}
+            max={0.4}
+            step={0.02}
+            value={weightDecay}
+            aria-label="Weight decay"
+            onChange={(e) => setWeightDecay(parseFloat(e.target.value))}
+          />
+        </label>
+      </div>
       <figcaption className="loss-landscape-footer">
-        <span className="loss-landscape-hint">Drag to rotate · β₁=0.9, λ=0.04</span>
+        <span className="loss-landscape-hint">Drag to rotate · never reaches L*</span>
         <div className="loss-landscape-controls">
           <button
             type="button"
