@@ -1444,8 +1444,15 @@ textarea:focus-visible {
 
 /* Reading hierarchy: retain the reference faces with a more legible scale. */
 body { letter-spacing: 0; }
+#about { container-type: inline-size; }
 #about .section-badge { margin-bottom: 24px; }
-.about-copy { max-width: none; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.about-copy { min-width: 0; max-width: none; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .about-copy p { font-size: 1rem; line-height: 1.7; letter-spacing: 0; max-width: 72ch; }
 .about-copy p:first-child { font-size: 1.0625rem; line-height: 1.65; color: var(--ink); }
 .about-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 72ch; font-size: 0.9375rem; line-height: 1.62; color: var(--body); }
@@ -1454,7 +1461,8 @@ body { letter-spacing: 0; }
 .about-points strong { font-weight: 600; color: var(--ink); }
 .about-copy p.about-note { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.6; font-style: italic; font-synthesis: style; color: var(--accent); }
 .loss-landscape {
-  margin: 20px 0 0;
+  margin: 0;
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -1464,9 +1472,9 @@ body { letter-spacing: 0; }
 .loss-landscape-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 6px 16px;
+  gap: 4px 12px;
   padding: 10px 14px;
   border-bottom: 1px solid var(--line);
 }
@@ -1484,14 +1492,18 @@ body { letter-spacing: 0; }
 .loss-landscape-stage {
   position: relative;
   width: 100%;
-  height: 290px;
+  height: 310px;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: none;
   user-select: none;
   background: radial-gradient(circle at 50% 62%, #fff8f1 0%, #ffffff 74%);
 }
 .loss-landscape-stage:active {
   cursor: grabbing;
+}
+.loss-landscape-stage:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 .loss-landscape-canvas {
   display: block;
@@ -1503,7 +1515,7 @@ body { letter-spacing: 0; }
   top: 0;
   left: 0;
   pointer-events: none;
-  width: min(244px, calc(100% - 20px));
+  width: min(252px, calc(100% - 20px));
   padding: 7px 11px;
   border: 1px solid #e7d1a7;
   border-radius: 8px;
@@ -1530,8 +1542,8 @@ body { letter-spacing: 0; }
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 12px;
-  padding: 8px 14px;
+  gap: 8px 10px;
+  padding: 8px 12px;
   border-top: 1px solid var(--line);
   font-size: 0.75rem;
   color: var(--body);
@@ -1539,14 +1551,14 @@ body { letter-spacing: 0; }
 .loss-landscape-controls {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 .loss-landscape-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   min-height: 30px;
-  padding: 4px 10px;
+  padding: 4px 8px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
@@ -1560,9 +1572,18 @@ body { letter-spacing: 0; }
   border-color: var(--accent);
   color: var(--accent);
 }
+@container (min-width: 720px) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
+    gap: 24px;
+  }
+  .about-layout .loss-landscape-stage {
+    height: 376px;
+  }
+}
 @media (max-width: 600px) {
   .loss-landscape-stage {
-    height: 280px;
+    height: 290px;
   }
   .loss-landscape-pin {
     width: min(252px, calc(100% - 16px));

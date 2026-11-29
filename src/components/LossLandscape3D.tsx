@@ -4,6 +4,12 @@ import { Pause, Play, RotateCcw } from "lucide-react";
 
 const DOMAIN = 2.4;
 const GRID = 34;
+const MAX_TRAIL = 140;
+const ADAMW_B1 = 0.9;
+const ADAMW_B2 = 0.999;
+const ADAMW_EPS = 1e-8;
+const ADAMW_WD = 0.04;
+const STEPS_PER_SECOND = 6.5;
 
 // Complex non-convex loss surface L(theta1, theta2) with multiple local minima,
 // a central saddle ridge, sinusoidal ripples, and one distinct global minimum.
@@ -41,44 +47,110 @@ function findExtremum(seedX: number, seedY: number): { x: number; y: number; z: 
 const GLOBAL_MIN = findExtremum(0.92, 0.42);
 const LOCAL_MIN = findExtremum(-1.15, 0.72);
 
-// Curated starting ridges: dramatic curved descents into global min + one local-min trap.
+// Curated starting ridges that all descend slowly into the global basin without ever reaching L*.
 const START_SEEDS: ReadonlyArray<[number, number]> = [
-  [0.15, 1.88],
-  [0.35, -0.55],
-  [-1.78, -0.35],
-  [1.95, -0.58],
-  [2.05, 1.65],
+  [0.18, 2.02],
+  [2.05, -0.62],
+  [0.42, -0.58],
+  [2.08, 1.82],
 ];
 
 type Vec3 = { x: number; y: number; z: number };
 
-function computeTrajectory(startX: number, startY: number, maxSteps = 120): Vec3[] {
-  const pts: Vec3[] = [];
-  let x = startX;
-  let y = startY;
-  let vx = 0;
-  let vy = 0;
-  const lr = 0.026;
-  const momentum = 0.85;
-  let settledCount = 0;
+type AdamWState = {
+  x: number;
+  y: number;
+  prevX: number;
+  prevY: number;
+  mx: number;
+  my: number;
+  vx: number;
+  vy: number;
+  step: number;
+  frac: number;
+  trail: Vec3[];
+};
 
-  for (let i = 0; i < maxSteps; i++) {
-    pts.push({ x, y, z: lossAt(x, y) });
-    const [gx, gy] = gradAt(x, y);
-    const speed = Math.hypot(vx, vy);
-    const gradNorm = Math.hypot(gx, gy);
-    if (i > 18 && gradNorm < 0.045 && speed < 0.012) {
-      settledCount++;
-      if (settledCount >= 8) break;
-    } else {
-      settledCount = 0;
-    }
-    vx = momentum * vx - lr * gx;
-    vy = momentum * vy - lr * gy;
-    x = Math.max(-DOMAIN + 0.08, Math.min(DOMAIN - 0.08, x + vx));
-    y = Math.max(-DOMAIN + 0.08, Math.min(DOMAIN - 0.08, y + vy));
+function createAdamWState(seedX: number, seedY: number, primeFirstStep = true): AdamWState {
+  const z = lossAt(seedX, seedY);
+  const opt: AdamWState = {
+    x: seedX,
+    y: seedY,
+    prevX: seedX,
+    prevY: seedY,
+    mx: 0,
+    my: 0,
+    vx: 0,
+    vy: 0,
+    step: 0,
+    frac: 0,
+    trail: [{ x: seedX, y: seedY, z }],
+  };
+  if (primeFirstStep) {
+    stepAdamW(opt);
+    opt.frac = 0;
   }
-  return pts;
+  return opt;
+}
+
+// Single decoupled AdamW step with asymptotic step-size decay and gentle mini-batch
+// drift near L*, so the optimizer visibly descends slowly yet never touches L*.
+function stepAdamW(opt: AdamWState): void {
+  opt.prevX = opt.x;
+  opt.prevY = opt.y;
+  opt.step += 1;
+
+  let [gx, gy] = gradAt(opt.x, opt.y);
+  const rx = opt.x - GLOBAL_MIN.x;
+  const ry = opt.y - GLOBAL_MIN.y;
+  const dist = Math.hypot(rx, ry);
+
+  // Soft asymptotic basin rim + subtle tangential mini-batch variance near L*
+  if (dist < 0.48 && dist > 1e-6) {
+    const push = (0.48 - dist) * 4.4;
+    gx -= (rx / dist) * push;
+    gy -= (ry / dist) * push;
+    const tang = 0.24 * (1 - dist / 0.48);
+    gx += (-ry / dist) * tang;
+    gy += (rx / dist) * tang;
+  }
+  gx += 0.045 * Math.sin(opt.step * 0.19 + 0.7);
+  gy += 0.045 * Math.cos(opt.step * 0.15 + 1.3);
+
+  const lr = 0.015 * (0.14 + 0.86 * Math.tanh(dist / 0.72));
+  opt.mx = ADAMW_B1 * opt.mx + (1 - ADAMW_B1) * gx;
+  opt.my = ADAMW_B1 * opt.my + (1 - ADAMW_B1) * gy;
+  opt.vx = ADAMW_B2 * opt.vx + (1 - ADAMW_B2) * gx * gx;
+  opt.vy = ADAMW_B2 * opt.vy + (1 - ADAMW_B2) * gy * gy;
+
+  const bias1 = 1 - Math.pow(ADAMW_B1, opt.step);
+  const bias2 = 1 - Math.pow(ADAMW_B2, opt.step);
+  const mhx = opt.mx / bias1;
+  const mhy = opt.my / bias1;
+  const vhx = opt.vx / bias2;
+  const vhy = opt.vy / bias2;
+
+  const nextX =
+    opt.x - lr * ADAMW_WD * opt.x - (lr * mhx) / (Math.sqrt(vhx) + ADAMW_EPS);
+  const nextY =
+    opt.y - lr * ADAMW_WD * opt.y - (lr * mhy) / (Math.sqrt(vhy) + ADAMW_EPS);
+
+  opt.x = Math.max(-DOMAIN + 0.08, Math.min(DOMAIN - 0.08, nextX));
+  opt.y = Math.max(-DOMAIN + 0.08, Math.min(DOMAIN - 0.08, nextY));
+
+  opt.trail.push({ x: opt.x, y: opt.y, z: lossAt(opt.x, opt.y) });
+  if (opt.trail.length > MAX_TRAIL) {
+    opt.trail.shift();
+  }
+}
+
+function createPreRunState(seedX: number, seedY: number, steps: number): AdamWState {
+  const opt = createAdamWState(seedX, seedY, false);
+  for (let i = 0; i < steps; i++) {
+    stepAdamW(opt);
+  }
+  opt.frac = 1;
+  return opt;
 }
 
 const MESH_ZS: number[][] = [];
@@ -133,36 +205,36 @@ export const LossLandscape3D = () => {
   const playingRef = useRef(playing);
   playingRef.current = playing;
 
-  const initialTrajectory = computeTrajectory(START_SEEDS[0][0], START_SEEDS[0][1]);
   const stateRef = useRef({
-    yaw: -0.78,
-    pitch: 0.56,
+    yaw: -0.58,
+    pitch: 0.62,
     dragging: false,
+    manualHold: 0,
     lastX: 0,
     lastY: 0,
     seedIdx: 0,
-    trajectory: initialTrajectory,
-    progress: reduced ? initialTrajectory.length - 1 : 0,
-    holdTimer: 0,
+    opt: reduced
+      ? createPreRunState(START_SEEDS[0][0], START_SEEDS[0][1], 92)
+      : createAdamWState(START_SEEDS[0][0], START_SEEDS[0][1]),
     clock: 0,
     dirty: true,
   });
 
   useEffect(() => {
     setPlaying(!reduced);
-    stateRef.current.dirty = true;
-    if (reduced) {
-      stateRef.current.progress = stateRef.current.trajectory.length - 1;
+    const st = stateRef.current;
+    if (reduced && st.opt.step < 20) {
+      const [sx, sy] = START_SEEDS[st.seedIdx];
+      st.opt = createPreRunState(sx, sy, 92);
     }
+    st.dirty = true;
   }, [reduced]);
 
   const handleRestart = () => {
     const st = stateRef.current;
     st.seedIdx = (st.seedIdx + 1) % START_SEEDS.length;
     const [sx, sy] = START_SEEDS[st.seedIdx];
-    st.trajectory = computeTrajectory(sx, sy);
-    st.progress = 0;
-    st.holdTimer = 0;
+    st.opt = createAdamWState(sx, sy);
     st.dirty = true;
     if (!playingRef.current) setPlaying(true);
   };
@@ -186,7 +258,7 @@ export const LossLandscape3D = () => {
       const cosP = Math.cos(pitch);
       const sinP = Math.sin(pitch);
 
-      const zn = (z - (Z_MIN + Z_MAX) * 0.5) * 1.22;
+      const zn = (z - (Z_MIN + Z_MAX) * 0.5) * 1.18;
 
       const rx = x * cosY - y * sinY;
       const ry = x * sinY + y * cosY;
@@ -195,12 +267,15 @@ export const LossLandscape3D = () => {
       const py3 = ry * cosP - rz * sinP;
       const pz3 = ry * sinP + rz * cosP;
 
-      const cameraDist = 7.2;
+      const cameraDist = 7.4;
       const depth = cameraDist + py3;
-      const wide = width >= 620;
-      const scale = (wide ? Math.min(width * 0.68, height * 1.56) : Math.min(width * 0.88, height * 1.32)) / depth;
+      const wide = width >= 580;
+      const scale =
+        (wide
+          ? Math.min(width * 0.66, height * 1.38)
+          : Math.min(width * 0.78, height * 0.85)) / depth;
       const cx = wide ? width * 0.42 : width * 0.5;
-      const cy = wide ? height * 0.58 : height * 0.67;
+      const cy = wide ? height * 0.56 : height * 0.59;
 
       return {
         sx: cx + rx * scale,
@@ -212,10 +287,11 @@ export const LossLandscape3D = () => {
     const drawFrame = () => {
       if (width <= 0 || height <= 0) return;
       const st = stateRef.current;
+      const opt = st.opt;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      const { yaw, pitch, trajectory, clock } = st;
+      const { yaw, pitch, clock } = st;
 
       const projected: { sx: number; sy: number; depth: number; z: number }[][] = [];
       for (let iy = 0; iy <= GRID; iy++) {
@@ -303,7 +379,7 @@ export const LossLandscape3D = () => {
       const locP = project(LOCAL_MIN.x, LOCAL_MIN.y, LOCAL_MIN.z + 0.04, yaw, pitch);
       ctx.save();
       ctx.beginPath();
-      ctx.arc(locP.sx, locP.sy, 3.6, 0, Math.PI * 2);
+      ctx.arc(locP.sx, locP.sy, 3.4, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(51, 42, 36, 0.75)";
       ctx.fill();
       ctx.strokeStyle = "#ffffff";
@@ -315,22 +391,20 @@ export const LossLandscape3D = () => {
       ctx.fillText("local min", locP.sx, locP.sy - 8);
       ctx.restore();
 
-      // Current interpolated optimizer state
-      const stepIdx = Math.min(trajectory.length - 1, Math.floor(st.progress));
-      const frac = st.progress - Math.floor(st.progress);
-      const curPt = trajectory[stepIdx];
-      const nextPt = trajectory[Math.min(trajectory.length - 1, stepIdx + 1)];
-      const bx = curPt.x + (nextPt.x - curPt.x) * frac;
-      const by = curPt.y + (nextPt.y - curPt.y) * frac;
+      // Smoothly interpolated live AdamW position
+      const bx = opt.prevX + (opt.x - opt.prevX) * opt.frac;
+      const by = opt.prevY + (opt.y - opt.prevY) * opt.frac;
       const bz = lossAt(bx, by);
       const [gx, gy] = gradAt(bx, by);
       const gradNorm = Math.hypot(gx, gy);
 
-      // Tapered glowing descent trail (soft white under-stroke + crisp ink/orange path)
-      if (stepIdx >= 1) {
+      // Tapered glowing AdamW descent trail
+      const trailLen = opt.trail.length;
+      if (trailLen >= 2) {
         const trailPoints: { sx: number; sy: number }[] = [];
-        for (let i = 0; i <= stepIdx; i++) {
-          const p = project(trajectory[i].x, trajectory[i].y, trajectory[i].z + 0.055, yaw, pitch);
+        for (let i = 0; i < trailLen - 1; i++) {
+          const pt = opt.trail[i];
+          const p = project(pt.x, pt.y, pt.z + 0.055, yaw, pitch);
           trailPoints.push({ sx: p.sx, sy: p.sy });
         }
         const headP = project(bx, by, bz + 0.055, yaw, pitch);
@@ -339,34 +413,32 @@ export const LossLandscape3D = () => {
         ctx.save();
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-        ctx.beginPath();
-        for (let i = 0; i < trailPoints.length; i++) {
-          if (i === 0) ctx.moveTo(trailPoints[i].sx, trailPoints[i].sy);
-          else ctx.lineTo(trailPoints[i].sx, trailPoints[i].sy);
-        }
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
-        ctx.lineWidth = 4.2;
-        ctx.stroke();
-
         for (let i = 1; i < trailPoints.length; i++) {
           const ratio = i / trailPoints.length;
           ctx.beginPath();
           ctx.moveTo(trailPoints[i - 1].sx, trailPoints[i - 1].sy);
           ctx.lineTo(trailPoints[i].sx, trailPoints[i].sy);
+          ctx.strokeStyle = `rgba(255, 255, 255, ${0.18 + 0.52 * ratio})`;
+          ctx.lineWidth = 2.6 + ratio * 1.8;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(trailPoints[i - 1].sx, trailPoints[i - 1].sy);
+          ctx.lineTo(trailPoints[i].sx, trailPoints[i].sy);
           ctx.strokeStyle =
-            ratio > 0.65
-              ? `rgba(179, 71, 11, ${0.55 + 0.45 * ratio})`
-              : `rgba(51, 42, 36, ${0.35 + 0.55 * ratio})`;
-          ctx.lineWidth = 1.6 + ratio * 1.5;
+            ratio > 0.62
+              ? `rgba(179, 71, 11, ${0.35 + 0.65 * ratio})`
+              : `rgba(51, 42, 36, ${0.16 + 0.64 * ratio})`;
+          ctx.lineWidth = 1.3 + ratio * 1.6;
           ctx.stroke();
         }
         ctx.restore();
       }
 
-      // Live steepest-descent tangent vector (-grad L) ahead of the rolling ball
+      // Live steepest-descent tangent vector (-grad L) ahead of AdamW particle
       const ballP = project(bx, by, bz + 0.07, yaw, pitch);
-      if (gradNorm > 0.07) {
-        const arrowLen = Math.min(0.5, gradNorm * 0.28);
+      if (gradNorm > 0.14) {
+        const arrowLen = Math.min(0.46, gradNorm * 0.25);
         const ax = bx - (gx / gradNorm) * arrowLen;
         const ay = by - (gy / gradNorm) * arrowLen;
         const az = lossAt(ax, ay) + 0.07;
@@ -376,7 +448,7 @@ export const LossLandscape3D = () => {
         ctx.save();
         ctx.strokeStyle = "#b3470b";
         ctx.fillStyle = "#b3470b";
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 1.9;
         ctx.beginPath();
         ctx.moveTo(ballP.sx, ballP.sy);
         ctx.lineTo(tipP.sx, tipP.sy);
@@ -384,21 +456,21 @@ export const LossLandscape3D = () => {
 
         ctx.beginPath();
         ctx.moveTo(tipP.sx, tipP.sy);
-        ctx.lineTo(tipP.sx - 7 * Math.cos(angle - 0.5), tipP.sy - 7 * Math.sin(angle - 0.5));
-        ctx.lineTo(tipP.sx - 7 * Math.cos(angle + 0.5), tipP.sy - 7 * Math.sin(angle + 0.5));
+        ctx.lineTo(tipP.sx - 6.5 * Math.cos(angle - 0.5), tipP.sy - 6.5 * Math.sin(angle - 0.5));
+        ctx.lineTo(tipP.sx - 6.5 * Math.cos(angle + 0.5), tipP.sy - 6.5 * Math.sin(angle + 0.5));
         ctx.closePath();
         ctx.fill();
         ctx.restore();
       }
 
-      // Active optimizer ball
+      // Active AdamW optimizer particle
       ctx.save();
       ctx.beginPath();
-      ctx.arc(ballP.sx, ballP.sy, 9.5, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(179, 71, 11, 0.25)";
+      ctx.arc(ballP.sx, ballP.sy, 9.2, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(179, 71, 11, 0.26)";
       ctx.fill();
       ctx.beginPath();
-      ctx.arc(ballP.sx, ballP.sy, 5.2, 0, Math.PI * 2);
+      ctx.arc(ballP.sx, ballP.sy, 5, 0, Math.PI * 2);
       ctx.fillStyle = "#332a24";
       ctx.fill();
       ctx.strokeStyle = "#ffffff";
@@ -406,57 +478,57 @@ export const LossLandscape3D = () => {
       ctx.stroke();
       ctx.restore();
 
-      // Global minimum beacon (pulsing ring + unobstructed angled leader to callout)
+      // Global minimum beacon (pulsing ring + unobstructed leader to callout)
       const gmP = project(GLOBAL_MIN.x, GLOBAL_MIN.y, GLOBAL_MIN.z + 0.045, yaw, pitch);
-      const pulse = (clock * 0.72) % 1;
+      const pulse = (clock * 0.65) % 1;
 
       ctx.save();
       if (playingRef.current) {
         ctx.beginPath();
-        ctx.arc(gmP.sx, gmP.sy, 8.5 + pulse * 16, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(179, 71, 11, ${(1 - pulse) * 0.6})`;
-        ctx.lineWidth = 1.5;
+        ctx.arc(gmP.sx, gmP.sy, 8 + pulse * 15, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(179, 71, 11, ${(1 - pulse) * 0.58})`;
+        ctx.lineWidth = 1.45;
         ctx.stroke();
       }
 
       ctx.beginPath();
-      ctx.arc(gmP.sx, gmP.sy, 8.5, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255, 245, 214, 0.9)";
+      ctx.arc(gmP.sx, gmP.sy, 8, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255, 245, 214, 0.92)";
       ctx.fill();
       ctx.strokeStyle = "#b3470b";
       ctx.lineWidth = 1.7;
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(gmP.sx, gmP.sy, 3.2, 0, Math.PI * 2);
+      ctx.arc(gmP.sx, gmP.sy, 3.1, 0, Math.PI * 2);
       ctx.fillStyle = "#b3470b";
       ctx.fill();
 
-      // Compute clean unobstructed anchor in upper-right clear zone
+      // Position callout in clear upper zone (centered in side panel, upper-right when wide)
       const pinEl = pinRef.current;
-      const badgeW = pinEl ? pinEl.offsetWidth || 228 : 228;
-      const badgeH = pinEl ? pinEl.offsetHeight || 56 : 56;
-      const wide = width >= 620;
+      const badgeW = pinEl ? pinEl.offsetWidth || 244 : 244;
+      const badgeH = pinEl ? pinEl.offsetHeight || 54 : 54;
+      const wide = width >= 580;
       const pinX = wide ? width - badgeW - 18 : Math.round((width - badgeW) * 0.5);
-      const pinY = wide ? 18 : 10;
+      const pinY = wide ? 16 : 12;
 
       if (pinEl) {
         pinEl.style.transform = `translate3d(${pinX}px, ${pinY}px, 0)`;
       }
 
-      // Draw crisp elbow leader from Global Minimum dot directly to the callout edge
       const targetX = wide ? pinX : pinX + badgeW * 0.5;
       const targetY = wide ? pinY + badgeH * 0.52 : pinY + badgeH;
 
       ctx.beginPath();
       ctx.setLineDash([3, 3]);
-      ctx.moveTo(gmP.sx, gmP.sy - 9);
+      ctx.moveTo(gmP.sx, gmP.sy - 8.5);
       if (wide) {
-        const elbowX = Math.max(gmP.sx + 24, targetX - 28);
+        const elbowX = Math.max(gmP.sx + 22, targetX - 26);
         ctx.lineTo(elbowX, targetY);
         ctx.lineTo(targetX, targetY);
       } else {
-        ctx.lineTo(gmP.sx, targetY + 10);
+        const midY = targetY + Math.max(12, Math.min(26, (gmP.sy - targetY) * 0.22));
+        ctx.lineTo(gmP.sx, midY);
         ctx.lineTo(targetX, targetY);
       }
       ctx.strokeStyle = "rgba(179, 71, 11, 0.85)";
@@ -464,20 +536,17 @@ export const LossLandscape3D = () => {
       ctx.stroke();
       ctx.restore();
 
-      // Update live scalar telemetry
+      // Live scalar telemetry (L - L* stays strictly > 0)
       if (hudRef.current) {
-        const shiftedLoss = Math.max(0, bz - GLOBAL_MIN.z);
-        const nearGlobal = Math.hypot(bx - GLOBAL_MIN.x, by - GLOBAL_MIN.y) < 0.16 && gradNorm < 0.14;
-        const stuckLocal = !nearGlobal && gradNorm < 0.12 && stepIdx > 30;
-        const status = nearGlobal ? "global min" : stuckLocal ? "local min" : "descending";
-        hudRef.current.textContent = `${status} · step ${String(stepIdx).padStart(3, "0")} · L − L* = ${shiftedLoss.toFixed(2)} · ‖∇L‖ = ${gradNorm.toFixed(2)}`;
+        const shiftedLoss = Math.max(0.01, bz - GLOBAL_MIN.z);
+        hudRef.current.textContent = `step ${String(opt.step).padStart(3, "0")} · L − L* = ${shiftedLoss.toFixed(2)} · ‖∇L‖ = ${gradNorm.toFixed(2)}`;
       }
     };
 
     const resize = () => {
       const rect = stage.getBoundingClientRect();
       width = Math.max(240, Math.round(rect.width));
-      height = Math.max(210, Math.round(rect.height));
+      height = Math.max(240, Math.round(rect.height));
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -500,19 +569,16 @@ export const LossLandscape3D = () => {
         if (playingRef.current) {
           st.clock += dt;
           if (!st.dragging) {
-            st.yaw += dt * 0.14;
-          }
-          if (st.progress < st.trajectory.length - 1) {
-            st.progress = Math.min(st.trajectory.length - 1, st.progress + dt * 16);
-          } else {
-            st.holdTimer += dt;
-            if (st.holdTimer > 1.8) {
-              st.holdTimer = 0;
-              st.seedIdx = (st.seedIdx + 1) % START_SEEDS.length;
-              const [sx, sy] = START_SEEDS[st.seedIdx];
-              st.trajectory = computeTrajectory(sx, sy);
-              st.progress = 0;
+            if (st.manualHold > 0) {
+              st.manualHold = Math.max(0, st.manualHold - dt);
+            } else {
+              st.yaw += dt * 0.08;
             }
+          }
+          st.opt.frac += dt * STEPS_PER_SECOND;
+          while (st.opt.frac >= 1) {
+            st.opt.frac -= 1;
+            stepAdamW(st.opt);
           }
           st.dirty = true;
         }
@@ -543,16 +609,42 @@ export const LossLandscape3D = () => {
   }, []);
 
   return (
-    <figure className="loss-landscape" aria-label="Interactive 3D non-convex gradient descent loss surface">
+    <figure className="loss-landscape" aria-label="Interactive 3D non-convex loss surface with AdamW optimizer">
       <div className="loss-landscape-header">
-        <span className="loss-landscape-title">3D Non-Convex Loss Surface · Gradient Descent</span>
+        <span className="loss-landscape-title">3D Loss Surface · AdamW</span>
         <span ref={hudRef} className="loss-landscape-hud" aria-live="off">
-          descending · step 000 · L − L* = 0.00 · ‖∇L‖ = 0.00
+          step 000 · L − L* = 1.68 · ‖∇L‖ = 0.00
         </span>
       </div>
       <div
         ref={stageRef}
         className="loss-landscape-stage"
+        tabIndex={0}
+        role="application"
+        aria-label="Rotatable 3D loss landscape. Drag or use arrow keys to rotate."
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            stateRef.current.yaw -= 0.14;
+            stateRef.current.manualHold = 4.5;
+            stateRef.current.dirty = true;
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            stateRef.current.yaw += 0.14;
+            stateRef.current.manualHold = 4.5;
+            stateRef.current.dirty = true;
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            stateRef.current.pitch = Math.max(0.22, stateRef.current.pitch - 0.08);
+            stateRef.current.manualHold = 4.5;
+            stateRef.current.dirty = true;
+          } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            stateRef.current.pitch = Math.min(1.18, stateRef.current.pitch + 0.08);
+            stateRef.current.manualHold = 4.5;
+            stateRef.current.dirty = true;
+          }
+        }}
         onPointerDown={(e) => {
           stateRef.current.dragging = true;
           stateRef.current.lastX = e.clientX;
@@ -565,18 +657,20 @@ export const LossLandscape3D = () => {
           const dy = e.clientY - stateRef.current.lastY;
           stateRef.current.lastX = e.clientX;
           stateRef.current.lastY = e.clientY;
-          stateRef.current.yaw += dx * 0.008;
-          stateRef.current.pitch = Math.max(0.28, Math.min(1.1, stateRef.current.pitch + dy * 0.006));
+          stateRef.current.yaw += dx * 0.009;
+          stateRef.current.pitch = Math.max(0.22, Math.min(1.18, stateRef.current.pitch + dy * 0.007));
           stateRef.current.dirty = true;
         }}
         onPointerUp={(e) => {
           stateRef.current.dragging = false;
+          stateRef.current.manualHold = 4.5;
           if ((e.currentTarget as HTMLDivElement).hasPointerCapture(e.pointerId)) {
             (e.currentTarget as HTMLDivElement).releasePointerCapture(e.pointerId);
           }
         }}
         onPointerCancel={() => {
           stateRef.current.dragging = false;
+          stateRef.current.manualHold = 4.5;
         }}
       >
         <canvas ref={canvasRef} className="loss-landscape-canvas" />
@@ -588,13 +682,13 @@ export const LossLandscape3D = () => {
         </div>
       </div>
       <figcaption className="loss-landscape-footer">
-        <span className="loss-landscape-hint">Drag to rotate 3D surface · live −∇L vector &amp; local minima</span>
+        <span className="loss-landscape-hint">Drag to rotate · β₁=0.9, λ=0.04</span>
         <div className="loss-landscape-controls">
           <button
             type="button"
             className="loss-landscape-btn"
             onClick={handleRestart}
-            aria-label="Drop a new gradient descent starting point"
+            aria-label="Drop a new AdamW starting point"
           >
             <RotateCcw size={12} aria-hidden="true" />
             <span>New start</span>
@@ -603,7 +697,7 @@ export const LossLandscape3D = () => {
             type="button"
             className="loss-landscape-btn"
             onClick={() => setPlaying((p) => !p)}
-            aria-label={playing ? "Pause gradient descent animation" : "Play gradient descent animation"}
+            aria-label={playing ? "Pause AdamW animation" : "Play AdamW animation"}
           >
             {playing ? <Pause size={12} aria-hidden="true" /> : <Play size={12} aria-hidden="true" />}
             <span>{playing ? "Pause" : "Play"}</span>
