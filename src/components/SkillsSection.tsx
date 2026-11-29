@@ -1,14 +1,18 @@
 import { useState } from "react";
 import { SmoothHeight } from "./SmoothHeight";
 import { ChevronDown } from "lucide-react";
-import { SectionBadge } from "./SectionBadge";
+import { CollapsibleSection } from "./CollapsibleSection";
 import { skillCategories } from "../data/portfolioData";
 export const SkillsSection = () => {
   const [selected, setSelected] = useState<string | null>(null);
   const group = skillCategories.find((g) => g.title === selected);
   return (
-    <section id="skills" data-avatar-context="skills" className="cv-section">
-      <SectionBadge label="Skills" />
+    <CollapsibleSection
+      id="skills"
+      label="Skills"
+      avatarContext="skills"
+      collapsedHint={`${skillCategories.length} areas`}
+    >
       <div className="skill-chips">
         {skillCategories.map((g) => (
           <button
@@ -26,17 +30,17 @@ export const SkillsSection = () => {
       </div>
       <SmoothHeight id="skill-detail" hidden={!group}>
         {group && (
-            <div data-avatar-context={`skill:${group.id || group.title}`} className="skill-detail-content">
-              <h3>{group.title}</h3>
-              <p>{group.description}</p>
-              <ul>
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
+          <div data-avatar-context={`skill:${group.id || group.title}`} className="skill-detail-content">
+            <h3>{group.title}</h3>
+            <p>{group.description}</p>
+            <ul>
+              {group.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
         )}
       </SmoothHeight>
-    </section>
+    </CollapsibleSection>
   );
 };

@@ -1568,7 +1568,166 @@ html { scrollbar-gutter: stable; }
 .project-grid .project-tools { font-size: 0.8125rem; line-height: 1.6; }
 .project-grid .project-link { min-height: 40px; padding: 8px 10px; }
 .project-grid .project-link--github { width: 40px; padding: 0; justify-content: center; }
+
+/* Systematic publication breakdown inside expanded rows. */
+.publication-breakdown {
+  display: grid;
+  gap: 0;
+  margin: 0 0 18px;
+}
+.publication-point {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 6px 20px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.publication-point:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.publication-point:last-child {
+  padding-bottom: 0;
+}
+.publication-point-label {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink);
+}
+.publication-point-body {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--body);
+}
+.publication-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin: 0 0 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.publication-metrics dt {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--body);
+}
+.publication-metrics dd {
+  margin: 2px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.publication-meta {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 680px) {
+  .publication-point {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+@media (max-width: 520px) {
+  .publication-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 600px) {
   .project-grid { grid-template-columns: minmax(0, 1fr); }
   .resume-summary { font-size: 0.8125rem; }
+}
+
+/* Collapsible CV sections. */
+.section-badge--collapsible {
+  display: block;
+  margin: 0;
+}
+.section-badge--collapsible::after {
+  content: none;
+}
+.section-toggle {
+  width: 100%;
+  min-height: 40px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  transition: color 180ms var(--motion-ease);
+}
+.section-toggle:hover {
+  color: var(--accent-hover);
+}
+.section-toggle-label {
+  min-width: 0;
+  flex-shrink: 1;
+}
+.section-toggle-hint {
+  flex: 0 0 auto;
+  font-family: "Inter Display", sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+.section-toggle-rule {
+  height: 1px;
+  min-width: 24px;
+  flex: 1;
+  background: var(--line);
+  transition: background-color 180ms var(--motion-ease);
+}
+.section-toggle:hover .section-toggle-rule {
+  background: var(--accent);
+}
+.section-toggle-control {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--body);
+  transition: background-color 180ms var(--motion-ease), color 180ms var(--motion-ease);
+}
+.section-toggle:hover .section-toggle-control,
+.section-toggle:focus-visible .section-toggle-control {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.section-toggle-chevron {
+  transition: transform 320ms var(--motion-ease);
+}
+.section-toggle[aria-expanded="true"] .section-toggle-chevron {
+  transform: rotate(180deg);
+}
+.section-panel-inner {
+  padding-top: 24px;
+}
+.section-panel-inner > .section-context {
+  margin: 0 0 20px;
+}
+@media (max-width: 809px) {
+  .section-toggle {
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-toggle-chevron {
+    transition: none;
+  }
 }

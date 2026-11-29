@@ -8,7 +8,8 @@ import {
   projects,
   educationList,
   skillCategories,
-  languageSkills
+  languageSkills,
+  getPublicationBreakdown
 } from '../data/portfolioData';
 
 interface CVModalProps {
@@ -41,7 +42,7 @@ ${experiences.map(e => `### ${e.company}\n*${e.period}*\n**${e.role}**\n${e.poin
 ${projects.map(p => `### ${p.title} | ${p.subtitle || ''}\n*${p.period}*\n**${p.affiliation || ''}**\n- ${p.description}\n${p.highlights.map(h => `- ${h}`).join('\n')}${p.repositoryUrl ? `\n- Code: ${p.repositoryUrl}` : ''}${p.modelUrl ? `\n- Model: ${p.modelUrl}` : ''}`).join('\n\n')}
 
 ## PUBLICATIONS / CONFERENCES
-${publications.map(pub => `### ${pub.title}\n*${pub.conference}, ${pub.year}*\n**${pub.authorRole}${pub.award ? ` | ${pub.award}` : ''}**\n${pub.summary}`).join('\n\n')}
+${publications.map(pub => `### ${pub.title}\n*${pub.conference}, ${pub.year}${pub.pages ? ` (pp. ${pub.pages})` : ''}*\n**${pub.authorRole}${pub.award ? ` | ${pub.award}` : ''}**\n${getPublicationBreakdown(pub).map(item => `- **${item.label}:** ${item.text}`).join('\n')}`).join('\n\n')}
 
 ## EDUCATION
 ${educationList.map(edu => `### ${edu.institution}\n*${edu.period}*\n${edu.degree}${edu.gpa ? ` (GPA: ${edu.gpa})` : ''}\n${edu.details.map(d => `- ${d}`).join('\n')}`).join('\n\n')}
@@ -243,7 +244,9 @@ ${languageSkills.map(skill => `- **${skill.title}** (${skill.year}) — ${skill.
                     <span className="text-neutral-500 font-normal italic">{pub.year}</span>
                   </div>
                   <div className="text-neutral-600 font-medium">
-                    <em>{pub.conference}</em> &nbsp;•&nbsp;{' '}
+                    <em>{pub.conference}</em>
+                    {pub.pages && <> &nbsp;•&nbsp; <span>pp. {pub.pages}</span></>}
+                    {' '}&nbsp;•&nbsp;{' '}
                     <span className="font-semibold text-neutral-800">{pub.authorRole}</span>
                     {pub.award && (
                       <span className="ml-2 font-bold text-amber-700">
@@ -251,7 +254,13 @@ ${languageSkills.map(skill => `- **${skill.title}** (${skill.year}) — ${skill.
                       </span>
                     )}
                   </div>
-                  <p className="text-neutral-600 mt-1 leading-relaxed">{pub.summary}</p>
+                  <ul className="list-disc list-outside pl-4 space-y-1 text-neutral-600 mt-1.5 leading-relaxed">
+                    {getPublicationBreakdown(pub).map((item) => (
+                      <li key={item.label}>
+                        <strong className="text-neutral-800">{item.label}:</strong> {item.text}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>

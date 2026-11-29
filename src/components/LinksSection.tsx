@@ -1,18 +1,24 @@
 import { ArrowUpRight, FileText, Mail } from "lucide-react";
-import { SectionBadge } from "./SectionBadge";
+import { CollapsibleSection } from "./CollapsibleSection";
 import { personalInfo } from "../data/portfolioData";
 
+const linkItems = [
+  { label: "Paper CV", url: personalInfo.cvUrl, icon: "cv" as const, note: "Google Docs", featured: true },
+  { label: "GitHub", url: personalInfo.github, icon: "github" as const },
+  { label: "Google Scholar", url: personalInfo.scholar, icon: "googlescholar" as const },
+  { label: "LinkedIn", url: personalInfo.linkedin, icon: "linkedin" as const },
+  { label: "Email", url: `mailto:${personalInfo.email}`, icon: "mail" as const },
+];
+
 export const LinksSection = () => (
-  <section id="links" data-avatar-context="links" className="cv-section">
-    <SectionBadge label="Links" />
+  <CollapsibleSection
+    id="links"
+    label="Links"
+    avatarContext="links"
+    collapsedHint={`${linkItems.length} links`}
+  >
     <div className="link-grid">
-      {[
-        { label: "Paper CV", url: personalInfo.cvUrl, icon: "cv" as const, note: "Google Docs", featured: true },
-        { label: "GitHub", url: personalInfo.github, icon: "github" as const },
-        { label: "Google Scholar", url: personalInfo.scholar, icon: "googlescholar" as const },
-        { label: "LinkedIn", url: personalInfo.linkedin, icon: "linkedin" as const },
-        { label: "Email", url: `mailto:${personalInfo.email}`, icon: "mail" as const },
-      ].map((l) => (
+      {linkItems.map((l) => (
         <a
           key={l.label}
           className={l.featured ? "link-card--featured" : undefined}
@@ -38,5 +44,5 @@ export const LinksSection = () => (
         </a>
       ))}
     </div>
-  </section>
+  </CollapsibleSection>
 );

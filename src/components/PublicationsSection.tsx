@@ -1,9 +1,13 @@
-﻿import { SectionBadge } from "./SectionBadge";
+﻿import { CollapsibleSection } from "./CollapsibleSection";
 import { ResumeRow } from "./ResumeRow";
-import { publications, personalInfo } from "../data/portfolioData";
+import { publications, personalInfo, getPublicationBreakdown } from "../data/portfolioData";
 export const PublicationsSection = () => (
-  <section id="publications" data-avatar-context="publications" className="cv-section">
-    <SectionBadge label="Research / Publications" />
+  <CollapsibleSection
+    id="publications"
+    label="Research / Publications"
+    avatarContext="publications"
+    collapsedHint={`${publications.length} papers`}
+  >
     <p className="section-context">
       {publications.filter(p => p.authorRole === 'First author').length} first-author works listed · {publications.filter(p => p.award).length} Excellent Paper Awards
       {' · '}<a href={personalInfo.scholar} target="_blank" rel="noopener noreferrer">View Google Scholar ↗</a>
@@ -21,9 +25,14 @@ export const PublicationsSection = () => (
           summary={p.highlight}
           action={p.paperUrl && <a href={p.paperUrl} target="_blank" rel="noopener noreferrer" aria-label={`View paper on ${p.paperSource ?? "Google Scholar"}: ${p.title}`}>View paper on {p.paperSource ?? "Google Scholar"} ↗</a>}
         >
-          <p>{p.summary}</p>
-          {p.award && <p>{p.award}</p>}
-          {p.pages && <p>Pages: {p.pages}</p>}
+          <div className="publication-breakdown">
+            {getPublicationBreakdown(p).map((item) => (
+              <div key={item.label} className="publication-point">
+                <span className="publication-point-label">{item.label}</span>
+                <p className="publication-point-body">{item.text}</p>
+              </div>
+            ))}
+          </div>
           <dl className="publication-metrics">
             {p.metrics.map((m) => (
               <div key={m.label}>
@@ -32,9 +41,12 @@ export const PublicationsSection = () => (
               </div>
             ))}
           </dl>
-          <p className="detail-tools">{p.tags.join(" · ")}</p>
+          <p className="detail-tools publication-meta">
+            {p.pages && <span>Proceedings pp. {p.pages} · </span>}
+            {p.tags.join(" · ")}
+          </p>
         </ResumeRow>
       ))}
     </div>
-  </section>
+  </CollapsibleSection>
 );

@@ -1,10 +1,14 @@
-﻿import { SectionBadge } from "./SectionBadge";
+﻿import { CollapsibleSection } from "./CollapsibleSection";
 import { ResumeRow } from "./ResumeRow";
 import { InstitutionLogo } from "./InstitutionLogo";
 import { experiences } from "../data/portfolioData";
 export const ExperienceSection = () => (
-  <section id="experience" data-avatar-context="experience" className="cv-section">
-    <SectionBadge label="Experience" />
+  <CollapsibleSection
+    id="experience"
+    label="Experience"
+    avatarContext="experience"
+    collapsedHint={`${experiences.length} roles`}
+  >
     <div className="resume-list">
       {experiences.map((e) => (
         <ResumeRow
@@ -32,5 +36,5 @@ export const ExperienceSection = () => (
         </ResumeRow>
       ))}
     </div>
-  </section>
+  </CollapsibleSection>
 );

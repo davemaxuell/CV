@@ -1,9 +1,23 @@
-﻿import { SectionBadge } from "./SectionBadge";
+﻿import { CollapsibleSection } from "./CollapsibleSection";
 import { recognitions, languageSkills, certificates } from "../data/portfolioData";
 import type { RecognitionItem } from "../types";
-const CredentialSection = ({ id, label, items }: { id: string; label: string; items: RecognitionItem[] }) => (
-  <section id={id} data-avatar-context={id === 'language-skills' ? 'skills' : 'recognition'} className="cv-section">
-    <SectionBadge label={label} />
+const CredentialSection = ({
+  id,
+  label,
+  collapsedHint,
+  items,
+}: {
+  id: string;
+  label: string;
+  collapsedHint: string;
+  items: RecognitionItem[];
+}) => (
+  <CollapsibleSection
+    id={id}
+    label={label}
+    avatarContext={id === 'language-skills' ? 'skills' : 'recognition'}
+    collapsedHint={collapsedHint}
+  >
     <div className="recognition-list">
       {items.map((r) => (
         <article key={r.id} data-avatar-context={`recognition:${r.id}`} className="recognition-row">
@@ -25,9 +39,9 @@ const CredentialSection = ({ id, label, items }: { id: string; label: string; it
         </article>
       ))}
     </div>
-  </section>
+  </CollapsibleSection>
 );
 
-export const RecognitionSection = () => <CredentialSection id="recognition" label="Recognition" items={recognitions} />;
-export const LanguageSkillsSection = () => <CredentialSection id="language-skills" label="Language Skills" items={languageSkills} />;
-export const CertificatesSection = () => <CredentialSection id="certificates" label="Course Completion Certificates" items={certificates} />;
+export const RecognitionSection = () => <CredentialSection id="recognition" label="Recognition" collapsedHint={`${recognitions.length} awards`} items={recognitions} />;
+export const LanguageSkillsSection = () => <CredentialSection id="language-skills" label="Language Skills" collapsedHint={`${languageSkills.length} languages`} items={languageSkills} />;
+export const CertificatesSection = () => <CredentialSection id="certificates" label="Course Completion Certificates" collapsedHint={`${certificates.length} certificates`} items={certificates} />;

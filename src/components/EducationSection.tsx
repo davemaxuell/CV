@@ -1,11 +1,15 @@
 ﻿import { Award } from "lucide-react";
-import { SectionBadge } from "./SectionBadge";
+import { CollapsibleSection } from "./CollapsibleSection";
 import { ResumeRow } from "./ResumeRow";
 import { InstitutionLogo } from "./InstitutionLogo";
 import { educationList } from "../data/portfolioData";
 export const EducationSection = () => (
-  <section id="education" data-avatar-context="education" className="cv-section">
-    <SectionBadge label="Education" />
+  <CollapsibleSection
+    id="education"
+    label="Education"
+    avatarContext="education"
+    collapsedHint={`${educationList.length} entries`}
+  >
     <div className="resume-list">
       {educationList.map((e) => (
         <ResumeRow
@@ -36,5 +40,5 @@ export const EducationSection = () => (
         </ResumeRow>
       ))}
     </div>
-  </section>
+  </CollapsibleSection>
 );

@@ -34,6 +34,14 @@ export interface Project {
   award?: string;
 }
 
+export interface PublicationExplanation {
+  problem: string;
+  approach: string;
+  evaluation: string;
+  results: string;
+  limitations?: string;
+}
+
 export interface Publication {
   id: string;
   title: string;
@@ -47,6 +55,7 @@ export interface Publication {
   paperUrl?: string;
   paperSource?: string;
   summary: string;
+  explanation: PublicationExplanation;
   metrics: { label: string; value: string }[];
   tags: string[];
 }

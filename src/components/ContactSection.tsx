@@ -1,5 +1,5 @@
 ﻿import { useState, type FormEvent } from "react";
-import { SectionBadge } from "./SectionBadge";
+import { CollapsibleSection } from "./CollapsibleSection";
 import { personalInfo } from "../data/portfolioData";
 export const ContactSection = () => {
   const [opened, setOpened] = useState(false);
@@ -12,8 +12,12 @@ export const ContactSection = () => {
     setOpened(true);
   };
   return (
-    <section id="contact" data-avatar-context="contact" className="cv-section">
-      <SectionBadge label="Contact me" />
+    <CollapsibleSection
+      id="contact"
+      label="Contact me"
+      avatarContext="contact"
+      collapsedHint="Email form"
+    >
       <form className="contact-form" onSubmit={submit}>
         <label>
           Name
@@ -37,6 +41,6 @@ export const ContactSection = () => {
           <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>.
         </p>
       </form>
-    </section>
+    </CollapsibleSection>
   );
 };

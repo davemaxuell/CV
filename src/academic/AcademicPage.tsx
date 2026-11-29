@@ -3,22 +3,62 @@
  * STORY: Meet an undergraduate researcher, inspect preparation and evidence, open papers or make contact.
  * FIRST VIEWPORT: Compact navigation, bold name, biography at left and a 250px portrait at right; education follows.
  * FORM: User-pinned https://hoyeonchang.github.io/; measured reference screenshots are the approved direction. */
-import { useState, type ReactNode } from 'react';
-import { Menu, X } from 'lucide-react';
-import { personalInfo, educationList, experiences, publications, projects, recognitions, languageSkills, certificates, skillCategories, techStackPills } from '../data/portfolioData';
+import { useEffect, useId, useState, type ReactNode } from 'react';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { personalInfo, educationList, experiences, publications, projects, recognitions, languageSkills, certificates, skillCategories, techStackPills, getPublicationBreakdown } from '../data/portfolioData';
 import type { Experience } from '../types';
 import { InstitutionLogo } from '../components/InstitutionLogo';
 import { useSmoothScroll } from '../components/useSmoothScroll';
+import { OPEN_SECTION_EVENT } from '../components/sectionEvents';
 import portrait from '../assets/images/dave-profile.jpg';
 
 const portfolioUrl = 'https://dave-maxuell-cv.vercel.app/';
 const academicIds = ['bufs-present', 'unist-intern', 'bufs-bgcf', 'teaching-assistant'];
+const academicExperiences = experiences.filter(item => academicIds.includes(item.id));
+const industryExperiences = experiences.filter(item => !academicIds.includes(item.id));
 const chronologicalPublications = [...publications].sort((a, b) => Number(b.year) - Number(a.year));
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return <section id={id} className="academic-section" aria-labelledby={`${id}-heading`}>
-    <h2 id={`${id}-heading`}>{title}</h2>{children}
+function Section({
+  id,
+  title,
+  collapsedHint,
+  children,
+}: {
+  id: string;
+  title: string;
+  collapsedHint?: string;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(true);
+  const panelId = useId();
+  useEffect(() => {
+    const onOpenSection = (event: Event) => {
+      const targetId = (event as CustomEvent<{ id?: string }>).detail?.id;
+      if (targetId === id) setOpen(true);
+    };
+    const onHashChange = () => {
+      if (window.location.hash === `#${id}`) setOpen(true);
+    };
+    window.addEventListener(OPEN_SECTION_EVENT, onOpenSection);
+    window.addEventListener('hashchange', onHashChange);
+    return () => {
+      window.removeEventListener(OPEN_SECTION_EVENT, onOpenSection);
+      window.removeEventListener('hashchange', onHashChange);
+    };
+  }, [id]);
+
+  return <section id={id} className={`academic-section ${open ? 'is-open' : 'is-collapsed'}`} aria-labelledby={`${id}-heading`}>
+    <h2 id={`${id}-heading`} className="academic-section-heading">
+      <button type="button" className="academic-section-toggle" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(prev => !prev)}>
+        <span className="academic-section-title">{title}</span>
+        {!open && collapsedHint && <span className="academic-section-hint" aria-hidden="true">{collapsedHint}</span>}
+        <ChevronDown className="academic-section-chevron" size={18} aria-hidden="true" />
+      </button>
+    </h2>
+    <div id={panelId} className="academic-section-panel" aria-hidden={!open}>
+      <div className="academic-section-panel-inner">{children}</div>
+    </div>
   </section>;
 }
 
@@ -83,7 +123,7 @@ export default function AcademicPage() {
         <p className="academic-availability">{personalInfo.status} · <a href={`mailto:${personalInfo.email}`}>Get in touch</a></p>
       </section>
 
-      <Section id="education" title="Education">
+      <Section id="education" title="Education" collapsedHint={`${educationList.length} entries`}>
         <div className="academic-entries">{educationList.map(item => <DatedEntry key={item.id} date={item.period}>
           <h3>{item.degree}</h3>
           <p className="academic-organization"><InstitutionLogo id={item.id} company={item.institution} className="academic-logo" /><span>{item.institution}</span></p>
@@ -92,11 +132,11 @@ export default function AcademicPage() {
         </DatedEntry>)}</div>
       </Section>
 
-      <Section id="research-experience" title="Research & Teaching">
-        <ExperienceEntries items={experiences.filter(item => academicIds.includes(item.id))} />
+      <Section id="research-experience" title="Research & Teaching" collapsedHint={`${academicExperiences.length} roles`}>
+        <ExperienceEntries items={academicExperiences} />
       </Section>
 
-      <Section id="publications" title="Publications">
+      <Section id="publications" title="Publications" collapsedHint={`${publications.length} papers`}>
         <p className="academic-section-note">{publications.filter(item => item.authorRole === 'First author').length} first-author works listed · <a href={personalInfo.scholar} {...external}>Google Scholar ↗</a></p>
         <div className="academic-publications">{chronologicalPublications.map(paper => <article key={paper.id} className="academic-publication">
           <h3>{paper.paperUrl ? <a href={paper.paperUrl} {...external}>{paper.title}</a> : paper.title}</h3>
@@ -106,20 +146,26 @@ export default function AcademicPage() {
           {paper.award && <p className="academic-result">{paper.award.replace(' 🏆', '')}</p>}
           {paper.highlight && <p className="academic-publication-summary">{paper.highlight}</p>}
           {paper.paperUrl && <div className="academic-links"><a href={paper.paperUrl} {...external} aria-label={`View paper on ${paper.paperSource ?? "Google Scholar"}: ${paper.title}`}>Paper on {paper.paperSource ?? "Google Scholar"} ↗</a></div>}
-          <details className="academic-details"><summary>Abstract & results</summary>
-            <p>{paper.summary}</p>
-            {paper.pages && <p>Pages: {paper.pages}</p>}
+          <details className="academic-details"><summary>Research breakdown &amp; results</summary>
+            <div className="academic-breakdown">
+              {getPublicationBreakdown(paper).map(item => (
+                <div key={item.label} className="academic-point">
+                  <span className="academic-point-label">{item.label}</span>
+                  <p className="academic-point-body">{item.text}</p>
+                </div>
+              ))}
+            </div>
             <dl className="academic-metrics">{paper.metrics.map(metric => <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}</dl>
-            <p className="academic-muted">{paper.tags.join(' · ')}</p>
+            <p className="academic-muted">{paper.pages && `Proceedings pp. ${paper.pages} · `}{paper.tags.join(' · ')}</p>
           </details>
         </article>)}</div>
       </Section>
 
-      <Section id="industry-experience" title="Industry Experience">
-        <ExperienceEntries items={experiences.filter(item => !academicIds.includes(item.id))} />
+      <Section id="industry-experience" title="Industry Experience" collapsedHint={`${industryExperiences.length} roles`}>
+        <ExperienceEntries items={industryExperiences} />
       </Section>
 
-      <Section id="projects" title="Projects">
+      <Section id="projects" title="Projects" collapsedHint={`${projects.length} projects`}>
         <div className="academic-entries">{projects.map(project => <DatedEntry key={project.id} date={project.period}>
           <h3>{project.title}</h3>
           {project.result && <p className="academic-result">{project.result}</p>}
@@ -141,7 +187,7 @@ export default function AcademicPage() {
         </DatedEntry>)}</div>
       </Section>
 
-      <Section id="recognition" title="Awards & Recognition">
+      <Section id="recognition" title="Awards & Recognition" collapsedHint={`${recognitions.length} awards`}>
         <div className="academic-entries">{recognitions.map(item => <DatedEntry key={item.id} date={item.year}>
           <h3>{item.title}</h3><p>{item.issuer}</p>
           {item.badge && <p className="academic-result">{item.badge}</p>}
@@ -154,18 +200,18 @@ export default function AcademicPage() {
         </DatedEntry>)}</div>
       </Section>
 
-      <Section id="skills" title="Technical Skills">
+      <Section id="skills" title="Technical Skills" collapsedHint={`${skillCategories.length - 1} areas`}>
         <div className="academic-tech-stack">{techStackPills.map(tech => <span key={tech.name}><img src={`/tech/${tech.icon}`} alt="" width="24" height="24" loading="lazy" />{tech.name}</span>)}</div>
         <div className="academic-skills">{skillCategories.filter(skill => skill.id !== 'human-languages').map(skill => <details key={skill.id} className="academic-details"><summary>{skill.title}</summary><p>{skill.items.join(' · ')}</p></details>)}</div>
       </Section>
 
-      <Section id="languages" title="Languages">
+      <Section id="languages" title="Languages" collapsedHint={`${languageSkills.length} languages`}>
         <div className="academic-entries">
           {languageSkills.map(language => <DatedEntry key={language.id} date={language.year}><h3>{language.title}</h3><p>{language.issuer}{language.badge && ` · ${language.badge}`}</p></DatedEntry>)}
         </div>
       </Section>
 
-      <Section id="certificates" title="Course Completion Certificates">
+      <Section id="certificates" title="Course Completion Certificates" collapsedHint={`${certificates.length} certificates`}>
         <div className="academic-entries">{certificates.map(item => <DatedEntry key={item.id} date={item.year}>
           <h3>{item.title}</h3><p>{item.issuer}</p>
           {item.badge && <p className="academic-result">{item.badge}</p>}
