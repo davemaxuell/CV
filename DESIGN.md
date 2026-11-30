@@ -61,14 +61,16 @@ Small surfaces use 0 2px 8px 1px rgba(0,0,0,.04). Expandable rows have a 1px sol
 
 ## Shapes
 
-8px card corners. Section headings use General Sans medium in title case, 24px desktop / 20px mobile, orange text and a fine solid rule filling the remaining width; no enclosing badge. Inspired by the restrained heading hierarchy of paco.me and brittanychiang.com, adapted to the existing palette. Project cards use a two-column grid, stacking below 600px, with complete descriptions and direct links where available. No horizontal browsing is required to find a project.
+8px card corners. Section headings use General Sans medium in title case, 24px desktop / 20px mobile, orange text and a fine solid rule filling the remaining width; no enclosing badge. Inspired by the restrained heading hierarchy of paco.me and brittanychiang.com, adapted to the existing palette. Projects are single-column case-study rows: the evidence figure, its tabs, and its caption on the left (5/12), the reasoning on the right (7/12). Rows stack below a 720px section width. A two-column grid was compared and rejected because it ran 27% taller and left text-only projects half empty. No horizontal browsing is required to find a project.
 
 ## Components
 
 - Experience/education rows start closed, with an organization logo, title, role, date, and rotating chevron. Long names truncate only when closed; opening reveals the full name and all details.
 - Skills use equal-width white buttons in a four-column grid when the section is at least 840px wide, and two columns on smaller screens. Each has a disclosure chevron; selecting one expands the original category details.
 - Tech stack uses standalone real marks and moves at 30px/second, with hover/focus, visibility, and manual pause. Reduced motion shows a static list.
-- Projects use plain text cards with dates, titles, descriptions, and a detail link. They scroll with touch or previous/next controls. No invented preview artwork or placeholder tiles. Details use a plain document layout with bullet lists, not icon boxes and tag pills.
+- Each project row shows a real figure with a caption that says what it shows, then the date, title, result, three labeled lines (Problem, Approach, Outcome), the stack, and direct links. Every row opens a case study in a plain document layout: the problem and why it is hard, key decisions with their reasons, evaluation, results, limitations, and role. Figures come only from the project's own repository, public page, or running software (`public/projects/SOURCES.md`); no invented preview artwork or placeholder tiles.
+- The About summary uses labeled groups (Education, Scholarships, Languages, Core Stack, Understands, Experimenting, Interests) with sub-bullets, in two balanced columns when the column is at least 640px wide.
+- Language Skills is one line grouped by language, each with its credentials and years. Below 600px each language takes its own line.
 - Publications use the same expandable vocabulary; recognition has a thin green rule and dotted leaders.
 - Contact is an unboxed form that opens an email draft, explicitly avoiding a false delivery claim.
 - Page entrance is an opacity-only 400ms reveal with the reference's measured spring curve. Accordion height uses a 400ms spring; chevron rotation shares that curve. Hover changes stay small. Reduced motion suppresses nonessential animation.

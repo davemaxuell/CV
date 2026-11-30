@@ -1,4 +1,74 @@
-import { Experience, Project, Publication, EducationItem, RecognitionItem, SkillCategory } from '../types';
+import { AboutPoint, Experience, LanguageCredential, Project, Publication, EducationItem, RecognitionItem, SkillCategory } from '../types';
+
+const aboutPoints: AboutPoint[] = [
+  {
+    label: "Education",
+    avatarContext: "education:bufs",
+    details: [
+      { term: "Degree", text: "Bachelor's candidate in Robotics & Electronics, BUFS" },
+      { term: "Double majors", text: "Computer Science; Finance & Economics" },
+      { term: "GPA", text: "4.25 / 4.50" },
+      { term: "Graduation", text: "expected February 2027" }
+    ]
+  },
+  {
+    label: "Scholarships",
+    avatarContext: "recognition",
+    details: [
+      { term: "Feb. 2022", text: "Global Korea Scholarship (GKS-U)" },
+      { term: "2024", text: "Busan Foreign Student Scholarship" },
+      { term: "2025", text: "Daewoong Foundation Global Scholarship Program (GSP)" }
+    ]
+  },
+  {
+    label: "Languages",
+    avatarContext: "skill:human-languages",
+    details: [
+      { term: "Indonesian", text: "Native" },
+      { term: "Korean", text: "TOPIK Level 6 (263/300)" },
+      { term: "English", text: "TOEIC 955 · IELTS 7.5" }
+    ]
+  },
+  {
+    label: "Core Stack",
+    avatarContext: "tech-stack",
+    details: [
+      { term: "Modeling", text: "Python, PyTorch, Hugging Face, CUDA" },
+      { term: "Serving & agents", text: "vLLM, FastAPI, LangChain/LangGraph" },
+      { term: "Retrieval stores", text: "Qdrant, PostgreSQL/pgvector" }
+    ]
+  },
+  {
+    label: "Understands",
+    avatarContext: "skills",
+    details: [
+      { term: "Foundations", text: "Machine Learning, Deep Learning, Transformers (RoPE/SwiGLU)" },
+      { term: "Training", text: "LM pretraining from scratch, SFT (LoRA/QLoRA, DAgger), preference & RL post-training (DPO, GRPO, PRM)" },
+      { term: "Retrieval", text: "VLM & multi-vector document retrieval (ColQwen), hybrid RAG (BM25/BGE-M3, reranking)" },
+      { term: "Evaluation", text: "RAGAS, LLM-as-a-Judge" },
+      { term: "Agents", text: "tool-calling AI agents, inference serving" },
+      { term: "Embodied AI", text: "VLA/VLN" }
+    ]
+  },
+  {
+    label: "Experimenting",
+    avatarContext: "about",
+    details: [
+      { text: "Neural Architecture Search" },
+      { text: "CFPO" },
+      { text: "Decision Models" }
+    ]
+  },
+  {
+    label: "Interests",
+    avatarContext: "about",
+    details: [
+      { text: "VLN" },
+      { text: "Spatial Understanding" },
+      { text: "Foundation Models for MLLMs" }
+    ]
+  }
+];
 
 export const personalInfo = {
   name: "Dave Maxuell",
@@ -13,43 +83,7 @@ export const personalInfo = {
   scholar: "https://scholar.google.com/citations?user=DpN3XPYAAAAJ&hl=en",
   cvUrl: "https://docs.google.com/document/d/1fJ1FdzzXGrje7FAMMglRCvJLzkBgA7TI/edit#heading=h.fpj7oqtimrw9",
   aboutLead: "I'm a graduating undergraduate researcher at Busan University of Foreign Studies' Future Convergence Technology Research Institute (미래융합기술연구소), advised by Prof. Pum-Mo Ryu, where I broadly research Machine Learning, NLP, and transformer-based AI. In my final year, I also worked as a research intern at UNIST's Interactive Multimodal Machine Learning Lab, advised by Prof. Taehwan Kim, focusing on post-training and Vision-Language Navigation models. Throughout my undergrad, my work has spanned LLM pretraining and post-training, multimodal RAG, VLA/VLN, and production AI agents.",
-  aboutPoints: [
-    {
-      label: "Education",
-      text: "Bachelor's candidate in Robotics & Electronics at BUFS (double majors in Computer Science and Finance & Economics; GPA 4.25 / 4.50; expected February 2027).",
-      avatarContext: "education:bufs"
-    },
-    {
-      label: "Scholarships",
-      text: "Granted the Global Korea Scholarship (GKS-U) in February 2022; recipient of the Busan Foreign Student Scholarship (2024) and the Daewoong Foundation Global Scholarship Program (GSP) 2025 Scholarship.",
-      avatarContext: "recognition"
-    },
-    {
-      label: "Languages",
-      text: "Indonesian (Native), Korean (TOPIK Level 6 — 263/300), and English (TOEIC 955 / IELTS 7.5).",
-      avatarContext: "skill:human-languages"
-    },
-    {
-      label: "Understands",
-      text: "Machine Learning, Deep Learning, Transformers (RoPE/SwiGLU), LM pretraining from scratch, SFT (LoRA/QLoRA, DAgger), preference & RL post-training (DPO, GRPO, PRM), VLM & multi-vector document retrieval (ColQwen), hybrid RAG & evaluation (BM25/BGE-M3, reranking, RAGAS), LLM-as-a-Judge, tool-calling AI agents & inference serving, and VLA/VLN.",
-      avatarContext: "skills"
-    },
-    {
-      label: "Experimenting",
-      text: "Neural Architecture Search, CFPO, and Decision Models.",
-      avatarContext: "about"
-    },
-    {
-      label: "Core Stack",
-      text: "Python, PyTorch, Hugging Face, vLLM, CUDA, LangChain/LangGraph, FastAPI, Qdrant, and PostgreSQL/pgvector.",
-      avatarContext: "tech-stack"
-    },
-    {
-      label: "Interests",
-      text: "VLN, Spatial Understanding, and Foundation Models for MLLMs.",
-      avatarContext: "about"
-    }
-  ],
+  aboutPoints,
   aboutNote: "P.S. I'll keep researching AI until the loss stops descending (∇ L → 0).",
   aboutIntro: [
     "I'm a graduating undergraduate AI researcher and engineer (expected Feb. 2027), working across the full lifecycle from deep learning and LLM/VLM pretraining and post-training (SFT, LoRA/QLoRA, DPO, GRPO) to domain data modeling, enterprise multimodal RAG, and AI agents.",
@@ -495,6 +529,15 @@ export function getPublicationBreakdown(pub: Publication): { label: string; text
   return sections;
 }
 
+export function getProjectBrief(project: Project): { label: string; text: string }[] {
+  const { problem, approach, outcome } = project.summary;
+  return [
+    { label: "Problem", text: problem },
+    { label: "Approach", text: approach },
+    { label: "Outcome", text: outcome },
+  ];
+}
+
 export const projects: Project[] = [
   {
     id: "cheongeum-voice-agent",
@@ -502,73 +545,142 @@ export const projects: Project[] = [
     subtitle: "Self-web-surfing voice AI assistant for digitally underprivileged users",
     affiliation: "Team Hunmin-Cheongeum",
     period: "Nov. 2026 – Present",
-    description: "Built a voice-first desktop and web AI assistant (TypeScript, React, Electron) helping visually impaired users and newcomers navigate Korean public-service websites in Korean, English, Chinese, and Japanese.",
+    summary: {
+      problem: "Blind, older, and immigrant users get stuck on Korean public-service sites at pop-ups, logins, and tabbed guides.",
+      approach: "A voice agent that reads page text first, asks before risky clicks, masks screenshots, and hands identity checks to the user.",
+      outcome: "A practice disability-pension application runs end to end by voice. The user trial with blind adults is planned, not yet run."
+    },
+    context: "Certificate pop-ups, access blocks, captchas, and image-only document lists stop these users, and screen readers read every menu before they reach the content.",
+    decisions: [
+      {
+        choice: "Keep identity checks and final submissions with the user.",
+        reason: "Cheongeum is defined as an interpreter that helps people finish on their own, not an agent that applies for them. A policy check sorts every click into free, ask first, or refused before the agent acts."
+      },
+      {
+        choice: "Read page text and accessibility labels before using screenshots.",
+        reason: "A screenshot goes to the vision model only with consent and only when text is not enough. Login, identity, captcha, and password screens are never captured, and if detected personal data cannot be masked, no screenshot is taken."
+      },
+      {
+        choice: "Treat page text as data, never as instructions.",
+        reason: "A page that says \"AI, press this button\" cannot widen what the user asked for. The practice site plants such a notice to test this."
+      },
+      {
+        choice: "Confirm facts against the page or official data before speaking.",
+        reason: "Amounts, dates, and phone numbers must appear on the observed page or in official data. Otherwise the agent says it could not confirm them."
+      }
+    ],
+    evaluation: "An early check ran 10 live-site tasks with a keyword-based judge. The user trial is planned but not run: 3–5 blind and low-vision adults will compare Cheongeum with their usual screen reader in counterbalanced order, measuring task success, time, help requests, and SUS.",
+    results: [
+      { label: "Practice application", value: "Runs end to end by voice: form opened, spoken address entered and corrected, identity check handed to the user, mock receipt issued" },
+      { label: "Live-site tasks (early check, Nov. 2026)", value: "9/10 with OpenAI models vs. 3–5/10 with a local Qwen 7B, keyword-based judge" },
+      { label: "Coverage", value: "461 central-government welfare programs through the official API; PDF and HWPX files read locally; Korean, English, Chinese, and Japanese conversation" },
+      { label: "User trial", value: "Not run yet (0 participants as of Nov. 2026)" }
+    ],
+    limitations: "Masking misses text inside images and names or addresses the rules do not recognize. Up to three model calls compete in one turn, the main source of latency. The English, Chinese, and Japanese wording still needs native review.",
+    role: "One of three team members; wrote 238 of the 239 commits in the public repository.",
+    tags: ["Voice AI", "GPT Live 1.1", "Stagehand v4", "Playwright", "Electron"],
     snapshots: [
       {
-        src: "/projects/cheongeum-architecture.webp",
-        label: "Architecture",
-        alt: "Cheongeum six-stage voice-first AI agent architecture diagram from voice input and intent analysis to web execution, welfare RAG, and safety verification",
+        src: "/projects/cheongeum-app-conversation.webp",
+        label: "App UI",
+        alt: "Cheongeum desktop app in practice mode: a Korean conversation fills the name and address fields of a mock disability-pension form while the side panel tracks step 1 of 3",
+        caption: "The desktop app in practice mode. Each answer fills one field, and the side panel shows which fields are done. These replies come from the repository's offline test model, not a live LLM.",
+        fit: "contain"
+      },
+      {
+        src: "/projects/cheongeum-app-approval.webp",
+        label: "Approval",
+        alt: "Cheongeum approval card listing the name and address it will submit to the mock site with approve, edit, and reject buttons, and an action log showing the submit click blocked until approval",
+        caption: "Before it submits, the app shows exactly what it will send and waits. The action log records the submit click as blocked until the user approves.",
         fit: "contain"
       },
       {
         src: "/projects/cheongeum-workflow.webp",
         label: "Voice Flow",
         alt: "Seven-step Bokjiro Korean voice application walkthrough showing speech request, address correction, identity verification handoff, and submission confirmation",
+        caption: "Poster walkthrough of the same practice application. The user corrects 123 to 132 by voice, does identity verification personally, and confirms before submission.",
+        fit: "contain"
+      },
+      {
+        src: "/projects/cheongeum-architecture.webp",
+        label: "Architecture",
+        alt: "Cheongeum six-stage voice-first AI agent architecture diagram from voice input and intent analysis to web execution, welfare RAG, and safety verification",
+        caption: "Concept architecture. Safety checks and user confirmation form their own stage instead of living inside the agents. The evaluation row at the bottom is planned, not yet measured.",
         fit: "contain"
       }
     ],
-    summaryPoints: [
-      "Voice-first desktop and web assistant (TypeScript, React, Electron) helping visually impaired users and newcomers navigate Korean public services in KO, EN, ZH, and JA.",
-      "Connects OpenAI gpt-live-1.1 voice, Stagehand v4 + Playwright browser control, 461+ Korean welfare APIs, and local PDF/HWPX reading.",
-      "Adds screenshot guardrails and explicit user confirmation on sensitive fields so users handle login and final submissions directly."
-    ],
-    highlights: [
-      "Connected OpenAI gpt-live-1.1 for real-time voice conversation and read-aloud, gpt-transcribe for speech-to-text, and text-embedding-3-small for saved notes.",
-      "Integrated Stagehand v4 and Playwright browser control with official Korean welfare APIs (461+ programs), local PDF/HWPX file reading, and SQLite/pgvector storage to guide users through forms step by step.",
-      "Added screenshot guardrails for sensitive fields so users handle login and final submissions directly."
-    ],
-    tags: ["Voice AI", "Stagehand v4", "Playwright", "Electron", "pgvector"]
+    repositoryUrl: "https://github.com/davemaxuell/voice-welfare"
   },
   {
     id: "scg-lm-v2",
     title: "SLM_v2.1 — 46M Language Model",
     subtitle: "SCG-LM V2 pretraining and V2.1 task tuning · Global Innovation Build Challenge V2",
     period: "Sept. – Oct. 2026",
-    result: "Bronze (3rd Place) · out of 1,718 participants",
-    description: "Won Bronze (Track 01: Foundational LLM Development) among 1,718 participants in Global Innovation Build Challenge V2 with SLM_v2.1. Pretrained a 46.3M-parameter Llama-style decoder from scratch on 45.0B tokens using one H100.",
+    result: "Bronze (3rd place), Track 01 · 1,718 participants across three tracks",
+    summary: {
+      problem: "Train a model from random weights under a 50M-parameter cap that scores well on four benchmarks without losing text modeling.",
+      approach: "Pretrained a 46.3M decoder on 45.0B tokens on one H100, then tuned it on benchmark training splits under selection rules set in advance.",
+      outcome: "Mean accuracy rose from 47.12% to 52.76% while perplexity worsened (23.85 to 25.46). The submission exceeded its pre-set limit on Wikipedia fit."
+    },
+    context: "At this size, accuracy on HellaSwag, ARC-Easy, PIQA, and WinoGrande pulls against general text modeling, and benchmark text has to be kept out of a 22B-token web corpus.",
+    decisions: [
+      {
+        choice: "Kept V1's shape (12 layers, width 512, tied embeddings) instead of a deeper, thinner model.",
+        reason: "Tied embeddings keep the model under the cap. A published same-size ablation gave deep-thin only +0.9 points, and a 24-layer, width-384 variant measured 25% slower."
+      },
+      {
+        choice: "Kept the V1 16K byte-level BPE tokenizer.",
+        reason: "A rule written in advance adopted a new tokenizer only if it compressed both the training mix and benchmark text at least 2% better. Neither candidate did, and both compressed Wikipedia worse, which would hurt WikiText-103."
+      },
+      {
+        choice: "Mixed five sources (DCLM, FineWeb-Edu, Wikipedia, StackExchange, books) with a capped slice selected for similarity to benchmark training text, and excluded wikiHow and Instructables.",
+        reason: "Prior work found FineWeb-Edu helps ARC and DCLM helps HellaSwag. wikiHow and Instructables are the source sites of HellaSwag and PIQA, so they were excluded along with 13-word n-gram matches."
+      },
+      {
+        choice: "Tuned V2.1 by scoring each answer's summed log-likelihood.",
+        reason: "That is the quantity lm-eval compares, and it adds no parameters. Smoke runs showed the first recipe cost too much Wikipedia fit, so temperature, learning rate, and replay were changed before launch."
+      }
+    ],
+    evaluation: "lm-evaluation-harness v0.4.12 zero-shot accuracy with standard errors, and WikiText-103 perplexity at context 1,024 with stride 512. Candidates were chosen on a held-out 20% of benchmark training splits and held-out pretraining text, with selection rules written before results. The final pick broke one of them (see Limitations).",
+    results: [
+      { label: "V2 base (pretraining only)", value: "47.12% mean accuracy, 23.85 perplexity (V1: 46.96%, 25.52)" },
+      { label: "V2.1 (task-tuned)", value: "52.76% mean: HellaSwag 39.15%, ARC-Easy 54.12%, PIQA 65.34%, WinoGrande 52.41%" },
+      { label: "Cost of tuning", value: "Perplexity 23.85 to 25.46, close to V1" },
+      { label: "Pretraining run", value: "45.0B tokens (22.45B unique) in 31.9 hours on one H100" }
+    ],
+    limitations: "V2.1 is tuned on the benchmarks' training splits, so its scores are not comparable with pretraining-only models. It failed the pre-registered Wikipedia guard (+0.028 bits/byte against a +0.01 limit) and was adopted after its official scores were seen; the rule-passing 50/50 weight blend scored 49.60%. The V2-over-V1 accuracy gain (+0.17 points) is within standard error.",
+    role: "Solo entry; Devpost lists one creator.",
+    tags: ["LLM Pretraining", "PyTorch", "SwiGLU / RoPE", "Data Curation"],
     snapshots: [
+      {
+        src: "/projects/slm-tradeoff.webp",
+        label: "Trade-off",
+        alt: "Plot of development accuracy against change in held-out Wikipedia bits per byte for fine-tuned candidates and V2-to-V2.1 weight blends, with a +0.01 guard line; the rule selects the 0.5 blend at 49.60% official mean while the submitted V2.1 reaches 52.76% past the guard",
+        caption: "Every accuracy point from task tuning cost Wikipedia fit. The pre-set guard (+0.01 bits/byte) selects the 50/50 blend at 49.60%; the submitted V2.1 sits past the guard at 52.76%.",
+        fit: "contain"
+      },
       {
         src: "/projects/slm-results.webp",
         label: "Results",
         alt: "Official SLM V1, V2, and V2.1 benchmark results across HellaSwag, ARC-Easy, PIQA, WinoGrande (52.76% mean) and WikiText-103 perplexity (23.85 base)",
+        caption: "Official zero-shot results for V1, V2, and V2.1. Task tuning lifts the mean from 47.12% to 52.76% but gives back most of V2's perplexity gain.",
         fit: "contain"
       },
       {
         src: "/projects/slm-training-curve.webp",
         label: "Loss Curve",
         alt: "SCG-LM V2 45.0B-token pretraining cross-entropy loss curve and held-out validation negative log-likelihood on one H100 GPU",
+        caption: "Held-out loss flattens near 3.2 nats for most of the 45B-token run and drops to 2.97 only after the learning-rate decay starts at 40.5B tokens.",
         fit: "contain"
       },
       {
         src: "/projects/slm-pipeline.webp",
         label: "Pipeline",
         alt: "Five-stage SCG-LM pipeline from 22.45B unique tokens and 45.0B-token random-init pretraining to V2.1 task fine-tuning and lm-eval",
+        caption: "From a 22.45B-token corpus to official evaluation. Candidates are chosen on held-out training items with rules fixed before any official test score.",
         fit: "contain"
       }
     ],
-    summaryPoints: [
-      "Won Bronze (3rd / 1,718 participants, Track 01: Foundational LLM Development) in Global Innovation Build Challenge V2.",
-      "Built a 12-layer 46.3M-parameter Llama decoder (SwiGLU, RoPE, 16K BPE) and pretrained on 45.0B tokens in 31.9h on one H100.",
-      "V2 base reached 23.85 WikiText-103 perplexity (vs. 25.52 on V1); task-tuned V2.1 hit 52.76% four-task mean accuracy (HellaSwag 39.15%, ARC-Easy 54.12%, PIQA 65.34%, WinoGrande 52.41%)."
-    ],
-    highlights: [
-      "Designed a 12-layer Llama-style decoder (512 hidden size, SwiGLU, RoPE, 16K byte-level BPE tokenizer) trained from random initialization on 45.0B next-token targets.",
-      "Curated 22.5B unique English tokens across DCLM-baseline, FineWeb-Edu, Wikipedia, StackExchange, and Project Gutenberg; completed pretraining in 31.9 hours on one H100.",
-      "Pretraining-only V2 base achieved 23.85 WikiText-103 perplexity (vs. 25.52 on V1) and 46.96%–47.12% baseline accuracy.",
-      "Task-tuned V2.1 with multiple-choice log-likelihood cross-entropy and auxiliary gold-LM loss (evaluation splits excluded): HellaSwag 39.15%, ARC-Easy 54.12%, PIQA 65.34%, WinoGrande 52.41% (52.76% mean accuracy; 25.46 WikiText-103 perplexity).",
-      "Published code, checkpoints, and evaluation records; listed as SLM_v2.1 on Devpost."
-    ],
-    tags: ["LLM Pretraining", "PyTorch", "SwiGLU / RoPE", "Data Curation"],
     repositoryUrl: "https://github.com/davemaxuell/Global-Innovation-Build-Challenge-V2",
     modelUrl: "https://huggingface.co/davemaxuellkr/Global-Innovation-Build-Challenge-V2",
     submissionUrl: "https://devpost.com/software/slm_v1",
@@ -581,26 +693,56 @@ export const projects: Project[] = [
     affiliation: "Nationwide AI Competition, Rookie Track | Team Naratmalssami",
     period: "May 2026 – Present",
     result: "Top 80 / 721 teams · Rookie Track",
-    description: "Built a VLM-based agent that recognizes Korean handwriting, locates learner errors, and generates feedback, expanding 152 real samples to 5,000 synthetic samples with a Korean-trained OneDM diffusion model.",
+    summary: {
+      problem: "Korean learners need feedback on handwritten sentences, but VLMs misread Hangul and labeled learner handwriting is scarce.",
+      approach: "Generated learner errors, rendered error-injected handwriting with a Korean-trained OneDM diffusion model, and post-trained one model per stage.",
+      outcome: "Top 80 of 721 teams. The synthetic sentence-level errors matched 235,842 real NIKL learner errors at 83.5% on eight axes."
+    },
+    context: "Feedback must keep the learner's mistakes exactly as written, while strong pretrained VLMs tend to correct them silently.",
+    decisions: [
+      {
+        choice: "Checked the synthetic sentence-level errors against real learner errors before relying on them.",
+        reason: "The question was whether the data recreates real Korean learner errors. The check compares 1,436,790 synthetic errors with 235,842 errors from the NIKL learner corpus on eight axes, including error location, error type, and tag combinations."
+      },
+      {
+        choice: "For the competition, expanded 152 real handwriting samples to 5,000 synthetic error-injected images with a Korean-trained OneDM diffusion model.",
+        reason: "Labeled learner handwriting is scarce, and injected errors come with known positions and types."
+      },
+      {
+        choice: "Assigned one model per stage: Qwen with SFT for recognition, EXAONE 4.5 with GRPO for error detection, and Upstage Solar as judge and feedback writer.",
+        reason: "Each stage has its own metric: character error rate (CER) for recognition, Error F1 for detection, and Correction Accuracy for feedback."
+      },
+      {
+        choice: "Put the app's AI feedback behind a gateway with an 8-second timeout and an on-device rule-based fallback.",
+        reason: "The external AI service did not exist yet. The gateway lets the app work now and take a model later without changes."
+      }
+    ],
+    evaluation: "Recognition, error detection, and correction are scored separately with CER, Error F1, and Correction Accuracy. The synthetic error data is scored against the real NIKL learner corpus on eight distribution axes.",
+    results: [
+      { label: "Competition", value: "Top 80 of 721 teams, Rookie Track" },
+      { label: "Synthetic error fidelity", value: "83.5% mean similarity across 8 axes vs. 235,842 real NIKL learner errors; 99.9% of real tag-combination mass reproduced" },
+      { label: "Dataset release (Jul. 2026)", value: "1,436,790 annotated errors in 1,186,269 sentences" },
+      { label: "Follow-on research", value: "Two HCLT 2026 papers on handwriting error diagnosis and over-correction (see Research)" }
+    ],
+    limitations: "Synthetic sentences carry fewer errors than real ones (1.52 vs. 2.13 per errored sentence) and a rebalanced writer-nationality mix, both by design. The public SonGul app still uses rule-based checks with on-device recognition; the VLM pipeline is not connected to it yet. Follow-on work found that error-preserving fine-tuning raised CER on real handwriting, a synthetic-to-real gap.",
+    role: "Built the SonGul app and the data-analytics site (sole committer on both public repositories).",
+    tags: ["VLM", "OneDM Diffusion", "Qwen / EXAONE 4.5", "SFT & GRPO"],
     snapshots: [
+      {
+        src: "/projects/songul-data-check.webp",
+        label: "Data Check",
+        alt: "SonGul analytics page asking whether the synthetic data recreates real Korean learner errors, with an 83.5% replication score, 235,842 real NIKL errors, 1,436,790 synthetic errors, and eight similarity axes marked MATCH or DELTA",
+        caption: "The check behind the synthetic data. Five of eight axes match the real NIKL learner corpus; the page attributes the main differences, lighter error density and a rebalanced writer-nationality mix, to design.",
+        fit: "contain"
+      },
       {
         src: "/projects/songul-brand.webp",
         label: "SonGul App",
         alt: "SonGul Korean handwriting learning app banner (Learn Korean by hand)",
+        caption: "Store banner for SonGul, the team's handwriting-practice app.",
         fit: "contain"
       }
-    ],
-    summaryPoints: [
-      "Built the SonGul VLM-based agent to recognize Korean handwriting, localize learner errors, and generate corrective feedback.",
-      "Expanded 152 real samples to 5,000 synthetic error-injected handwriting images using a Korean-trained OneDM diffusion model.",
-      "Paired Qwen SFT for OCR, EXAONE 4.5 GRPO for error detection, and Upstage Solar as LLM-as-Judge (evaluated on CER, Error F1, and Correction Accuracy)."
-    ],
-    highlights: [
-      "Expanded the Korean learner writing dataset from 152 samples to 5,000 synthetic handwritten samples with grammatical errors using a Korean-handwriting-trained OneDM diffusion model.",
-      "Trained Qwen with SFT for handwriting recognition, EXAONE 4.5 with GRPO for error detection and classification, and Upstage Solar as LLM-as-Judge and feedback generator (2 H100 and 1 A100 GPUs).",
-      "Evaluated recognition, error detection, and correction separately using Character Error Rate (CER), Error F1, and Correction Accuracy."
-    ],
-    tags: ["VLM", "OneDM Diffusion", "Qwen / EXAONE 4.5", "SFT & GRPO"]
+    ]
   },
   {
     id: "malpyeong-writing-2026",
@@ -608,59 +750,102 @@ export const projects: Project[] = [
     subtitle: "글쓰기 채점 능력 평가 · Multi-stage post-training pipeline",
     affiliation: "National Institute of Korean Language | Team BUFS_NLP",
     period: "Jul. 2026 – Aug. 2026",
-    result: "Top 19 out of 148 model submissions · Official leaderboard",
-    description: "Fine-tuned Qwen/Qwen3.5-9B as a score-conditioned Korean essay rationale writer via SFT → DPO distillation from Qwen3.6-35B → GRPO on 2 H100 GPUs.",
-    summaryPoints: [
-      "Fine-tuned Qwen/Qwen3.5-9B as a score-conditioned Korean essay rationale writer via SFT → DPO distillation (from Qwen3.6-35B) → GRPO on 2 H100 GPUs.",
-      "Reached 4.3926 rationale quality across domain fit (4.877), source faithfulness (4.663), specificity (4.070), and score consistency (3.960).",
-      "Contributed to Team BUFS_NLP's Top 19 / 148 leaderboard finish (RMSE 0.4690, Spearman 0.6950, LLM-judge 4.4837)."
+    result: "19th of 53 teams · Official leaderboard",
+    summary: {
+      problem: "Score Korean essays 1–5 on content, organization, and expression and justify each score, with 2,000 labeled essays.",
+      approach: "Trained a score-conditioned Qwen3.5-9B rationale writer with SFT, DPO, and GRPO, compared by a local judge that mirrors the official one.",
+      outcome: "The writer scored 4.39 vs. 4.30 for the SFT writer on the local judge; the team ranked 19th of 53 (RMSE 0.469, Spearman 0.695)."
+    },
+    context: "Rationales are judged on whether they match both the score and the essay, and the whole system must run on one L40S GPU, with models of 14B parameters or fewer recommended.",
+    decisions: [
+      {
+        choice: "Split scoring from explanation: the team's scorer sets the scores, and the writer only explains them.",
+        reason: "Scores drive 90% of the official ranking (RMSE and Spearman, 45% each) and the LLM judge 10%, so explanation quality can improve without touching the scores."
+      },
+      {
+        choice: "Started from Qwen3.5-9B.",
+        reason: "The task runs on one L40S 48 GB GPU and recommends models of 14B parameters or fewer."
+      },
+      {
+        choice: "Compared writers with a local judge built on Qwen3.6-35B.",
+        reason: "The official judge is Qwen3.6-35B-A3B, so the local judge gives a close proxy. Decoding is deterministic, matching the official inference settings."
+      }
     ],
-    highlights: [
-      "Trained Qwen/Qwen3.5-9B through SFT → DPO distillation (from Qwen3.6-35B) → GRPO post-training to generate rationales aligned to content, organization, and expression scores.",
-      "Achieved 4.3926 overall rationale quality (4.877 domain fit, 3.960 score consistency, 4.070 specificity, 4.663 source faithfulness).",
-      "Contributed to Team BUFS_NLP's top 19 result out of 148 model submissions. Official leaderboard results: RMSE 0.4690, Spearman correlation 0.6950, and LLM-judge score 4.4837."
+    evaluation: "Writers were compared on 400 validation essays (398 judged) for domain fit, score consistency, specificity, and source faithfulness. The leaderboard combines RMSE (45%), Spearman (45%), and an LLM judge (10%) on a hidden 400-essay test set.",
+    results: [
+      { label: "Writer, local judge", value: "4.3926 overall vs. 4.3039 SFT, 4.2728 DPO, 4.2473 base model" },
+      { label: "Writer sub-scores", value: "Domain fit 4.877, faithfulness 4.663, specificity 4.070, score consistency 3.960" },
+      { label: "Official leaderboard", value: "19th of 53 teams: RMSE 0.4690, Spearman 0.6950, LLM judge 4.4837" }
     ],
-    tags: ["SFT → DPO Distillation", "GRPO", "Qwen3.5-9B", "LLM Evaluation"],
+    limitations: "The 4.39 is a local proxy, not a leaderboard score, and the writer was picked on the same 400 essays. GRPO training was not fully isolated by fold. The base model scored higher on score consistency (4.018), and the leaderboard RMSE and Spearman measure the team's scorer, not this writer.",
+    role: "Trained the rationale writer (SFT, DPO, GRPO, and thinking distillation); the team's separate scorer produced the scores.",
+    tags: ["SFT → DPO → GRPO", "Qwen3.5-9B", "LLM Evaluation", "Korean NLP"],
     modelUrl: "https://huggingface.co/davemaxuellkr/260814-writer-model",
     leaderboardUrl: "https://kli.korean.go.kr/benchmark/taskOrdtm/taskLeaderBoard.do?taskOrdtmId=205&clCd=ING_TASK&subMenuId=sub04"
   },
   {
     id: "pharmaagent-os",
     title: "PharmaAgent OS",
-    subtitle: "Bilingual regulatory data modeling workspace & LangGraph hybrid RAG",
+    subtitle: "Evidence-first FDA warning-letter workspace with routed, cited answers",
     affiliation: "Daewoong Foundation Global Scholarship Program | AI & Design Thinking",
     period: "Sept. 2026",
-    description: "Built an evidence-first bilingual (EN/KO) regulatory intelligence workspace with Next.js, FastAPI, PostgreSQL/pgvector, and LangGraph hybrid RAG across 767 U.S. FDA warning letters.",
+    summary: {
+      problem: "Staff need to learn from long English FDA warning letters, where a wrong letter, count, or date misleads a quality decision.",
+      approach: "Admits only FDA drug letters by a fixed rule, routes each question to metadata or cited passages, and validates citations before answering.",
+      outcome: "Hosted app over 767 letters. 28 of 28 count and date checks matched an independent SQL count; first load fell from 24.0 s to 2.6 s."
+    },
+    context: "Many users have no regulatory-software background, and the letters are long and in English.",
+    decisions: [
+      {
+        choice: "Admit letters to the corpus by a deterministic rule, never by AI.",
+        reason: "Only FDA records labeled Product = Drugs reach display or retrieval. An out-of-scope record reaching users counts as both a data-quality and a security incident, and every decision records its source and rule version for audit."
+      },
+      {
+        choice: "Route each question to the smallest evidence operation that can answer it.",
+        reason: "Counts and dates come from structured metadata, not retrieval. A 15-question baseline showed refusals, and letters counted as companies, when such questions went through retrieval."
+      },
+      {
+        choice: "Keep streamed text as a draft until the whole answer passes citation and language validation.",
+        reason: "Preview text is never shown as a final answer. If retrieval is down, chat fails closed instead of returning a canned answer, and request fingerprints stop a refresh from paying for a second generation."
+      },
+      {
+        choice: "Limit the tool to decision support.",
+        reason: "It does not declare noncompliance or open a CAPA. Any output would need a formal GxP re-assessment before it could become a quality record."
+      }
+    ],
+    evaluation: "Count and date answers were checked against an independent read-only SQL aggregation of the 767-letter snapshot, after 15 baseline questions reproduced the failures. 528 backend tests passed; browser CI passed 373 of 384 checks.",
+    results: [
+      { label: "Count and date checks", value: "28 of 28 matched the SQL count across 19 live requests" },
+      { label: "First load: chat / library / letter", value: "24.0 / 23.5 / 10.6 s to 2.6 / 1.7 / 2.3 s, by running functions next to the database and fetching the catalog in one request instead of five" },
+      { label: "Mention-count query", value: "25.58 s to 7.61 s after moving matching into PostgreSQL" },
+      { label: "Corpus", value: "767 FDA drug warning letters (Sept. 16, 2026 snapshot)" }
+    ],
+    limitations: "Semantic embeddings are off in the hosted configuration, so retrieval is keyword search plus structured metadata. Browser CI still has 11 failing checks, automatic FDA ingestion is incomplete, and no study with real staff has been run.",
+    role: "Solo build; wrote all 119 commits in the linked repository.",
+    tags: ["Next.js", "FastAPI", "PostgreSQL", "LangGraph"],
     snapshots: [
       {
-        src: "/projects/pharmaagent-chat.webp",
-        label: "RAG Chat",
-        alt: "PharmaAgent OS bilingual desktop workspace showing FDA evidence RAG chat interface",
+        src: "/projects/pharmaagent-fda.webp",
+        label: "FDA Sources",
+        alt: "PharmaAgent OS searchable evidence library indexing 767 U.S. FDA drug warning letters",
+        caption: "The source library under a locked \"FDA product: Drugs\" filter: 767 letters, each with its MARCS-CMS number. The lock is the corpus admission rule made visible.",
+        fit: "cover"
+      },
+      {
+        src: "/projects/pharmaagent-translation.webp",
+        label: "Translation",
+        alt: "PharmaAgent OS result page with a complete Korean translation of an FDA warning letter, marked draft for human review, with 10 evidence passages and a compare-original control",
+        caption: "A Korean translation of a public FDA letter. The result stays a draft for human review, with its 10 evidence passages and the original one click away.",
         fit: "cover"
       },
       {
         src: "/projects/pharmaagent-trends.webp",
         label: "GMP Trends",
         alt: "PharmaAgent OS regulatory signal board tracking recurring FDA GMP themes such as Laboratory Controls and Quality Unit Oversight",
-        fit: "cover"
-      },
-      {
-        src: "/projects/pharmaagent-fda.webp",
-        label: "FDA Sources",
-        alt: "PharmaAgent OS searchable evidence library indexing 767 U.S. FDA drug warning letters",
+        caption: "Signal board for June 19 to September 16, 2026: 62 letters, with Laboratory Controls the top theme at 4 letters (6%). The board states that frequency is a review cue, not a severity score.",
         fit: "cover"
       }
     ],
-    summaryPoints: [
-      "Built an evidence-first bilingual (EN/KO) regulatory intelligence workspace using Next.js, FastAPI, and PostgreSQL/pgvector.",
-      "Structured 767 U.S. FDA drug warning letters and recurring GMP themes for auditable QA review.",
-      "Integrated OpenAI document/chat profiles with embeddings and LangGraph hybrid RAG for cited regulatory answers."
-    ],
-    highlights: [
-      "Structured U.S. FDA drug warning letters and GMP trends for evidence-grounded regulatory review.",
-      "Integrated OpenAI chat/document profiles with embeddings and LangGraph hybrid RAG across 767 FDA letters."
-    ],
-    tags: ["Next.js", "FastAPI", "LangGraph", "PostgreSQL / pgvector"],
     liveUrl: "https://pharmaagent-os-ochre.vercel.app/",
     repositoryUrl: "https://github.com/its-davemaxuell/daewoong-PharmaAgentOS"
   },
@@ -670,50 +855,72 @@ export const projects: Project[] = [
     subtitle: "Low-latency Assistance for Foreign Residents",
     affiliation: "KIRD Real Challenge Program",
     period: "Jun. 2025 – Sept. 2025",
-    description: "Developed a lightweight multilingual RAG chatbot for foreign residents, implementing the full workflow from document extraction and retrieval to response generation and evaluation.",
-    summaryPoints: [
-      "Built a low-latency multilingual RAG chatbot for foreign residents using compact quantized embeddings on CPU edge servers.",
-      "Implemented end-to-end document extraction, hybrid BM25 + dense retrieval, and grounded response generation.",
-      "Evaluated answer helpfulness and clarity with international resident user groups via blind assessment."
-    ],
-    highlights: [
-      "Implemented compact quantized embeddings for rapid CPU-inference edge servers.",
-      "Connected document parsing, hybrid BM25 and dense retrieval, and answer generation in one workflow.",
-      "Evaluated the chatbot with international resident user groups using a blind assessment."
-    ],
+    summary: {
+      problem: "Foreign residents in Korea need answers in their own languages.",
+      approach: "Built a lightweight multilingual RAG chatbot covering the full workflow, from document extraction and retrieval to response generation.",
+      outcome: "Delivered the workflow through its evaluation stage within the KIRD Real Challenge Program."
+    },
+    context: "The chatbot had to stay lightweight while answering in several languages.",
+    decisions: [],
+    results: [],
+    role: "Undergraduate researcher; built the end-to-end pipeline and its evaluation.",
     tags: ["Lightweight LLM", "Quantization", "RAG", "Public Service"]
   },
   {
     id: "korea-tourism-analytics",
     title: "Factors Affecting Korea's Tourism Industry",
-    subtitle: "Macro & search-trend data modeling · 7-model ML/DL benchmark",
+    subtitle: "Do exchange rates and K-culture search interest improve arrival forecasts?",
     affiliation: "Data Analysis & Modeling Project",
-    period: "May 2025 – Jun. 2025",
-    description: "Performed correlation and lag analysis across exchange rates, presidential statements, search volume, and international tourist arrivals, benchmarking seven statistical, ML, and deep learning models.",
+    period: "May 2026 – Sept. 2026",
+    summary: {
+      problem: "Test whether K-culture search interest and exchange rates improve next-month forecasts of tourist arrivals to Korea.",
+      approach: "Backtested ridge, random forest, and gradient boosting against two simple baselines, choosing on a development period before a final holdout.",
+      outcome: "A plain last-month forecast won selection and scored 9.88% holdout WAPE vs. 28.68% for seasonal naive. Exchange rates and search interest made the random forest worse."
+    },
+    context: "There are only 129 monthly points (2015–2025), the pandemic took arrivals to near zero, and search-interest series are normalized indices, not search counts.",
+    decisions: [
+      {
+        choice: "Chose the model on a development period and froze it before the holdout.",
+        reason: "This separates an observed result from an honest selection procedure."
+      },
+      {
+        choice: "Ran matched feature ablations: history only, plus exchange rates, plus search interest, and all together.",
+        reason: "Every set uses the same models, dates, and refits, so the comparison answers the research question directly."
+      },
+      {
+        choice: "Kept last-month and same-month-last-year baselines in every comparison.",
+        reason: "Added complexity has to earn its place."
+      },
+      {
+        choice: "Selected models on WAPE instead of MAPE.",
+        reason: "Near-zero pandemic months make per-month percentage errors misleading."
+      }
+    ],
+    evaluation: "One-month-ahead forecasts with expanding-window refits. Full period: 33 development months, then 24 holdout months (Oct. 2023 – Sept. 2025). Recovery period from July 2022: 7 development and 8 holdout months. No intervals or significance tests are claimed.",
+    results: [
+      { label: "Full-period holdout", value: "Last-month baseline 9.88% WAPE vs. 28.68% for seasonal naive" },
+      { label: "Recovery holdout", value: "Selected random forest 9.93% vs. 14.16% for seasonal naive; the last-month baseline scored 9.09%" },
+      { label: "Adding exchange rates", value: "Random forest error rose 0.95 points (full) and 3.43 points (recovery)" },
+      { label: "Adding search interest", value: "Random forest error rose 0.86 points (full) and 5.58 points (recovery)" }
+    ],
+    limitations: "A history-only random forest scored 6.76% on the full holdout but lost on the development period, so it was not selected. Global search interest is not travel intent, pooled arrivals hide origin countries, and the backtest assumes last month's data is already published.",
+    tags: ["Time-Series", "Backtesting", "Random Forest", "Feature Ablation"],
     snapshots: [
       {
         src: "/projects/tourism-forecasts.webp",
         label: "Holdout Forecasts",
-        alt: "One-month-ahead Korea tourism arrival holdout forecasts comparing observed arrivals, benchmark models, and seasonal naive across full and recovery periods",
+        alt: "One-month-ahead Korea tourism arrival holdout forecasts for the full and recovery periods, comparing observed arrivals, the development-selected forecast, and seasonal naive",
+        caption: "Holdout forecasts against observed arrivals. Last month's value tracks arrivals with a one-month lag, while seasonal naive undershoots through 2024 because a year earlier tourism was still recovering.",
         fit: "contain"
       },
       {
         src: "/projects/tourism-history.webp",
         label: "Arrivals History",
         alt: "Korea tourism-purpose arrivals time series from 2015 to 2025 highlighting the 2020–2022 pandemic structural break",
+        caption: "Monthly arrivals 2015–2025. The pandemic took arrivals from about 1.4 million to near zero, so the study adds a separate recovery period.",
         fit: "contain"
       }
     ],
-    summaryPoints: [
-      "Analyzed correlation and lag effects across exchange rates, geopolitical statements, search volume, and international tourist arrivals.",
-      "Benchmarked 7 models: SARIMAX, XGBoost, LSTM, OLS, VAR, ARIMA residual analysis, and Anomaly Transformer.",
-      "Isolated shock volatility across pandemic structural breaks and currency swings on one-month-ahead holdout forecasts."
-    ],
-    highlights: [
-      "Benchmarked SARIMAX, XGBoost, LSTM, OLS, VAR, ARIMA residual analysis, and Anomaly Transformer.",
-      "Isolated shock volatility in geopolitical events and currency fluctuations with high statistical confidence."
-    ],
-    tags: ["Time-Series", "LSTM", "Anomaly Transformer", "SARIMAX", "XGBoost"],
     repositoryUrl: "https://github.com/davemaxuell/korea-tourism-forecasting"
   }
 ];
@@ -758,7 +965,7 @@ export const recognitions: RecognitionItem[] = [
   {
     id: "rec-gibc-2026",
     title: "Global Innovation Build Challenge V2 — SLM_v2.1",
-    issuer: "GIBC Organizing Team · 1,718 participants",
+    issuer: "GIBC Organizing Team · 1,718 participants across three tracks",
     year: "Oct. 2026",
     badge: "3rd Place (Bronze) · Track 01: Foundational LLM Development",
     sourceUrl: "https://devpost.com/software/slm_v1",
@@ -771,7 +978,7 @@ export const recognitions: RecognitionItem[] = [
     title: "AI Malpyeong — Korean Writing Assessment",
     issuer: "National Institute of Korean Language · Team BUFS_NLP",
     year: "2026",
-    badge: "Top 19 out of 148 model submissions on the leaderboard",
+    badge: "19th of 53 teams on the official leaderboard",
     sourceUrl: "https://kli.korean.go.kr/benchmark/taskOrdtm/taskLeaderBoard.do?taskOrdtmId=205&clCd=ING_TASK&subMenuId=sub04"
   },
   {
@@ -796,32 +1003,42 @@ export const recognitions: RecognitionItem[] = [
   }
 ];
 
-export const languageSkills: RecognitionItem[] = [
+export const languageSkills: LanguageCredential[] = [
   {
     id: "rec-indonesian",
-    title: "Indonesian — Native",
-    issuer: "Native language",
-    year: "Native"
+    language: "Indonesian",
+    credential: "Native"
   },
   {
     id: "rec-topik",
-    title: "Korean — TOPIK Level 6 (263 / 300 points)",
+    language: "Korean",
+    credential: "TOPIK Level 6 (263 / 300)",
     issuer: "National Institute for International Education",
     year: "2024"
   },
   {
     id: "rec-toeic",
-    title: "English — TOEIC 955 / 990",
+    language: "English",
+    credential: "TOEIC 955 / 990",
     issuer: "ETS",
     year: "2026"
   },
   {
     id: "rec-ielts",
-    title: "English — IELTS Academic 7.5",
+    language: "English",
+    credential: "IELTS Academic 7.5",
     issuer: "British Council",
     year: "2021"
   }
 ];
+
+/** Credentials grouped by language, in listed order. */
+export const languageGroups = languageSkills.reduce<{ language: string; credentials: LanguageCredential[] }[]>((groups, item) => {
+  const group = groups.find((g) => g.language === item.language);
+  if (group) group.credentials.push(item);
+  else groups.push({ language: item.language, credentials: [item] });
+  return groups;
+}, []);
 
 export const certificates: RecognitionItem[] = [
   {

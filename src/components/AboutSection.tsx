@@ -8,7 +8,14 @@ export const AboutSection = () => (
       <ul className="about-points">
         {personalInfo.aboutPoints.map((point) => (
           <li key={point.label} data-avatar-context={point.avatarContext}>
-            <strong>{point.label}:</strong> {point.text}
+            <strong>{point.label}</strong>
+            <ul>
+              {point.details.map((detail) => (
+                <li key={detail.text}>
+                  {detail.term && <span className="about-term">{detail.term}:</span>} {detail.text}
+                </li>
+              ))}
+            </ul>
           </li>
         ))}
       </ul>

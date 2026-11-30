@@ -1,22 +1,14 @@
-import { useEffect, useState } from 'react';
 import type { Project } from '../types';
 import { X } from 'lucide-react';
 import { useDialog } from './useDialog';
 import { motion, useReducedMotion } from 'motion/react';
 import { gentleEase } from './motionSettings';
+import { ProjectFigure, ProjectLinks } from './ProjectEvidence';
 
-export const ProjectModal = ({ project, onClose }: { project: Project | null; onClose: () => void }) => {
-  const dialogRef = useDialog(!!project, onClose);
+export const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => void }) => {
+  const dialogRef = useDialog(true, onClose);
   const reduced = useReducedMotion();
-  const [snapIdx, setSnapIdx] = useState(0);
-
-  useEffect(() => {
-    setSnapIdx(0);
-  }, [project?.id]);
-
-  if (!project) return null;
   const snapshots = project.snapshots ?? [];
-  const activeSnap = snapshots[snapIdx] ?? snapshots[0];
 
   return (
     <motion.div ref={dialogRef} role="dialog" aria-modal="true" aria-label={project.title}
@@ -29,40 +21,55 @@ export const ProjectModal = ({ project, onClose }: { project: Project | null; on
         <p className="document-meta">{project.period}{project.affiliation && ` · ${project.affiliation}`}</p>
         <h2>{project.title}</h2>
         {project.result && <p className="project-result">{project.result}</p>}
-        {project.subtitle && <p>{project.subtitle}</p>}
-        {activeSnap && (
-          <div className="project-snapshot project-snapshot--modal">
-            <div className={`project-snapshot-frame project-snapshot-frame--${activeSnap.fit ?? 'contain'}`}>
-              <img
-                src={`${import.meta.env.BASE_URL}${activeSnap.src.replace(/^\//, '')}`}
-                alt={activeSnap.alt}
-                className="project-snapshot-img"
-              />
-            </div>
-            {snapshots.length > 1 && (
-              <div className="project-snapshot-bar" role="tablist" aria-label={`${project.title} snapshots`}>
-                {snapshots.map((snap, idx) => (
-                  <button
-                    key={snap.src}
-                    type="button"
-                    role="tab"
-                    aria-selected={snapIdx === idx}
-                    className={`project-snapshot-tab ${snapIdx === idx ? 'is-active' : ''}`}
-                    onClick={() => setSnapIdx(idx)}
-                  >
-                    {snap.label}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+        {project.subtitle && <p className="case-subtitle">{project.subtitle}</p>}
+        {snapshots.length > 0 && <ProjectFigure title={project.title} snapshots={snapshots} />}
+        <section className="case-section">
+          <h3>Problem</h3>
+          <p>{project.summary.problem} {project.context}</p>
+        </section>
+        {project.decisions.length > 0 && (
+          <section className="case-section">
+            <h3>Key decisions</h3>
+            <ul className="case-decisions">
+              {project.decisions.map((d) => (
+                <li key={d.choice}><strong>{d.choice}</strong> {d.reason}</li>
+              ))}
+            </ul>
+          </section>
         )}
-        <p>{project.description}</p>
-        {project.highlights.length > 0 && <ul>{project.highlights.map((item) => <li key={item}>{item}</li>)}</ul>}
+        {project.evaluation && (
+          <section className="case-section">
+            <h3>Evaluation</h3>
+            <p>{project.evaluation}</p>
+          </section>
+        )}
+        {project.results.length > 0 && (
+          <section className="case-section">
+            <h3>Results</h3>
+            <dl className="case-results">
+              {project.results.map((m) => (
+                <div key={m.label}>
+                  <dt>{m.label}</dt>
+                  <dd>{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+        {project.limitations && (
+          <section className="case-section">
+            <h3>Limitations</h3>
+            <p>{project.limitations}</p>
+          </section>
+        )}
+        {project.role && (
+          <section className="case-section">
+            <h3>Role</h3>
+            <p>{project.role}</p>
+          </section>
+        )}
         <p className="document-tools">{project.tags.join(' · ')}</p>
-        {project.modelUrl && <a className="project-link" href={project.modelUrl} target="_blank" rel="noopener noreferrer">Model on Hugging Face ↗</a>}
-        {project.certificateUrl && <a className="project-link" href={project.certificateUrl} target="_blank" rel="noopener noreferrer">Certificate ↗</a>}
-        {project.leaderboardUrl && <a className="project-link" href={project.leaderboardUrl} target="_blank" rel="noopener noreferrer">Official leaderboard ↗</a>}
+        <div className="project-actions case-links"><ProjectLinks project={project} /></div>
       </div>
     </motion.div>
   );

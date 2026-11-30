@@ -23,10 +23,11 @@ with sync_playwright() as p:
         assert page.evaluate('document.fonts.check(\'500 24px "General Sans"\')')
         assert page.evaluate('document.fonts.check(\'400 16px "Inter Display"\')')
         assert page.locator('.about-copy p').first.evaluate('(e)=>getComputedStyle(e).fontFamily').startswith('"Inter Display"')
-        about_points_text = page.locator('.about-points').inner_text()
-        assert 'Experimenting: Neural Architecture Search, CFPO, and Decision Models.' in about_points_text
-        assert 'LLM-as-a-Judge' in about_points_text
-        assert 'Interests: VLN, Spatial Understanding, and Foundation Models for MLLMs.' in about_points_text
+        about_points=page.locator('.about-points')
+        assert about_points.locator(':scope > li > strong').all_inner_texts()==['Education','Scholarships','Languages','Core Stack','Understands','Experimenting','Interests']
+        assert all(group.locator(':scope > ul > li').count()>=3 for group in about_points.locator(':scope > li').all())
+        about_points_text = about_points.inner_text()
+        assert all(s in about_points_text for s in ('Neural Architecture Search','CFPO','Decision Models','LLM-as-a-Judge','Spatial Understanding','Foundation Models for MLLMs','PostgreSQL/pgvector','expected February 2027'))
         assert '2027 Goal' not in about_points_text
         assert page.locator('.loss-landscape').count() == 0
         body_box = page.locator('.cv-content').bounding_box()
@@ -52,12 +53,16 @@ with sync_playwright() as p:
         page.locator('#skill-detail').wait_for()
         page.locator('.skill-chip').first.click()
         page.locator('#projects').scroll_into_view_if_needed()
-        assert page.locator('.project-grid .project-card').count()==7
+        cards=page.locator('.project-list .project-card')
+        assert cards.count()==7
+        for card in cards.all():
+            assert card.locator('.project-brief dt').all_inner_texts()==['Problem','Approach','Outcome'], card.locator('h3').inner_text()
+            assert card.get_by_role('button',name=f"Read case study: {card.locator('h3').inner_text()}",exact=True).count()==1
         assert page.locator('#projects .project-snapshot-img').count()==5
         for snap in page.locator('#projects .project-snapshot-img').all():
             snap.scroll_into_view_if_needed()
             assert snap.evaluate('(i)=>i.complete && i.naturalWidth>0 ? true : new Promise((r)=>{ i.addEventListener("load",()=>r(i.naturalWidth>0),{once:true}); i.addEventListener("error",()=>r(false),{once:true}); })'), snap.get_attribute('src')
-        assert page.locator('.project-grid').evaluate('(e)=>e.scrollWidth<=e.clientWidth')
+        assert page.locator('.project-list').evaluate('(e)=>e.scrollWidth<=e.clientWidth')
         for title in page.locator('.resume-title').all():
             assert title.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'), title.inner_text()
         assert page.locator('#experience .resume-summary').count()==7
@@ -71,7 +76,7 @@ with sync_playwright() as p:
         assert 'Abstract' in page.locator('#publications .publication-abstract').first.inner_text()
         pub_trigger.click()
         page.wait_for_timeout(260)
-        assert page.locator('#projects .project-summary-list li').count()>=14
+        assert page.locator('#projects .project-brief dd').count()==21
         assert 'GPA: 4.25 / 4.50 · Expected graduation: Feb. 2027' in page.locator('#education .resume-summary').first.inner_text()
         assert page.locator('#publications .resume-status').all_text_contents()==['Published in proceedings']*2
         hclt_links = page.get_by_role('link', name='View paper on KoreaScience:', exact=False)
@@ -95,7 +100,7 @@ with sync_playwright() as p:
         assert page.get_by_role('link',name='View certificate for SLM_v2.1 — 46M Language Model',exact=True).get_attribute('href')=='/certificates/GIBC_V2_SLM_v2_1_Bronze_Dave_Maxuell.pdf'
         assert page.get_by_role('link',name='View Korean Essay Scoring — AI Malpyeong on Hugging Face',exact=True).get_attribute('href')=='https://huggingface.co/davemaxuellkr/260814-writer-model'
         assert page.get_by_role('link',name='Official leaderboard: Korean Essay Scoring — AI Malpyeong',exact=True).get_attribute('href')=='https://kli.korean.go.kr/benchmark/taskOrdtm/taskLeaderBoard.do?taskOrdtmId=205&clCd=ING_TASK&subMenuId=sub04'
-        assert page.get_by_role('button',name='Read details: Korean Essay Scoring — AI Malpyeong',exact=True).count()==1
+        assert page.get_by_role('button',name='Read case study: Korean Essay Scoring — AI Malpyeong',exact=True).count()==1
         assert page.locator('#recognition .recognition-row').count()==5
         assert 'Excellent Paper Award' not in page.locator('#recognition').inner_text()
         assert '3rd Place (Bronze) · Track 01: Foundational LLM Development' in page.locator('#recognition').inner_text()
@@ -105,13 +110,21 @@ with sync_playwright() as p:
         assert page.get_by_role('link',name='View certificate: End-to-End Deep Learning (딥러닝 한번에 끝내기)',exact=True).get_attribute('href')=='https://drive.google.com/file/d/184AS_GqFYK33qzPr4QfVGMuaq2vQD98c/view?usp=sharing'
         assert page.get_by_role('link',name='View certificate: MLOps Essentials: Model Deployment to Operations (MLOps의 정석: AI 모델 배포부터 운영까지)',exact=True).get_attribute('href')=='https://drive.google.com/file/d/1_y2flKGx9G1N49SX-_ISFBmgQGHVjJgv/view?usp=sharing'
         lang_text=page.locator('#language-skills').inner_text()
-        assert all(s in lang_text for s in ('Indonesian — Native','Korean — TOPIK Level 6','English — TOEIC 955','English — IELTS Academic 7.5'))
+        assert all(s in lang_text for s in ('Indonesian','Native','Korean','TOPIK Level 6 (263 / 300)','English','TOEIC 955 / 990','IELTS Academic 7.5','2024','2026','2021'))
+        language_rows={round(box['y']) for box in (li.bounding_box() for li in page.locator('.language-line > li').all())}
+        assert len(language_rows)==1 if width>=1000 else len(language_rows)==3 if width<=600 else len(language_rows)<=2, (width, language_rows)
         assert 'Highest Tier' not in lang_text and 'Proficiency' not in lang_text
-        project_trigger=page.get_by_role('button',name='Read details: Cheongeum (청음) — Voice AI Public-Service Agent',exact=True)
+        project_trigger=page.get_by_role('button',name='Read case study: Cheongeum (청음) — Voice AI Public-Service Agent',exact=True)
         project_trigger.click()
         dialog=page.get_by_role('dialog')
         dialog.wait_for()
         assert dialog.evaluate('(e)=>e.contains(document.activeElement)')
+        assert dialog.locator('.case-section h3').all_inner_texts()==['Problem','Key decisions','Evaluation','Results','Limitations','Role']
+        assert dialog.locator('.case-decisions li').count()>=3
+        dialog.get_by_role('button',name='Approval',exact=True).click()
+        assert dialog.get_by_role('button',name='Approval',exact=True).get_attribute('aria-pressed')=='true'
+        assert 'blocked until the user approves' in dialog.locator('.project-snapshot-caption').inner_text()
+        assert dialog.locator('.project-snapshot-img').evaluate('(i)=>i.complete && i.naturalWidth>0 ? true : new Promise((r)=>{ i.addEventListener("load",()=>r(i.naturalWidth>0),{once:true}); i.addEventListener("error",()=>r(false),{once:true}); })')
         page.keyboard.press('Escape')
         page.get_by_role('dialog').wait_for(state='hidden')
         if width < 810:

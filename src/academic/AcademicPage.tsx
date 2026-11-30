@@ -5,7 +5,7 @@
  * FORM: User-pinned https://hoyeonchang.github.io/; measured reference screenshots are the approved direction. */
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
-import { personalInfo, educationList, experiences, publications, projects, recognitions, languageSkills, certificates, skillCategories, techStackPills, getPublicationBreakdown } from '../data/portfolioData';
+import { personalInfo, educationList, experiences, publications, projects, recognitions, languageSkills, languageGroups, certificates, skillCategories, techStackPills, getPublicationBreakdown, getProjectBrief } from '../data/portfolioData';
 import type { Experience } from '../types';
 import { InstitutionLogo } from '../components/InstitutionLogo';
 import { useSmoothScroll } from '../components/useSmoothScroll';
@@ -120,7 +120,8 @@ export default function AcademicPage() {
           <ul className="academic-about-points">
             {personalInfo.aboutPoints.map(point => (
               <li key={point.label}>
-                <strong>{point.label}:</strong> {point.text}
+                <strong>{point.label}</strong>
+                <ul>{point.details.map(detail => <li key={detail.text}>{detail.term && <span className="academic-about-term">{detail.term}:</span>} {detail.text}</li>)}</ul>
               </li>
             ))}
           </ul>
@@ -176,7 +177,14 @@ export default function AcademicPage() {
         <div className="academic-entries">{projects.map(project => <DatedEntry key={project.id} date={project.period}>
           <h3>{project.title}</h3>
           {project.result && <p className="academic-result">{project.result}</p>}
-          {project.summaryPoints.length > 0 && <ul className="academic-summary-list">{project.summaryPoints.map(point => <li key={point}>{point}</li>)}</ul>}
+          <div className="academic-breakdown academic-project-brief">
+            {getProjectBrief(project).map(item => (
+              <div key={item.label} className="academic-point">
+                <span className="academic-point-label">{item.label}</span>
+                <p className="academic-point-body">{item.text}</p>
+              </div>
+            ))}
+          </div>
           <div className="academic-links">
             {project.liveUrl && <a href={project.liveUrl} {...external} aria-label={`View project: ${project.title}`}>Live project ↗</a>}
             {project.repositoryUrl && <a className="academic-github-link" href={project.repositoryUrl} {...external} aria-label={`View ${project.title} on GitHub`} title="View on GitHub"><img src="/links/github.svg" alt="" width="18" height="18" /></a>}
@@ -185,10 +193,18 @@ export default function AcademicPage() {
             {project.certificateUrl && <a href={project.certificateUrl} {...external} aria-label={`View certificate for ${project.title}`}>Certificate ↗</a>}
             {project.leaderboardUrl && <a href={project.leaderboardUrl} {...external} aria-label={`Official leaderboard: ${project.title}`}>Official leaderboard ↗</a>}
           </div>
-          <details className="academic-details"><summary>Project details</summary>
+          <details className="academic-details"><summary>Case study</summary>
             {project.subtitle && <p>{project.subtitle}</p>}
-            {project.affiliation && <p>{project.affiliation}</p>}
-            {project.highlights.length > 0 && <ul>{project.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>}
+            {project.affiliation && <p className="academic-muted">{project.affiliation}</p>}
+            <p><strong>Why it is hard.</strong> {project.context}</p>
+            {project.decisions.length > 0 && <>
+              <p><strong>Key decisions.</strong></p>
+              <ul>{project.decisions.map(decision => <li key={decision.choice}><strong>{decision.choice}</strong> {decision.reason}</li>)}</ul>
+            </>}
+            {project.evaluation && <p><strong>Evaluation.</strong> {project.evaluation}</p>}
+            {project.results.length > 0 && <dl className="academic-metrics">{project.results.map(metric => <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}</dl>}
+            {project.limitations && <p><strong>Limitations.</strong> {project.limitations}</p>}
+            {project.role && <p><strong>Role.</strong> {project.role}</p>}
             <p className="academic-muted">{project.tags.join(' · ')}</p>
           </details>
         </DatedEntry>)}</div>
@@ -212,9 +228,9 @@ export default function AcademicPage() {
         <div className="academic-skills">{skillCategories.filter(skill => skill.id !== 'human-languages').map(skill => <details key={skill.id} className="academic-details"><summary>{skill.title}</summary><p>{skill.items.join(' · ')}</p></details>)}</div>
       </Section>
 
-      <Section id="languages" title="Languages" collapsedHint={`${languageSkills.length} languages`}>
+      <Section id="languages" title="Languages" collapsedHint={`${languageGroups.length} languages`}>
         <div className="academic-entries">
-          {languageSkills.map(language => <DatedEntry key={language.id} date={language.year}><h3>{language.title}</h3><p>{language.issuer}{language.badge && ` · ${language.badge}`}</p></DatedEntry>)}
+          {languageSkills.map(item => <DatedEntry key={item.id} date={item.year ?? ''}><h3>{item.language} — {item.credential}</h3>{item.issuer && <p>{item.issuer}</p>}</DatedEntry>)}
         </div>
       </Section>
 

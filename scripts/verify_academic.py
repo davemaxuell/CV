@@ -58,7 +58,9 @@ with sync_playwright() as p:
         }
         assert page.locator('#publications .academic-result').filter(has_text='Excellent Paper Award').count() == 2
         assert '3 first-author works listed' in page.locator('#publications').inner_text()
-        assert 'Top 19 out of 148 model submissions' in page.locator('#projects').inner_text()
+        assert '19th of 53 teams' in page.locator('#projects').inner_text()
+        assert page.locator('#projects .academic-project-brief').count() == 7
+        assert page.locator('#projects .academic-details summary').filter(has_text='Case study').count() == 7
         assert 'Cheongeum (청음)' in page.locator('#projects').inner_text()
         assert 'SGIS Dongne Type' not in page.locator('#projects').inner_text()
         assert 'Silla Road' not in page.locator('#projects').inner_text()

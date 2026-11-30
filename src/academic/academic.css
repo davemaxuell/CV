@@ -140,3 +140,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .academic-section.is-collapsed .academic-section-panel { grid-template-rows: 1fr !important; opacity: 1 !important; visibility: visible !important; }
   a { color: inherit; }
 }
+
+/* About: labelled groups with sub-bullets. */
+.academic-about-points ul { list-style: none; margin: 2px 0 0; padding: 0; }
+.academic-about-points li li + li { margin-top: 2px; }
+.academic-about-points li li::before { content: "◦"; color: #626262; }
+.academic-about-term { font-weight: 500; color: #202020; }
+
+/* Projects: problem, approach, and outcome stay visible; the case study sits in the disclosure. */
+.academic-project-brief { margin: 6px 0 0; }
+.academic-project-brief .academic-point { grid-template-columns: 80px minmax(0, 1fr); padding: 3px 0; border-top: 0; }
+.academic-project-brief .academic-point-label { font-size: 14px; color: #626262; }
+.academic-project-brief .academic-point-body { margin: 0; max-width: 68ch; color: #363636; }
+
+@media (max-width: 600px) {
+  .academic-project-brief .academic-point { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}

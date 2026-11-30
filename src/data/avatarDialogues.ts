@@ -154,7 +154,7 @@ export const avatarDialogues: Record<string, AvatarDialogue> = {
     label: 'Cheongeum voice agent',
     lines: [
       "Cheongeum is a voice-first desktop and web AI assistant helping visually impaired users navigate Korean public-service sites.",
-      "I connected OpenAI gpt-live-1.1 voice, Stagehand v4, Playwright, and 461+ Korean welfare APIs with sensitive-field guardrails.",
+      "I connected OpenAI gpt-live-1.1 voice, Stagehand v4, and Playwright to an official API covering 461 central-government welfare programs.",
       "The assistant reads local PDF and HWPX files and guides forms step by step with sensitive-field guardrails.",
     ],
   },
@@ -163,22 +163,22 @@ export const avatarDialogues: Record<string, AvatarDialogue> = {
     lines: [
       "I trained SCG-LM V2 from scratch: a 46.3M-parameter Llama-style decoder pretrained on 45.0B English tokens.",
       "The base model trained for 31.9 hours on one H100 across 22.5B unique curated tokens from five sources.",
-      "My SLM_v2.1 submission placed 3rd for Bronze among 1,718 participants at Global Innovation Build Challenge V2.",
+      "My SLM_v2.1 submission won Bronze, 3rd place in Track 01, at Global Innovation Build Challenge V2.",
     ],
   },
   'project:malpyeong-writing-2026': {
     label: 'Korean essay scoring',
     lines: [
-      "I fine-tuned Qwen/Qwen3.5-9B as a score-conditioned Korean essay rationale writer, reaching top 19 out of 148 model submissions.",
-      "My AI Malpyeong pipeline combined SFT, DPO distillation from Qwen3.6-35B, and GRPO on two H100 GPUs.",
-      "The model reached 4.3926 overall rationale quality, and the Hugging Face model and official leaderboard are both linked.",
+      "I fine-tuned Qwen/Qwen3.5-9B as a score-conditioned Korean essay rationale writer, and my team ranked 19th of 53 on the official leaderboard.",
+      "My rationale writer went through SFT, DPO, and GRPO, and a local Qwen3.6-35B judge compared each stage.",
+      "On the local judge, the writer reached 4.3926 versus 4.3039 for the SFT version. The model and the leaderboard are both linked.",
     ],
   },
   'project:pharmaagent-os': {
     label: 'PharmaAgent OS',
     lines: [
       "Built for the Daewoong Foundation Global Scholarship Program, PharmaAgent OS is a bilingual EN/KO regulatory intelligence workspace.",
-      "I connected Next.js, FastAPI, PostgreSQL/pgvector, and LangGraph hybrid RAG across 767 U.S. FDA drug warning letters.",
+      "It routes each question to structured metadata or cited passages across 767 U.S. FDA drug warning letters.",
       "The workspace supports structured data modeling and evidence-grounded review, with both the live app and repo linked here.",
     ],
   },
@@ -193,17 +193,17 @@ export const avatarDialogues: Record<string, AvatarDialogue> = {
   'project:lightweight-rag': {
     label: 'Lightweight multilingual chatbot',
     lines: [
-      "I designed this chatbot to help foreign residents find regional welfare and legal-policy information in multiple languages.",
-      "My lightweight RAG project used compact embeddings for CPU-based servers. The architecture had to keep resource use in mind.",
-      "I worked from document parsing through retrieval to answer generation here, then evaluated the chatbot with international residents.",
+      "I built a lightweight multilingual RAG chatbot for foreign residents in Korea through the KIRD Real Challenge Program.",
+      "This project covered the whole workflow, from document extraction and retrieval to response generation.",
+      "My work included the evaluation stage as well as the chatbot itself.",
     ],
   },
   'project:korea-tourism-analytics': {
     label: 'Tourism through data',
     lines: [
-      "I studied what affects international tourist arrivals in Korea, including exchange rates, search trends, and economic factors.",
-      "My tourism analysis compared seven time-series approaches, from statistical models to neural networks. Same question, several modeling perspectives.",
-      "I explored how events and currency fluctuations relate to tourism patterns. This project connects my computing and economics interests.",
+      "I tested whether exchange rates and K-culture search interest improve next-month forecasts of tourist arrivals to Korea.",
+      "On the full-period holdout, a simple last-month forecast beat seasonal naive, 9.88% to 28.68% error.",
+      "Adding exchange rates or search interest made my random forest worse. This project connects my computing and economics interests.",
     ],
   },
   'publication:pub-hclt-2026-1': {
@@ -265,7 +265,7 @@ export const avatarDialogues: Record<string, AvatarDialogue> = {
   'recognition:rec-malpyeong-2026': {
     label: 'AI Malpyeong result',
     lines: [
-      "My team, BUFS_NLP, reached top 19 out of 148 model submissions in AI Malpyeong's Korean writing assessment. The official leaderboard is linked here.",
+      "My team, BUFS_NLP, ranked 19th of 53 teams in AI Malpyeong's Korean writing assessment. The official leaderboard is linked here.",
       "I worked on training for Korean essay scoring in this competition. Our system produced both scores and supporting explanations.",
       "My AI Malpyeong result connects to the essay-scoring project. The project card has the training approach and evaluation details.",
     ],

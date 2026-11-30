@@ -1,3 +1,22 @@
+export interface AboutDetail {
+  term?: string;
+  text: string;
+}
+
+export interface AboutPoint {
+  label: string;
+  avatarContext: string;
+  details: AboutDetail[];
+}
+
+export interface LanguageCredential {
+  id: string;
+  language: string;
+  credential: string;
+  issuer?: string;
+  year?: string;
+}
+
 export interface Experience {
   id: string;
   company: string;
@@ -18,7 +37,19 @@ export interface ProjectSnapshot {
   src: string;
   label: string;
   alt: string;
+  /** What the figure shows and what a reader should take from it. */
+  caption: string;
   fit?: 'contain' | 'cover';
+}
+
+export interface ProjectDecision {
+  choice: string;
+  reason: string;
+}
+
+export interface ProjectMetric {
+  label: string;
+  value: string;
 }
 
 export interface Project {
@@ -27,21 +58,27 @@ export interface Project {
   subtitle?: string;
   affiliation?: string;
   period: string;
-  description: string;
-  summaryPoints: string[];
-  highlights: string[];
+  result?: string;
+  summary: {
+    problem: string;
+    approach: string;
+    outcome: string;
+  };
+  /** Why the problem is hard; follows summary.problem in the case study. */
+  context: string;
+  decisions: ProjectDecision[];
+  evaluation?: string;
+  results: ProjectMetric[];
+  limitations?: string;
+  role?: string;
   tags: string[];
-  image?: string;
   snapshots?: ProjectSnapshot[];
-  linkText?: string;
   liveUrl?: string;
   repositoryUrl?: string;
   modelUrl?: string;
   submissionUrl?: string;
   certificateUrl?: string;
-  result?: string;
   leaderboardUrl?: string;
-  award?: string;
 }
 
 export interface PublicationExplanation {
