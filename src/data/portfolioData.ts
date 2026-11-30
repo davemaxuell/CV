@@ -503,10 +503,24 @@ export const projects: Project[] = [
     affiliation: "Team Hunmin-Cheongeum",
     period: "Nov. 2026 – Present",
     description: "Built a voice-first desktop and web AI assistant (TypeScript, React, Electron) helping visually impaired users and newcomers navigate Korean public-service websites in Korean, English, Chinese, and Japanese.",
+    snapshots: [
+      {
+        src: "/projects/cheongeum-architecture.webp",
+        label: "Architecture",
+        alt: "Cheongeum six-stage voice-first AI agent architecture diagram from voice input and intent analysis to web execution, welfare RAG, and safety verification",
+        fit: "contain"
+      },
+      {
+        src: "/projects/cheongeum-workflow.webp",
+        label: "Voice Flow",
+        alt: "Seven-step Bokjiro Korean voice application walkthrough showing speech request, address correction, identity verification handoff, and submission confirmation",
+        fit: "contain"
+      }
+    ],
     summaryPoints: [
       "Voice-first desktop and web assistant (TypeScript, React, Electron) helping visually impaired users and newcomers navigate Korean public services in KO, EN, ZH, and JA.",
       "Connects OpenAI gpt-live-1.1 voice, Stagehand v4 + Playwright browser control, 461+ Korean welfare APIs, and local PDF/HWPX reading.",
-      "Adds screenshot guardrails on sensitive fields so users handle login and final form submissions directly."
+      "Adds screenshot guardrails and explicit user confirmation on sensitive fields so users handle login and final submissions directly."
     ],
     highlights: [
       "Connected OpenAI gpt-live-1.1 for real-time voice conversation and read-aloud, gpt-transcribe for speech-to-text, and text-embedding-3-small for saved notes.",
@@ -522,10 +536,30 @@ export const projects: Project[] = [
     period: "Sept. – Oct. 2026",
     result: "Bronze (3rd Place) · out of 1,718 participants",
     description: "Won Bronze (Track 01: Foundational LLM Development) among 1,718 participants in Global Innovation Build Challenge V2 with SLM_v2.1. Pretrained a 46.3M-parameter Llama-style decoder from scratch on 45.0B tokens using one H100.",
+    snapshots: [
+      {
+        src: "/projects/slm-results.webp",
+        label: "Results",
+        alt: "Official SLM V1, V2, and V2.1 benchmark results across HellaSwag, ARC-Easy, PIQA, WinoGrande (52.76% mean) and WikiText-103 perplexity (23.85 base)",
+        fit: "contain"
+      },
+      {
+        src: "/projects/slm-training-curve.webp",
+        label: "Loss Curve",
+        alt: "SCG-LM V2 45.0B-token pretraining cross-entropy loss curve and held-out validation negative log-likelihood on one H100 GPU",
+        fit: "contain"
+      },
+      {
+        src: "/projects/slm-pipeline.webp",
+        label: "Pipeline",
+        alt: "Five-stage SCG-LM pipeline from 22.45B unique tokens and 45.0B-token random-init pretraining to V2.1 task fine-tuning and lm-eval",
+        fit: "contain"
+      }
+    ],
     summaryPoints: [
-      "Won Bronze (Track 01: Foundational LLM Development) among 1,718 participants in Global Innovation Build Challenge V2.",
-      "Pretrained a 46.3M-parameter Llama-style decoder from scratch on 45.0B English tokens in 31.9 hours on one H100.",
-      "Task-tuned V2.1 achieved 52.76% four-task mean accuracy (vs. 47.12% V2 base; 23.85 base WikiText-103 perplexity)."
+      "Won Bronze (3rd / 1,718 participants, Track 01: Foundational LLM Development) in Global Innovation Build Challenge V2.",
+      "Built a 12-layer 46.3M-parameter Llama decoder (SwiGLU, RoPE, 16K BPE) and pretrained on 45.0B tokens in 31.9h on one H100.",
+      "V2 base reached 23.85 WikiText-103 perplexity (vs. 25.52 on V1); task-tuned V2.1 hit 52.76% four-task mean accuracy (HellaSwag 39.15%, ARC-Easy 54.12%, PIQA 65.34%, WinoGrande 52.41%)."
     ],
     highlights: [
       "Designed a 12-layer Llama-style decoder (512 hidden size, SwiGLU, RoPE, 16K byte-level BPE tokenizer) trained from random initialization on 45.0B next-token targets.",
@@ -548,10 +582,18 @@ export const projects: Project[] = [
     period: "May 2026 – Present",
     result: "Top 80 / 721 teams · Rookie Track",
     description: "Built a VLM-based agent that recognizes Korean handwriting, locates learner errors, and generates feedback, expanding 152 real samples to 5,000 synthetic samples with a Korean-trained OneDM diffusion model.",
+    snapshots: [
+      {
+        src: "/projects/songul-brand.webp",
+        label: "SonGul App",
+        alt: "SonGul Korean handwriting learning app banner (Learn Korean by hand)",
+        fit: "contain"
+      }
+    ],
     summaryPoints: [
-      "Built a VLM-based agent to recognize Korean handwriting, localize learner errors, and generate feedback.",
+      "Built the SonGul VLM-based agent to recognize Korean handwriting, localize learner errors, and generate corrective feedback.",
       "Expanded 152 real samples to 5,000 synthetic error-injected handwriting images using a Korean-trained OneDM diffusion model.",
-      "Paired Qwen SFT, EXAONE 4.5 GRPO for error detection, and Upstage Solar as LLM-as-Judge."
+      "Paired Qwen SFT for OCR, EXAONE 4.5 GRPO for error detection, and Upstage Solar as LLM-as-Judge (evaluated on CER, Error F1, and Correction Accuracy)."
     ],
     highlights: [
       "Expanded the Korean learner writing dataset from 152 samples to 5,000 synthetic handwritten samples with grammatical errors using a Korean-handwriting-trained OneDM diffusion model.",
@@ -570,6 +612,7 @@ export const projects: Project[] = [
     description: "Fine-tuned Qwen/Qwen3.5-9B as a score-conditioned Korean essay rationale writer via SFT → DPO distillation from Qwen3.6-35B → GRPO on 2 H100 GPUs.",
     summaryPoints: [
       "Fine-tuned Qwen/Qwen3.5-9B as a score-conditioned Korean essay rationale writer via SFT → DPO distillation (from Qwen3.6-35B) → GRPO on 2 H100 GPUs.",
+      "Reached 4.3926 rationale quality across domain fit (4.877), source faithfulness (4.663), specificity (4.070), and score consistency (3.960).",
       "Contributed to Team BUFS_NLP's Top 19 / 148 leaderboard finish (RMSE 0.4690, Spearman 0.6950, LLM-judge 4.4837)."
     ],
     highlights: [
@@ -588,9 +631,30 @@ export const projects: Project[] = [
     affiliation: "Daewoong Foundation Global Scholarship Program | AI & Design Thinking",
     period: "Sept. 2026",
     description: "Built an evidence-first bilingual (EN/KO) regulatory intelligence workspace with Next.js, FastAPI, PostgreSQL/pgvector, and LangGraph hybrid RAG across 767 U.S. FDA warning letters.",
+    snapshots: [
+      {
+        src: "/projects/pharmaagent-chat.webp",
+        label: "RAG Chat",
+        alt: "PharmaAgent OS bilingual desktop workspace showing FDA evidence RAG chat interface",
+        fit: "cover"
+      },
+      {
+        src: "/projects/pharmaagent-trends.webp",
+        label: "GMP Trends",
+        alt: "PharmaAgent OS regulatory signal board tracking recurring FDA GMP themes such as Laboratory Controls and Quality Unit Oversight",
+        fit: "cover"
+      },
+      {
+        src: "/projects/pharmaagent-fda.webp",
+        label: "FDA Sources",
+        alt: "PharmaAgent OS searchable evidence library indexing 767 U.S. FDA drug warning letters",
+        fit: "cover"
+      }
+    ],
     summaryPoints: [
       "Built an evidence-first bilingual (EN/KO) regulatory intelligence workspace using Next.js, FastAPI, and PostgreSQL/pgvector.",
-      "Integrated LangGraph hybrid RAG and structured data modeling across 767 U.S. FDA drug warning letters."
+      "Structured 767 U.S. FDA drug warning letters and recurring GMP themes for auditable QA review.",
+      "Integrated OpenAI document/chat profiles with embeddings and LangGraph hybrid RAG for cited regulatory answers."
     ],
     highlights: [
       "Structured U.S. FDA drug warning letters and GMP trends for evidence-grounded regulatory review.",
@@ -609,7 +673,8 @@ export const projects: Project[] = [
     description: "Developed a lightweight multilingual RAG chatbot for foreign residents, implementing the full workflow from document extraction and retrieval to response generation and evaluation.",
     summaryPoints: [
       "Built a low-latency multilingual RAG chatbot for foreign residents using compact quantized embeddings on CPU edge servers.",
-      "Implemented end-to-end document extraction, hybrid BM25 + dense retrieval, answer generation, and blind user evaluation."
+      "Implemented end-to-end document extraction, hybrid BM25 + dense retrieval, and grounded response generation.",
+      "Evaluated answer helpfulness and clarity with international resident user groups via blind assessment."
     ],
     highlights: [
       "Implemented compact quantized embeddings for rapid CPU-inference edge servers.",
@@ -625,9 +690,24 @@ export const projects: Project[] = [
     affiliation: "Data Analysis & Modeling Project",
     period: "May 2025 – Jun. 2025",
     description: "Performed correlation and lag analysis across exchange rates, presidential statements, search volume, and international tourist arrivals, benchmarking seven statistical, ML, and deep learning models.",
+    snapshots: [
+      {
+        src: "/projects/tourism-forecasts.webp",
+        label: "Holdout Forecasts",
+        alt: "One-month-ahead Korea tourism arrival holdout forecasts comparing observed arrivals, benchmark models, and seasonal naive across full and recovery periods",
+        fit: "contain"
+      },
+      {
+        src: "/projects/tourism-history.webp",
+        label: "Arrivals History",
+        alt: "Korea tourism-purpose arrivals time series from 2015 to 2025 highlighting the 2020–2022 pandemic structural break",
+        fit: "contain"
+      }
+    ],
     summaryPoints: [
-      "Performed correlation and lag analysis across exchange rates, presidential statements, search volume, and tourist arrivals.",
-      "Benchmarked seven models: SARIMAX, XGBoost, LSTM, OLS, VAR, ARIMA residual analysis, and Anomaly Transformer."
+      "Analyzed correlation and lag effects across exchange rates, geopolitical statements, search volume, and international tourist arrivals.",
+      "Benchmarked 7 models: SARIMAX, XGBoost, LSTM, OLS, VAR, ARIMA residual analysis, and Anomaly Transformer.",
+      "Isolated shock volatility across pandemic structural breaks and currency swings on one-month-ahead holdout forecasts."
     ],
     highlights: [
       "Benchmarked SARIMAX, XGBoost, LSTM, OLS, VAR, ARIMA residual analysis, and Anomaly Transformer.",

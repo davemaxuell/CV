@@ -14,6 +14,13 @@ export interface Experience {
   iconType: 'university' | 'lab' | 'pharma' | 'bank' | 'global' | 'industry' | 'ta';
 }
 
+export interface ProjectSnapshot {
+  src: string;
+  label: string;
+  alt: string;
+  fit?: 'contain' | 'cover';
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -25,6 +32,7 @@ export interface Project {
   highlights: string[];
   tags: string[];
   image?: string;
+  snapshots?: ProjectSnapshot[];
   linkText?: string;
   liveUrl?: string;
   repositoryUrl?: string;

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import type { Project } from '../types';
 import { X } from 'lucide-react';
 import { useDialog } from './useDialog';
@@ -7,7 +8,16 @@ import { gentleEase } from './motionSettings';
 export const ProjectModal = ({ project, onClose }: { project: Project | null; onClose: () => void }) => {
   const dialogRef = useDialog(!!project, onClose);
   const reduced = useReducedMotion();
+  const [snapIdx, setSnapIdx] = useState(0);
+
+  useEffect(() => {
+    setSnapIdx(0);
+  }, [project?.id]);
+
   if (!project) return null;
+  const snapshots = project.snapshots ?? [];
+  const activeSnap = snapshots[snapIdx] ?? snapshots[0];
+
   return (
     <motion.div ref={dialogRef} role="dialog" aria-modal="true" aria-label={project.title}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
@@ -20,6 +30,33 @@ export const ProjectModal = ({ project, onClose }: { project: Project | null; on
         <h2>{project.title}</h2>
         {project.result && <p className="project-result">{project.result}</p>}
         {project.subtitle && <p>{project.subtitle}</p>}
+        {activeSnap && (
+          <div className="project-snapshot project-snapshot--modal">
+            <div className={`project-snapshot-frame project-snapshot-frame--${activeSnap.fit ?? 'contain'}`}>
+              <img
+                src={`${import.meta.env.BASE_URL}${activeSnap.src.replace(/^\//, '')}`}
+                alt={activeSnap.alt}
+                className="project-snapshot-img"
+              />
+            </div>
+            {snapshots.length > 1 && (
+              <div className="project-snapshot-bar" role="tablist" aria-label={`${project.title} snapshots`}>
+                {snapshots.map((snap, idx) => (
+                  <button
+                    key={snap.src}
+                    type="button"
+                    role="tab"
+                    aria-selected={snapIdx === idx}
+                    className={`project-snapshot-tab ${snapIdx === idx ? 'is-active' : ''}`}
+                    onClick={() => setSnapIdx(idx)}
+                  >
+                    {snap.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
         <p>{project.description}</p>
         {project.highlights.length > 0 && <ul>{project.highlights.map((item) => <li key={item}>{item}</li>)}</ul>}
         <p className="document-tools">{project.tags.join(' · ')}</p>

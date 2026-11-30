@@ -53,6 +53,10 @@ with sync_playwright() as p:
         page.locator('.skill-chip').first.click()
         page.locator('#projects').scroll_into_view_if_needed()
         assert page.locator('.project-grid .project-card').count()==7
+        assert page.locator('#projects .project-snapshot-img').count()==5
+        for snap in page.locator('#projects .project-snapshot-img').all():
+            snap.scroll_into_view_if_needed()
+            assert snap.evaluate('(i)=>i.complete && i.naturalWidth>0 ? true : new Promise((r)=>{ i.addEventListener("load",()=>r(i.naturalWidth>0),{once:true}); i.addEventListener("error",()=>r(false),{once:true}); })'), snap.get_attribute('src')
         assert page.locator('.project-grid').evaluate('(e)=>e.scrollWidth<=e.clientWidth')
         for title in page.locator('.resume-title').all():
             assert title.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'), title.inner_text()
