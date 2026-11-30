@@ -1,5 +1,6 @@
 ﻿import { CollapsibleSection } from "./CollapsibleSection";
 import { ResumeRow } from "./ResumeRow";
+import { SnapshotFigure } from "./SnapshotFigure";
 import { publications, personalInfo, getPublicationBreakdown } from "../data/portfolioData";
 
 export const PublicationsSection = () => (
@@ -30,6 +31,11 @@ export const PublicationsSection = () => (
             <span className="publication-abstract-label">Abstract</span>
             <p className="publication-abstract-body">{p.abstract}</p>
           </div>
+          {p.figures && p.figures.length > 0 && (
+            <div className="publication-figure">
+              <SnapshotFigure title={p.title} snapshots={p.figures} frame="natural" lazy />
+            </div>
+          )}
           <div className="publication-breakdown">
             {getPublicationBreakdown(p).map((item) => (
               <div key={item.label} className="publication-point">

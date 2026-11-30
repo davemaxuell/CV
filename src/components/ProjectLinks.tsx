@@ -1,42 +1,6 @@
-import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import type { Project, ProjectSnapshot } from "../types";
-
-const assetUrl = (src: string) => `${import.meta.env.BASE_URL}${src.replace(/^\//, "")}`;
-
-export const ProjectFigure = ({ title, snapshots, lazy = false }: { title: string; snapshots: ProjectSnapshot[]; lazy?: boolean }) => {
-  const [index, setIndex] = useState(0);
-  const active = snapshots[index];
-  return (
-    <figure className="project-snapshot">
-      <div className={`project-snapshot-frame project-snapshot-frame--${active.fit ?? "contain"}`}>
-        <img
-          src={assetUrl(active.src)}
-          alt={active.alt}
-          loading={lazy ? "lazy" : undefined}
-          decoding="async"
-          className="project-snapshot-img"
-        />
-      </div>
-      {snapshots.length > 1 && (
-        <div className="project-snapshot-bar" role="group" aria-label={`${title} figures`}>
-          {snapshots.map((snap, i) => (
-            <button
-              key={snap.src}
-              type="button"
-              aria-pressed={i === index}
-              className={`project-snapshot-tab ${i === index ? "is-active" : ""}`}
-              onClick={() => setIndex(i)}
-            >
-              {snap.label}
-            </button>
-          ))}
-        </div>
-      )}
-      <figcaption className="project-snapshot-caption" aria-live="polite">{active.caption}</figcaption>
-    </figure>
-  );
-};
+import type { Project } from "../types";
+import { assetUrl } from "./assetUrl";
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 

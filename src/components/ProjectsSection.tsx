@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { CollapsibleSection } from "./CollapsibleSection";
-import { ProjectFigure, ProjectLinks } from "./ProjectEvidence";
+import { ProjectLinks } from "./ProjectLinks";
+import { SnapshotFigure } from "./SnapshotFigure";
 import { projects, getProjectBrief } from "../data/portfolioData";
 import type { Project } from "../types";
 
@@ -8,7 +9,7 @@ const ProjectCard = ({ project: p, onSelectProject }: { project: Project; onSele
   const snapshots = p.snapshots ?? [];
   return (
     <article className={`project-card ${snapshots.length ? "" : "project-card--text"}`} data-avatar-context={`project:${p.id}`}>
-      {snapshots.length > 0 && <ProjectFigure title={p.title} snapshots={snapshots} lazy />}
+      {snapshots.length > 0 && <SnapshotFigure title={p.title} snapshots={snapshots} lazy />}
       <div className="project-copy">
         <p className="project-period">{p.period}</p>
         <h3>{p.title}</h3>

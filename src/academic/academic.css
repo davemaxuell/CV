@@ -156,3 +156,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 @media (max-width: 600px) {
   .academic-project-brief .academic-point { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
+
+/* Paper figures inside the abstract disclosure. */
+.academic-figure { margin: 12px 0 14px; }
+.academic-figure a { display: block; width: fit-content; max-width: 100%; cursor: zoom-in; }
+.academic-figure img { display: block; max-width: 100%; height: auto; max-height: 520px; border: 1px solid #e8e8e8; border-radius: 3px; }
+.academic-figure figcaption { margin-top: 6px; max-width: 72ch; font-size: 14px; line-height: 1.55; color: #626262; }

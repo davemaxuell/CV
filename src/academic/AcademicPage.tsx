@@ -155,6 +155,12 @@ export default function AcademicPage() {
           {paper.paperUrl && <div className="academic-links"><a href={paper.paperUrl} {...external} aria-label={`View paper on ${paper.paperSource ?? "Google Scholar"}: ${paper.title}`}>Paper on {paper.paperSource ?? "Google Scholar"} ↗</a></div>}
           <details className="academic-details"><summary>Abstract &amp; research breakdown</summary>
             <p className="academic-abstract"><strong>Abstract.</strong> {paper.abstract}</p>
+            {paper.figures?.map(figure => (
+              <figure key={figure.src} className="academic-figure">
+                <a href={figure.src} {...external} aria-label={`Open full size: ${figure.label}`}><img src={figure.src} alt={figure.alt} loading="lazy" decoding="async" /></a>
+                <figcaption>{figure.caption}</figcaption>
+              </figure>
+            ))}
             <div className="academic-breakdown">
               {getPublicationBreakdown(paper).map(item => (
                 <div key={item.label} className="academic-point">

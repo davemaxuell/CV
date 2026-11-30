@@ -33,7 +33,7 @@ export interface Experience {
   iconType: 'university' | 'lab' | 'pharma' | 'bank' | 'global' | 'industry' | 'ta';
 }
 
-export interface ProjectSnapshot {
+export interface Snapshot {
   src: string;
   label: string;
   alt: string;
@@ -72,7 +72,7 @@ export interface Project {
   limitations?: string;
   role?: string;
   tags: string[];
-  snapshots?: ProjectSnapshot[];
+  snapshots?: Snapshot[];
   liveUrl?: string;
   repositoryUrl?: string;
   modelUrl?: string;
@@ -106,6 +106,8 @@ export interface Publication {
   summary: string;
   explanation: PublicationExplanation;
   metrics: { label: string; value: string }[];
+  /** Figures taken from the paper itself, shown beside the abstract. */
+  figures?: Snapshot[];
   tags: string[];
 }
 

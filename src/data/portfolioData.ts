@@ -417,6 +417,14 @@ export const publications: Publication[] = [
       { label: "Error-Set Exact Match", value: "28.68% (+1.66 pp)" },
       { label: "Annotated Synthetic Corpus", value: "50,000 images · 77,813 errors" }
     ],
+    figures: [
+      {
+        src: "/papers/hclt2026-prm-framework.webp",
+        label: "Framework",
+        alt: "Training framework from the paper: a handwriting image passes through OCR_ONLY transcription and REFERENCE_RESTORE stages to a shared stage-2 checkpoint, which branches into approach A answer-only SFT, approach B stepwise-verification SFT, and approach C process-reward post-training, all ending in a structured error diagnosis and corrected sentence",
+        caption: "Figure 1 of the paper. One VLM first learns to transcribe the handwriting exactly and to restore the reference sentence. Three error-analysis approaches then branch from that shared checkpoint: answer-only SFT (A), stepwise-verification SFT (B), and process-reward post-training (C)."
+      }
+    ],
     tags: ["Qwen3-VL-4B/8B", "PRM + GRPO", "Stepwise Verification", "One-DM", "Korean Handwriting GEC"]
   },
   {
@@ -445,6 +453,20 @@ export const publications: Publication[] = [
       { label: "Answer Relevance (vs. Hybrid RAG)", value: "+12.15 pp" },
       { label: "Faithfulness (vs. Hybrid RAG)", value: "+11.65 pp" },
       { label: "5-Language Benchmark", value: "353 pages · 2,392 chunks · 500 QA (50 unanswerable)" }
+    ],
+    figures: [
+      {
+        src: "/papers/kiise2026-rag-retrieval.webp",
+        label: "Retrieval",
+        alt: "MDSAR retrieval pipeline: language detection selects dense and sparse weights for Korean, English, Vietnamese, Indonesian, and Uzbek; the query searches 2,392 chunks indexed with Document Virtual Structure; a cross-encoder reranks the top 50 to 5; DVS expansion grows them to 10 before generation",
+        caption: "Figure 2 of the paper. The query's language sets the dense-to-sparse weighting, from 0.7:0.3 for Korean to 0.85:0.15 for Uzbek, and the original and Korean-translated queries search 2,392 chunks in parallel. A cross-encoder reranks the top 50 to 5, and Document Virtual Structure (DVS) expansion grows them to 10 before generation."
+      },
+      {
+        src: "/papers/kiise2026-rag-indexing.webp",
+        label: "Indexing",
+        alt: "Document indexing pipeline: academic, visa, finance, and insurance PDFs go through PDF type detection, Docling item iteration, document-specific post-processing, chunking with header-preserving tables and Kiwi sentence splitting, and BGE-M3 hybrid embedding into a vector database",
+        caption: "Figure 1 of the paper. Scanned and digital PDFs take different Docling paths, and a VLM turns complex tables and figures into chunks. Each document type gets its own clean-up before header-preserving chunking and BGE-M3 dense and sparse embedding."
+      }
     ],
     tags: ["Multimodal RAG", "Document Virtual Structure (DVS)", "Dual-Query Hybrid Retrieval", "Cross-Encoder Reranking", "Ablation Study"]
   },
@@ -478,6 +500,14 @@ export const publications: Publication[] = [
       { label: "Llama 3.2-3B ChrF", value: "0.71" },
       { label: "Llama 3.2-3B LLM-as-Judge", value: "0.64" }
     ],
+    figures: [
+      {
+        src: "/papers/hclt2025-dataset-workflow.webp",
+        label: "Workflow",
+        alt: "Research workflow: raw documents are cleaned, structured, and manually verified into structured data; a generation loop adds chunking and background, personas, QA generation, verification, and metadata to build the QA dataset, which fine-tunes Qwen3 and Llama backbones with LoRA rank 16 and 4-bit quantization before evaluation",
+        caption: "Figure 1 of the paper. Source documents are cleaned, structured, and checked by hand. A generation loop then adds background, personas, question-answer generation, verification, and metadata, and the resulting dataset fine-tunes Qwen3 and Llama with LoRA (rank 16) and 4-bit quantization."
+      }
+    ],
     tags: ["Dataset Construction", "Source-Traceable JSON", "GPT-4o-mini Synthesis", "QLoRA", "Multilingual Multi-turn"]
   },
   {
@@ -510,6 +540,20 @@ export const publications: Publication[] = [
       { label: "Overall Over-Correction", value: "39.78% → 22.63% (−17.15 pp)" },
       { label: "Spelling & Phonological Over-Correction", value: "55.5% → 35.1% (−20.4 pp)" },
       { label: "Synthetic Dataset / Train Split", value: "60,000 total · 40,000 SFT" }
+    ],
+    figures: [
+      {
+        src: "/papers/hclt2026-overcorrection-onedm.webp",
+        label: "Data synthesis",
+        alt: "One-DM Korean handwriting generation pipeline: a content encoder reads target glyphs from a Korean sentence corpus, high-frequency and spatial style encoders read one handwriting sample, and a style-content fusion module guides a diffusion process from noise to the handwritten sentence",
+        caption: "Figure 1 of the paper. One-DM writes a Korean sentence in the style of a single handwriting sample. Content and style encoders feed a fusion module, which guides the diffusion steps from noise to the finished handwriting image."
+      },
+      {
+        src: "/papers/hclt2026-overcorrection-vlm.webp",
+        label: "VLM training",
+        alt: "Qwen3.5-4B training setup: a frozen vision encoder and a trained vision projector turn the synthetic handwriting image into visual tokens, which join the instruction's text tokens in a frozen Qwen3.5-4B language model with trained LoRA adapters; the instruction asks for an exact transcription without fixing spelling or grammar",
+        caption: "Figure 3 of the paper. The vision encoder stays frozen while the projector and LoRA adapters train. The instruction tells the model to transcribe exactly what is written, without fixing spelling or grammar, so learner errors survive."
+      }
     ],
     tags: ["Qwen3.5-4B", "Over-Correction Mitigation", "Data Synthesis", "Learner Error Preservation", "Handwriting OCR"]
   }

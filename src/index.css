@@ -1894,3 +1894,10 @@ html { scrollbar-gutter: stable; }
   .language-credential { grid-column: 2; }
   .language-credential + .language-credential::before { content: none; }
 }
+
+/* Paper figures: the paper's own figure, at its own shape, under the abstract. */
+a.project-snapshot-frame { cursor: zoom-in; }
+.publication-figure { margin: 0 0 16px; }
+.publication-figure .project-snapshot { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fcf9f5; }
+.project-snapshot-frame--natural { aspect-ratio: auto; padding: 12px; background: #ffffff; }
+.project-snapshot-frame--natural .project-snapshot-img { width: auto; height: auto; max-width: 100%; max-height: 560px; object-fit: contain; }

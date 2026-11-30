@@ -74,6 +74,11 @@ with sync_playwright() as p:
         page.wait_for_timeout(380)
         assert page.locator('#publications .publication-abstract').first.is_visible()
         assert 'Abstract' in page.locator('#publications .publication-abstract').first.inner_text()
+        pub_figure=page.locator('#publications .publication-figure').first
+        pub_figure.locator('.project-snapshot-img').scroll_into_view_if_needed()
+        assert pub_figure.locator('.project-snapshot-img').evaluate('(i)=>i.complete && i.naturalWidth>0 ? true : new Promise((r)=>{ i.addEventListener("load",()=>r(i.naturalWidth>0),{once:true}); i.addEventListener("error",()=>r(false),{once:true}); })')
+        assert pub_figure.locator('figcaption').inner_text().startswith('Figure 1 of the paper')
+        assert pub_figure.locator('a.project-snapshot-frame').get_attribute('href').startswith('/papers/')
         pub_trigger.click()
         page.wait_for_timeout(260)
         assert page.locator('#projects .project-brief dd').count()==21

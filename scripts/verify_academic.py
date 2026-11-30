@@ -57,6 +57,13 @@ with sync_playwright() as p:
             'https://koreascience.kr/article/CFKO202630057630354.page?lang=ko',
         }
         assert page.locator('#publications .academic-result').filter(has_text='Excellent Paper Award').count() == 2
+        assert page.locator('#publications .academic-figure').count() == 6
+        paper_details = page.locator('#publications .academic-details').first
+        paper_details.locator('summary').click()
+        paper_figure = paper_details.locator('.academic-figure img').first
+        paper_figure.scroll_into_view_if_needed()
+        assert paper_figure.evaluate('(i)=>i.complete && i.naturalWidth>0 ? true : new Promise((r)=>{ i.addEventListener("load",()=>r(i.naturalWidth>0),{once:true}); i.addEventListener("error",()=>r(false),{once:true}); })')
+        paper_details.locator('summary').click()
         assert '3 first-author works listed' in page.locator('#publications').inner_text()
         assert '19th of 53 teams' in page.locator('#projects').inner_text()
         assert page.locator('#projects .academic-project-brief').count() == 7
@@ -104,10 +111,11 @@ with sync_playwright() as p:
         assert 'DPO' in project.inner_text() and 'distillation' in project.inner_text().lower()
         project.locator('summary').click()
 
-        # Scroll every image into view so lazy tech logos are actually decoded.
+        # Scroll every visible image into view so lazy tech logos are actually decoded.
+        # Paper figures stay unloaded inside closed disclosures; the publications check above opens one.
         tech_text = page.locator('#skills').inner_text()
         assert all(s in tech_text for s in ('LangChain', 'CUDA', 'Claude Code', 'Codex', 'Cursor'))
-        for image in page.locator('img').all():
+        for image in page.locator('img').filter(visible=True).all():
             image.scroll_into_view_if_needed()
             expect(image).to_have_js_property('complete', True)
             assert image.evaluate('(i)=>i.naturalWidth>0'), image.get_attribute('src')

@@ -3,7 +3,8 @@ import { X } from 'lucide-react';
 import { useDialog } from './useDialog';
 import { motion, useReducedMotion } from 'motion/react';
 import { gentleEase } from './motionSettings';
-import { ProjectFigure, ProjectLinks } from './ProjectEvidence';
+import { ProjectLinks } from './ProjectLinks';
+import { SnapshotFigure } from './SnapshotFigure';
 
 export const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => void }) => {
   const dialogRef = useDialog(true, onClose);
@@ -22,7 +23,7 @@ export const ProjectModal = ({ project, onClose }: { project: Project; onClose: 
         <h2>{project.title}</h2>
         {project.result && <p className="project-result">{project.result}</p>}
         {project.subtitle && <p className="case-subtitle">{project.subtitle}</p>}
-        {snapshots.length > 0 && <ProjectFigure title={project.title} snapshots={snapshots} />}
+        {snapshots.length > 0 && <SnapshotFigure title={project.title} snapshots={snapshots} />}
         <section className="case-section">
           <h3>Problem</h3>
           <p>{project.summary.problem} {project.context}</p>
