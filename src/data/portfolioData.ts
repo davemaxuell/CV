@@ -39,11 +39,11 @@ const aboutPoints: AboutPoint[] = [
     ]
   },
   {
-    label: "Technical Focus",
+    label: "Technical Experience",
     avatarContext: "skills",
     details: [
-      { term: "Foundations", text: "Transformers (RoPE/SwiGLU)" },
-      { term: "Training", text: "LM pretraining, SFT (LoRA/QLoRA, DAgger), RL post-training (DPO, GRPO, PRM)" },
+      { term: "Foundations", text: "Mixture of Experts, Mixture of Depths" },
+      { term: "Training", text: "LM pretraining, SFT (LoRA/QLoRA, DAgger), RL post-training (PPO, DPO, GRPO, PRM)" },
       { term: "Retrieval", text: "VLM & multi-vector (ColQwen), hybrid RAG (BM25/BGE-M3, reranking)" },
       { term: "Embodied AI", text: "VLA/VLN" }
     ]
