@@ -30,7 +30,7 @@ with sync_playwright() as p:
         assert 'VLN' in about_groups['Experimenting'] and 'VLN' not in about_groups['Interests']
         assert {a.inner_text().replace(' ↗',''): a.get_attribute('href') for a in about_points.locator('a').all()}=={'Neural Architecture Search':'https://arxiv.org/pdf/1611.01578','CFPO':'https://arxiv.org/pdf/2606.23206','Decision Models':'https://arxiv.org/pdf/2610.03935','VLN':'https://arxiv.org/pdf/2506.17221'}
         about_points_text = about_points.inner_text()
-        assert all(s in about_points_text for s in ('Neural Architecture Search','CFPO','Decision Models','Mixture of Experts, Mixture of Depths','RL post-training (PPO, DPO, GRPO, PRM)','Spatial Understanding','Foundation Models for MLLMs','PostgreSQL/pgvector','expected February 2027','TOEFL iBT 5.0/6.0 (100/120)'))
+        assert all(s in about_points_text for s in ('Neural Architecture Search','CFPO','Decision Models','Mixture of Experts, Mixture of Depths','RL post-training (PPO, DPO, GRPO, PRM)','Spatial Understanding','Foundation Models for MLLMs','PostgreSQL/pgvector','Expected February 2027','TOEFL iBT 5.0/6.0 (100/120)'))
         assert '2027 Goal' not in about_points_text
         assert page.locator('.loss-landscape').count() == 0
         body_box = page.locator('.cv-content').bounding_box()

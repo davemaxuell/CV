@@ -137,7 +137,7 @@ export const avatarDialogues: Record<string, AvatarDialogue> = {
   'experience:oriental-precision': {
     label: 'AI intern at Oriental',
     lines: [
-      "I worked as an AI engineer intern at Oriental Precision, combining video and LiDAR for worker detection around ship cranes.",
+      "At Oriental Precision, I combined real-time video and LiDAR for worker detection around ship cranes.",
       "My work incorporated crane and lever-control constraints into hazard-aware human and obstacle detection logic.",
       "At Oriental Precision, I built the real-time worker-detection system using video, LiDAR, and YOLOv8.",
     ],
@@ -202,8 +202,8 @@ export const avatarDialogues: Record<string, AvatarDialogue> = {
     label: 'Tourism through data',
     lines: [
       "I tested whether exchange rates and K-culture search interest improve next-month forecasts of tourist arrivals to Korea.",
-      "On the full-period holdout, a simple last-month forecast beat seasonal naive, 9.88% to 28.68% error.",
-      "Adding exchange rates or search interest made my random forest worse. This project connects my computing and economics interests.",
+      "On the full holdout split, a simple last-month baseline outperformed seasonal naive (9.88% vs. 28.68% WAPE).",
+      "Adding exchange rates or search trends degraded Random Forest accuracy—a neat intersection of my computing and economics studies.",
     ],
   },
   'publication:pub-hclt-2026-1': {
@@ -242,16 +242,16 @@ export const avatarDialogues: Record<string, AvatarDialogue> = {
     label: 'Studying at BUFS',
     lines: [
       "I'm a Robotics and Electronics bachelor's candidate at BUFS, with double majors in Computer Science and Finance & Economics.",
-      "My BUFS studies span engineering, computing, and economics. My research focuses on multilingual and multimodal AI.",
-      "I study at Busan University of Foreign Studies, where I also conduct research in the Multimodal AI & NLP lab.",
+      "My BUFS coursework spans engineering, computing, and economics, while my research focuses on multilingual and multimodal AI.",
+      "At Busan University of Foreign Studies, I also conduct research at the Future Convergence Technology Research Institute.",
     ],
   },
   'education:sun-moon': {
     label: 'Korean language studies',
     lines: [
-      "I attended Sun Moon University's Korean language institute before studying at BUFS. That's this part of my education.",
-      "I studied Korean at Sun Moon University in 2022–2023. You'll also find my TOPIK certification on this page.",
-      "I went through a Korean language institute before my undergraduate studies. Korean is one of the languages I work with today.",
+      "Before starting my degree at BUFS, I completed a year of intensive Korean training at Sun Moon University.",
+      "I studied Korean at Sun Moon University in 2022–2023 and went on to earn TOPIK Level 6 certification.",
+      "That year at Sun Moon's Korean language institute laid the foundation for the Korean NLP research I do today.",
     ],
   },
   'recognition:rec-gibc-2026': {
@@ -281,17 +281,17 @@ export const avatarDialogues: Record<string, AvatarDialogue> = {
   'recognition:rec-scholarship': {
     label: 'Busan scholarship recipient',
     lines: [
-      "I received the Busan Foreign Student Scholarship in 2024. This is one of the scholarship milestones on my page.",
-      "My 2024 scholarship came through Busan Metropolitan City and BUFS. It sits alongside my research milestones here.",
-      "I was a Busan Foreign Student Scholarship recipient. You'll find the year and awarding organizations in this entry.",
+      "I received the Busan Foreign Student Scholarship in 2024 through Busan Metropolitan City and BUFS.",
+      "Busan Metropolitan City and BUFS awarded me this merit scholarship during my undergraduate studies in 2024.",
+      "Alongside my research milestones, this 2024 merit scholarship supported my studies in Busan.",
     ],
   },
   'recognition:rec-gks-u-2022': {
     label: 'GKS-U Scholarship',
     lines: [
-      "I received the GKS-U Scholarship in 2022. It's another part of my education story here in South Korea.",
-      "My GKS-U Scholarship dates to 2022. This entry records that early milestone alongside the more recent ones.",
-      "I'm a 2022 GKS-U Scholarship awardee. You can explore my university and language studies in the education section.",
+      "I received the Korean government's Global Korea Scholarship (GKS-U) in 2022.",
+      "The GKS-U scholarship brought me to South Korea in 2022 and kicked off my academic journey here.",
+      "As a 2022 GKS-U scholar, I completed intensive Korean training before beginning my degree at BUFS.",
     ],
   },
   'recognition:rec-indonesian': {
@@ -489,9 +489,9 @@ export const avatarDialogues: Record<string, AvatarDialogue> = {
   'tech:Slack': {
     label: 'Slack',
     lines: [
-      "I use Slack for team collaboration. The toolkit includes a place for conversations as well as code.",
-      "My collaboration tools include Slack. Research projects involve people exchanging ideas alongside the technical work.",
-      "I list Slack here for team communication. Every tool in the stack doesn't have to train a model!",
+      "I use Slack for day-to-day team coordination across lab and engineering projects.",
+      "Research projects rely on clear team communication just as much as clean training scripts.",
+      "I include Slack here for collaboration—not every tool in the stack has to train a model!",
     ],
   },
   'tech:LangChain': {

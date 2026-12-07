@@ -36,8 +36,8 @@ export const ContactSection = () => {
         </button>
         <p className="form-note" role="status">
           {opened
-            ? "Your email app can send the draft. If it did not open, email "
-            : "Send your message through your email app, or write to "}
+            ? "Your email client should open with a pre-filled draft—if not, reach me directly at "
+            : "Opens a pre-filled draft in your email client, or email me directly at "}
           <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>.
         </p>
       </form>
