@@ -49,12 +49,14 @@ export const LanguageSkillsSection = () => (
       {languageGroups.map(({ language, credentials }) => (
         <li key={language}>
           <span className="language-name">{language}</span>
-          {credentials.map((item) => (
-            <span key={item.id} className="language-credential" data-avatar-context={`recognition:${item.id}`}>
-              {item.credential}
-              {item.year && <span className="language-year">, {item.year}</span>}
-            </span>
-          ))}
+          <span className="language-credentials">
+            {credentials.map((item) => (
+              <span key={item.id} className="language-credential" data-avatar-context={`recognition:${item.id}`}>
+                {item.credential}
+                {item.year && <span className="language-year">, {item.year}</span>}
+              </span>
+            ))}
+          </span>
         </li>
       ))}
     </ul>

@@ -24,10 +24,13 @@ with sync_playwright() as p:
         assert page.evaluate('document.fonts.check(\'400 16px "Inter Display"\')')
         assert page.locator('.about-copy p').first.evaluate('(e)=>getComputedStyle(e).fontFamily').startswith('"Inter Display"')
         about_points=page.locator('.about-points')
-        assert about_points.locator(':scope > li > strong').all_inner_texts()==['Education','Scholarships','Languages','Core Stack','Understands','Experimenting','Interests']
-        assert all(group.locator(':scope > ul > li').count()>=3 for group in about_points.locator(':scope > li').all())
+        assert about_points.locator(':scope > li > strong').all_inner_texts()==['Education','Scholarships','Languages','Core Stack','Technical Focus','Experimenting','Interests']
+        assert all(group.locator(':scope > ul > li').count()>=2 for group in about_points.locator(':scope > li').all())
+        about_groups={g.locator(':scope > strong').inner_text(): g.locator(':scope > ul').inner_text() for g in about_points.locator(':scope > li').all()}
+        assert 'VLN' in about_groups['Experimenting'] and 'VLN' not in about_groups['Interests']
+        assert {a.inner_text().replace(' ↗',''): a.get_attribute('href') for a in about_points.locator('a').all()}=={'Neural Architecture Search':'https://arxiv.org/pdf/1611.01578','CFPO':'https://arxiv.org/pdf/2606.23206','Decision Models':'https://arxiv.org/pdf/2610.03935','VLN':'https://arxiv.org/pdf/2506.17221'}
         about_points_text = about_points.inner_text()
-        assert all(s in about_points_text for s in ('Neural Architecture Search','CFPO','Decision Models','LLM-as-a-Judge','Spatial Understanding','Foundation Models for MLLMs','PostgreSQL/pgvector','expected February 2027'))
+        assert all(s in about_points_text for s in ('Neural Architecture Search','CFPO','Decision Models','Transformers (RoPE/SwiGLU)','RL post-training (DPO, GRPO, PRM)','Spatial Understanding','Foundation Models for MLLMs','PostgreSQL/pgvector','expected February 2027','TOEFL iBT 5.0/6.0 (100/120)'))
         assert '2027 Goal' not in about_points_text
         assert page.locator('.loss-landscape').count() == 0
         body_box = page.locator('.cv-content').bounding_box()
@@ -74,10 +77,18 @@ with sync_playwright() as p:
         page.wait_for_timeout(380)
         assert page.locator('#publications .publication-abstract').first.is_visible()
         assert 'Abstract' in page.locator('#publications .publication-abstract').first.inner_text()
-        pub_figure=page.locator('#publications .publication-figure').first
+        pub_row=page.locator('#publications .resume-row').first
+        pub_figure=pub_row.locator('.paper-visual .project-snapshot')
+        figure_box=pub_figure.bounding_box(); abstract_box=pub_row.locator('.publication-abstract').bounding_box(); title_box=pub_row.locator('.resume-title').bounding_box()
+        if width>=1000:
+            assert abs(figure_box['y']-abstract_box['y'])<=1 and figure_box['x']+figure_box['width']<abstract_box['x'], (width, figure_box, abstract_box)
+            assert abs(figure_box['x']-title_box['x'])<=1, (width, figure_box['x'], title_box['x'])
+        else:
+            assert abstract_box['y']+abstract_box['height']<=figure_box['y'], (width, abstract_box, figure_box)
+            assert abs(abstract_box['x']-title_box['x'])<=1, (width, abstract_box['x'], title_box['x'])
         pub_figure.locator('.project-snapshot-img').scroll_into_view_if_needed()
         assert pub_figure.locator('.project-snapshot-img').evaluate('(i)=>i.complete && i.naturalWidth>0 ? true : new Promise((r)=>{ i.addEventListener("load",()=>r(i.naturalWidth>0),{once:true}); i.addEventListener("error",()=>r(false),{once:true}); })')
-        assert pub_figure.locator('figcaption').inner_text().startswith('Figure 1 of the paper')
+        assert pub_figure.locator('figcaption').inner_text().startswith('Figure ')
         assert pub_figure.locator('a.project-snapshot-frame').get_attribute('href').startswith('/papers/')
         pub_trigger.click()
         page.wait_for_timeout(260)
@@ -115,7 +126,7 @@ with sync_playwright() as p:
         assert page.get_by_role('link',name='View certificate: End-to-End Deep Learning (딥러닝 한번에 끝내기)',exact=True).get_attribute('href')=='https://drive.google.com/file/d/184AS_GqFYK33qzPr4QfVGMuaq2vQD98c/view?usp=sharing'
         assert page.get_by_role('link',name='View certificate: MLOps Essentials: Model Deployment to Operations (MLOps의 정석: AI 모델 배포부터 운영까지)',exact=True).get_attribute('href')=='https://drive.google.com/file/d/1_y2flKGx9G1N49SX-_ISFBmgQGHVjJgv/view?usp=sharing'
         lang_text=page.locator('#language-skills').inner_text()
-        assert all(s in lang_text for s in ('Indonesian','Native','Korean','TOPIK Level 6 (263 / 300)','English','TOEIC 955 / 990','IELTS Academic 7.5','2024','2026','2021'))
+        assert all(s in lang_text for s in ('Indonesian','Native','Korean','TOPIK Level 6 (263 / 300)','English','TOEFL iBT 5.0 / 6.0 (100 / 120)','TOEIC 955 / 990','IELTS Academic 7.5','2024','2026','2021'))
         language_rows={round(box['y']) for box in (li.bounding_box() for li in page.locator('.language-line > li').all())}
         assert len(language_rows)==1 if width>=1000 else len(language_rows)==3 if width<=600 else len(language_rows)<=2, (width, language_rows)
         assert 'Highest Tier' not in lang_text and 'Proficiency' not in lang_text

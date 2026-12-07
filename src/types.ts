@@ -1,6 +1,7 @@
 export interface AboutDetail {
   term?: string;
   text: string;
+  href?: string;
 }
 
 export interface AboutPoint {

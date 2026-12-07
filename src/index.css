@@ -501,7 +501,7 @@ textarea:focus-visible {
   overflow: hidden;
 }
 .resume-details {
-  padding: 16px;
+  padding: 16px 12px;
   font-size: 14px;
   line-height: 1.6;
   border-top: 1px solid var(--line);
@@ -1882,22 +1882,41 @@ html { scrollbar-gutter: stable; }
 }
 
 /* Language skills: one organized line, one group per language. */
-.language-line { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; row-gap: 8px; font-size: 0.9375rem; line-height: 1.6; color: var(--body); }
-.language-line > li { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 0 18px; border-left: 1px solid var(--line); }
+.language-line { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: stretch; row-gap: 8px; font-size: 0.9375rem; line-height: 1.6; color: var(--body); }
+.language-line > li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; align-content: start; gap: 0 8px; padding: 0 18px; border-left: 1px solid var(--line); }
 .language-line > li:first-child { padding-left: 0; border-left: 0; }
+.language-line > li:last-child { flex: 1 1 260px; padding-right: 0; }
 .language-name { font-weight: 600; color: var(--ink); }
+.language-credentials { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; }
 .language-credential + .language-credential::before { content: "·"; margin-right: 8px; }
 .language-year { font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 @media (max-width: 600px) {
   .language-line { flex-direction: column; }
-  .language-line > li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 0 10px; padding: 0; border-left: 0; }
-  .language-credential { grid-column: 2; }
+  .language-line > li, .language-line > li:last-child { flex: none; grid-template-columns: 88px minmax(0, 1fr); gap: 0 10px; padding: 0; border-left: 0; }
+  .language-credentials { display: grid; }
   .language-credential + .language-credential::before { content: none; }
 }
 
-/* Paper figures: the paper's own figure, at its own shape, under the abstract. */
+/* Expanded paper: the paper's figure and key numbers beside its abstract and breakdown,
+   in the same figure-left, text-right split as the project rows. */
 a.project-snapshot-frame { cursor: zoom-in; }
-.publication-figure { margin: 0 0 16px; }
-.publication-figure .project-snapshot { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fcf9f5; }
+.publication-list .resume-details { container-type: inline-size; }
+.paper-panel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: start; margin-bottom: 16px; }
+.paper-visual, .paper-text { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.paper-visual .project-snapshot { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fcf9f5; }
+.paper-visual .publication-metrics { grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding-top: 12px; }
+.paper-text .publication-abstract, .paper-text .publication-breakdown { margin: 0; }
+.publication-list .publication-meta { max-width: none; }
 .project-snapshot-frame--natural { aspect-ratio: auto; padding: 12px; background: #ffffff; }
-.project-snapshot-frame--natural .project-snapshot-img { width: auto; height: auto; max-width: 100%; max-height: 560px; object-fit: contain; }
+.project-snapshot-frame--natural .project-snapshot-img { width: auto; height: auto; max-width: 100%; max-height: 420px; object-fit: contain; }
+@container (max-width: 760px) {
+  .paper-panel { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+  .paper-visual, .paper-text { display: contents; }
+  .paper-panel .publication-abstract { order: 1; }
+  .paper-panel .project-snapshot { order: 2; }
+  .paper-panel .publication-breakdown { order: 3; }
+  .paper-panel .publication-metrics { order: 4; }
+}
+
+.about-points a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.about-points a:hover { color: var(--accent-hover); }

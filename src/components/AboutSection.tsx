@@ -12,7 +12,14 @@ export const AboutSection = () => (
             <ul>
               {point.details.map((detail) => (
                 <li key={detail.text}>
-                  {detail.term && <span className="about-term">{detail.term}:</span>} {detail.text}
+                  {detail.term && <span className="about-term">{detail.term}:</span>}{" "}
+                  {detail.href ? (
+                    <a href={detail.href} target="_blank" rel="noopener noreferrer" aria-label={`${detail.text} paper on arXiv`}>
+                      {detail.text} ↗
+                    </a>
+                  ) : (
+                    detail.text
+                  )}
                 </li>
               ))}
             </ul>

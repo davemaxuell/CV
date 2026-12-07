@@ -27,31 +27,35 @@ export const PublicationsSection = () => (
           summary={p.highlightPoints}
           action={p.paperUrl && <a href={p.paperUrl} target="_blank" rel="noopener noreferrer" aria-label={`View paper on ${p.paperSource ?? "Google Scholar"}: ${p.title}`}>View paper on {p.paperSource ?? "Google Scholar"} ↗</a>}
         >
-          <div className="publication-abstract">
-            <span className="publication-abstract-label">Abstract</span>
-            <p className="publication-abstract-body">{p.abstract}</p>
-          </div>
-          {p.figures && p.figures.length > 0 && (
-            <div className="publication-figure">
-              <SnapshotFigure title={p.title} snapshots={p.figures} frame="natural" lazy />
+          <div className="paper-panel">
+            <div className="paper-visual">
+              {p.figures && p.figures.length > 0 && (
+                <SnapshotFigure title={p.title} snapshots={p.figures} frame="natural" lazy />
+              )}
+              <dl className="publication-metrics">
+                {p.metrics.map((m) => (
+                  <div key={m.label}>
+                    <dt>{m.label}</dt>
+                    <dd>{m.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-          )}
-          <div className="publication-breakdown">
-            {getPublicationBreakdown(p).map((item) => (
-              <div key={item.label} className="publication-point">
-                <span className="publication-point-label">{item.label}</span>
-                <p className="publication-point-body">{item.text}</p>
+            <div className="paper-text">
+              <div className="publication-abstract">
+                <span className="publication-abstract-label">Abstract</span>
+                <p className="publication-abstract-body">{p.abstract}</p>
               </div>
-            ))}
+              <div className="publication-breakdown">
+                {getPublicationBreakdown(p).map((item) => (
+                  <div key={item.label} className="publication-point">
+                    <span className="publication-point-label">{item.label}</span>
+                    <p className="publication-point-body">{item.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          <dl className="publication-metrics">
-            {p.metrics.map((m) => (
-              <div key={m.label}>
-                <dt>{m.label}</dt>
-                <dd>{m.value}</dd>
-              </div>
-            ))}
-          </dl>
           <p className="detail-tools publication-meta">
             {p.pages && <span>Proceedings pp. {p.pages} · </span>}
             {p.tags.join(" · ")}

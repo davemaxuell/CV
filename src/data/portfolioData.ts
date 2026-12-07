@@ -26,7 +26,7 @@ const aboutPoints: AboutPoint[] = [
     details: [
       { term: "Indonesian", text: "Native" },
       { term: "Korean", text: "TOPIK Level 6 (263/300)" },
-      { term: "English", text: "TOEIC 955 · IELTS 7.5" }
+      { term: "English", text: "TOEFL iBT 5.0/6.0 (100/120) · TOEIC 955 · IELTS 7.5" }
     ]
   },
   {
@@ -39,14 +39,12 @@ const aboutPoints: AboutPoint[] = [
     ]
   },
   {
-    label: "Understands",
+    label: "Technical Focus",
     avatarContext: "skills",
     details: [
-      { term: "Foundations", text: "Machine Learning, Deep Learning, Transformers (RoPE/SwiGLU)" },
-      { term: "Training", text: "LM pretraining from scratch, SFT (LoRA/QLoRA, DAgger), preference & RL post-training (DPO, GRPO, PRM)" },
-      { term: "Retrieval", text: "VLM & multi-vector document retrieval (ColQwen), hybrid RAG (BM25/BGE-M3, reranking)" },
-      { term: "Evaluation", text: "RAGAS, LLM-as-a-Judge" },
-      { term: "Agents", text: "tool-calling AI agents, inference serving" },
+      { term: "Foundations", text: "Transformers (RoPE/SwiGLU)" },
+      { term: "Training", text: "LM pretraining, SFT (LoRA/QLoRA, DAgger), RL post-training (DPO, GRPO, PRM)" },
+      { term: "Retrieval", text: "VLM & multi-vector (ColQwen), hybrid RAG (BM25/BGE-M3, reranking)" },
       { term: "Embodied AI", text: "VLA/VLN" }
     ]
   },
@@ -54,16 +52,16 @@ const aboutPoints: AboutPoint[] = [
     label: "Experimenting",
     avatarContext: "about",
     details: [
-      { text: "Neural Architecture Search" },
-      { text: "CFPO" },
-      { text: "Decision Models" }
+      { text: "Neural Architecture Search", href: "https://arxiv.org/pdf/1611.01578" },
+      { text: "CFPO", href: "https://arxiv.org/pdf/2606.23206" },
+      { text: "Decision Models", href: "https://arxiv.org/pdf/2610.03935" },
+      { text: "VLN", href: "https://arxiv.org/pdf/2506.17221" }
     ]
   },
   {
     label: "Interests",
     avatarContext: "about",
     details: [
-      { text: "VLN" },
       { text: "Spatial Understanding" },
       { text: "Foundation Models for MLLMs" }
     ]
@@ -225,7 +223,7 @@ export const skillCategories: SkillCategory[] = [
     items: [
       "Indonesian (Native)",
       "Korean (TOPIK Level 6 — 263/300)",
-      "English (TOEIC 955 / IELTS 7.5)",
+      "English (TOEFL iBT 5.0/6.0 — 100/120 · TOEIC 955 · IELTS 7.5)",
       "Academic Technical Writing"
     ]
   }
@@ -422,7 +420,7 @@ export const publications: Publication[] = [
         src: "/papers/hclt2026-prm-framework.webp",
         label: "Framework",
         alt: "Training framework from the paper: a handwriting image passes through OCR_ONLY transcription and REFERENCE_RESTORE stages to a shared stage-2 checkpoint, which branches into approach A answer-only SFT, approach B stepwise-verification SFT, and approach C process-reward post-training, all ending in a structured error diagnosis and corrected sentence",
-        caption: "Figure 1 of the paper. One VLM first learns to transcribe the handwriting exactly and to restore the reference sentence. Three error-analysis approaches then branch from that shared checkpoint: answer-only SFT (A), stepwise-verification SFT (B), and process-reward post-training (C)."
+        caption: "Figure 1. Shared transcription and restoration stages, then three error-analysis approaches (A, B, C)."
       }
     ],
     tags: ["Qwen3-VL-4B/8B", "PRM + GRPO", "Stepwise Verification", "One-DM", "Korean Handwriting GEC"]
@@ -459,13 +457,13 @@ export const publications: Publication[] = [
         src: "/papers/kiise2026-rag-retrieval.webp",
         label: "Retrieval",
         alt: "MDSAR retrieval pipeline: language detection selects dense and sparse weights for Korean, English, Vietnamese, Indonesian, and Uzbek; the query searches 2,392 chunks indexed with Document Virtual Structure; a cross-encoder reranks the top 50 to 5; DVS expansion grows them to 10 before generation",
-        caption: "Figure 2 of the paper. The query's language sets the dense-to-sparse weighting, from 0.7:0.3 for Korean to 0.85:0.15 for Uzbek, and the original and Korean-translated queries search 2,392 chunks in parallel. A cross-encoder reranks the top 50 to 5, and Document Virtual Structure (DVS) expansion grows them to 10 before generation."
+        caption: "Figure 2. Language-weighted hybrid search, cross-encoder reranking from 50 to 5, and DVS expansion to 10."
       },
       {
         src: "/papers/kiise2026-rag-indexing.webp",
         label: "Indexing",
         alt: "Document indexing pipeline: academic, visa, finance, and insurance PDFs go through PDF type detection, Docling item iteration, document-specific post-processing, chunking with header-preserving tables and Kiwi sentence splitting, and BGE-M3 hybrid embedding into a vector database",
-        caption: "Figure 1 of the paper. Scanned and digital PDFs take different Docling paths, and a VLM turns complex tables and figures into chunks. Each document type gets its own clean-up before header-preserving chunking and BGE-M3 dense and sparse embedding."
+        caption: "Figure 1. Indexing: PDF type detection, Docling parsing, per-document clean-up, chunking, and BGE-M3 embedding."
       }
     ],
     tags: ["Multimodal RAG", "Document Virtual Structure (DVS)", "Dual-Query Hybrid Retrieval", "Cross-Encoder Reranking", "Ablation Study"]
@@ -505,7 +503,7 @@ export const publications: Publication[] = [
         src: "/papers/hclt2025-dataset-workflow.webp",
         label: "Workflow",
         alt: "Research workflow: raw documents are cleaned, structured, and manually verified into structured data; a generation loop adds chunking and background, personas, QA generation, verification, and metadata to build the QA dataset, which fine-tunes Qwen3 and Llama backbones with LoRA rank 16 and 4-bit quantization before evaluation",
-        caption: "Figure 1 of the paper. Source documents are cleaned, structured, and checked by hand. A generation loop then adds background, personas, question-answer generation, verification, and metadata, and the resulting dataset fine-tunes Qwen3 and Llama with LoRA (rank 16) and 4-bit quantization."
+        caption: "Figure 1. Documents are cleaned and structured, a QA generation loop builds the dataset, then LoRA SFT trains Qwen3 and Llama."
       }
     ],
     tags: ["Dataset Construction", "Source-Traceable JSON", "GPT-4o-mini Synthesis", "QLoRA", "Multilingual Multi-turn"]
@@ -543,16 +541,16 @@ export const publications: Publication[] = [
     ],
     figures: [
       {
-        src: "/papers/hclt2026-overcorrection-onedm.webp",
-        label: "Data synthesis",
-        alt: "One-DM Korean handwriting generation pipeline: a content encoder reads target glyphs from a Korean sentence corpus, high-frequency and spatial style encoders read one handwriting sample, and a style-content fusion module guides a diffusion process from noise to the handwritten sentence",
-        caption: "Figure 1 of the paper. One-DM writes a Korean sentence in the style of a single handwriting sample. Content and style encoders feed a fusion module, which guides the diffusion steps from noise to the finished handwriting image."
-      },
-      {
         src: "/papers/hclt2026-overcorrection-vlm.webp",
         label: "VLM training",
         alt: "Qwen3.5-4B training setup: a frozen vision encoder and a trained vision projector turn the synthetic handwriting image into visual tokens, which join the instruction's text tokens in a frozen Qwen3.5-4B language model with trained LoRA adapters; the instruction asks for an exact transcription without fixing spelling or grammar",
-        caption: "Figure 3 of the paper. The vision encoder stays frozen while the projector and LoRA adapters train. The instruction tells the model to transcribe exactly what is written, without fixing spelling or grammar, so learner errors survive."
+        caption: "Figure 3. Frozen vision encoder, trained projector and LoRA adapters, and a prompt that asks for an exact transcription."
+      },
+      {
+        src: "/papers/hclt2026-overcorrection-onedm.webp",
+        label: "Data synthesis",
+        alt: "One-DM Korean handwriting generation pipeline: a content encoder reads target glyphs from a Korean sentence corpus, high-frequency and spatial style encoders read one handwriting sample, and a style-content fusion module guides a diffusion process from noise to the handwritten sentence",
+        caption: "Figure 1. One-DM renders a sentence in the style of one handwriting sample through guided diffusion."
       }
     ],
     tags: ["Qwen3.5-4B", "Over-Correction Mitigation", "Data Synthesis", "Learner Error Preservation", "Handwriting OCR"]
@@ -1059,6 +1057,13 @@ export const languageSkills: LanguageCredential[] = [
     credential: "TOPIK Level 6 (263 / 300)",
     issuer: "National Institute for International Education",
     year: "2024"
+  },
+  {
+    id: "rec-toefl",
+    language: "English",
+    credential: "TOEFL iBT 5.0 / 6.0 (100 / 120)",
+    issuer: "ETS",
+    year: "2026"
   },
   {
     id: "rec-toeic",

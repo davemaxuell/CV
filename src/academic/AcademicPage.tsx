@@ -121,7 +121,7 @@ export default function AcademicPage() {
             {personalInfo.aboutPoints.map(point => (
               <li key={point.label}>
                 <strong>{point.label}</strong>
-                <ul>{point.details.map(detail => <li key={detail.text}>{detail.term && <span className="academic-about-term">{detail.term}:</span>} {detail.text}</li>)}</ul>
+                <ul>{point.details.map(detail => <li key={detail.text}>{detail.term && <span className="academic-about-term">{detail.term}:</span>} {detail.href ? <a href={detail.href} {...external} aria-label={`${detail.text} paper on arXiv`}>{detail.text} ↗</a> : detail.text}</li>)}</ul>
               </li>
             ))}
           </ul>

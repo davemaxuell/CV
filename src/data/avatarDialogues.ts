@@ -299,7 +299,7 @@ export const avatarDialogues: Record<string, AvatarDialogue> = {
     lines: [
       "Indonesian is my native language, alongside the Korean and English certifications listed here.",
       "I speak Indonesian natively and work academically in both English and Korean.",
-      "This entry notes my native Indonesian alongside my TOPIK, TOEIC, and IELTS certifications.",
+      "This entry notes my native Indonesian alongside my TOPIK, TOEFL iBT, TOEIC, and IELTS certifications.",
     ],
   },
   'recognition:rec-topik': {
@@ -310,11 +310,19 @@ export const avatarDialogues: Record<string, AvatarDialogue> = {
       "I scored 263 out of 300 on TOPIK. You might have noticed Korean handwriting shows up in several of my projects!",
     ],
   },
+  'recognition:rec-toefl': {
+    label: 'TOEFL iBT certification',
+    lines: [
+      "I scored 5.0 out of 6.0 (100 out of 120) on TOEFL iBT in 2026. English is one of the three languages I work in.",
+      "My 2026 TOEFL iBT score is 5.0/6.0, corresponding to 100/120. My TOEIC, IELTS, and TOPIK results sit right beside it.",
+      "This entry records my TOEFL iBT 5.0 / 6.0 (100 / 120) certification from ETS alongside my other language credentials.",
+    ],
+  },
   'recognition:rec-toeic': {
     label: 'TOEIC certification',
     lines: [
       "I scored 955 out of 990 on TOEIC in 2026. English is one of the three languages I speak.",
-      "My TOEIC result is 955 out of 990. My IELTS and Korean language certifications are listed nearby too.",
+      "My TOEIC result is 955 out of 990. My TOEFL iBT, IELTS, and Korean language certifications are listed nearby too.",
       "I speak English alongside Korean and Indonesian. This entry records my 2026 TOEIC certification.",
     ],
   },
@@ -322,7 +330,7 @@ export const avatarDialogues: Record<string, AvatarDialogue> = {
     label: 'IELTS Academic certification',
     lines: [
       "I earned IELTS Academic 7.5 in 2021. It's one of the English certifications on my page.",
-      "My IELTS Academic result is 7.5. You can also find my TOEIC and TOPIK results here.",
+      "My IELTS Academic result is 7.5. You can also find my TOEFL iBT, TOEIC, and TOPIK results here.",
       "I speak English, Korean, and Indonesian. This entry records my IELTS Academic certification from 2021.",
     ],
   },
@@ -426,7 +434,7 @@ export const avatarDialogues: Record<string, AvatarDialogue> = {
     label: 'Human languages',
     lines: [
       "I'm a native Indonesian speaker, and I also speak Korean and English. My research often works across languages too.",
-      "My language certifications include TOPIK Level 6, TOEIC 955, and IELTS Academic 7.5. The exact scores are listed here.",
+      "My language certifications include TOPIK Level 6, TOEFL iBT 5.0/6.0 (100/120), TOEIC 955, and IELTS Academic 7.5.",
       "I work with Indonesian, Korean, and English. This card is about the languages with people on the other end!",
     ],
   },

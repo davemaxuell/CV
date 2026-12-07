@@ -74,7 +74,7 @@ with sync_playwright() as p:
         assert 'XAI · Hallucination' not in page.locator('#projects').inner_text()
         assert 'Global Korea Scholarship (GKS-U)' in page.locator('#recognition').inner_text()
         language_text = page.locator('#languages').inner_text()
-        assert all(s in language_text for s in ('Indonesian — Native', 'Korean — TOPIK Level 6', 'English — TOEIC 955', '2026', 'English — IELTS Academic 7.5', '2021'))
+        assert all(s in language_text for s in ('Indonesian — Native', 'Korean — TOPIK Level 6', 'English — TOEFL iBT 5.0 / 6.0 (100 / 120)', 'English — TOEIC 955', '2026', 'English — IELTS Academic 7.5', '2021'))
         assert 'Highest Tier' not in language_text and 'Proficiency' not in language_text
 
         # All internal destinations exist; direct links retain their real destinations.
