@@ -25,7 +25,10 @@ typography:
     lineHeight: 1.6
     letterSpacing: .02em
 rounded:
+  shell: 12px
   card: 8px
+  control: 6px
+  chip: 4px
 spacing:
   section: 56px
   heading: 32px
@@ -61,7 +64,13 @@ Small surfaces use 0 2px 8px 1px rgba(0,0,0,.04). Expandable rows have a 1px sol
 
 ## Shapes
 
-8px card corners. Section headings use General Sans medium in title case, 24px desktop / 20px mobile, orange text and a fine solid rule filling the remaining width; no enclosing badge. Inspired by the restrained heading hierarchy of paco.me and brittanychiang.com, adapted to the existing palette. Projects are single-column case-study rows: the evidence figure, its tabs, and its caption on the left (5/12), the reasoning on the right (7/12). Rows stack below a 720px section width. A two-column grid was compared and rejected because it ran 27% taller and left text-only projects half empty. No horizontal browsing is required to find a project.
+Four-step concentric and size-proportional corner scale (`12px` → `8px` → `6px` → `4px`) keeping controls near a ~14–18% radius-to-height ratio while ensuring every nested child steps down below its parent container ($R_{\text{inner}} < R_{\text{outer}}$):
+- `12px` (`--radius-lg`): padded outer profile shells (`.profile-card`, `.profile-contact`), case-study dialogs, and floating speech bubbles.
+- `8px` (`--radius-md`): top-level CV cards and rows (`.resume-row`, `.project-card`, `.skill-chip`, `.link-grid a`), form fields, full-width form submit button, and figure cards nested inside `12px` dialogs.
+- `6px` (`--radius-sm`): inset media and panels nested inside `12px`/`8px` surfaces (`.profile-photo-frame`, sidebar action buttons, `48px` institution logo tiles, expanded paper figure/abstract boxes) and medium `32–44px` controls (`.project-link`, modal close, pet/menu icon buttons).
+- `4px` (`--radius-xs`): compact `25–28px` tabs, status/award badges, mini chevron/marquee controls, and `8px`-inset contained screenshots.
+
+Section headings use General Sans medium in title case, 24px desktop / 20px mobile, orange text and a fine solid rule filling the remaining width; no enclosing badge. Inspired by the restrained heading hierarchy of paco.me and brittanychiang.com, adapted to the existing palette. Projects are single-column case-study rows: the evidence figure, its tabs, and its caption on the left (5/12), the reasoning on the right (7/12). Rows stack below a 720px section width. A two-column grid was compared and rejected because it ran 27% taller and left text-only projects half empty. No horizontal browsing is required to find a project.
 
 ## Components
 

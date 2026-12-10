@@ -40,6 +40,10 @@
   --award-ink: #745923;
   --award-surface: #fff5d6;
   --shadow: 0 2px 8px 1px rgba(51, 42, 36, 0.04);
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+  --radius-xs: 4px;
   --spring: linear(
     0,
     0.0235,
@@ -1956,6 +1960,95 @@ a.project-snapshot-frame { cursor: zoom-in; }
   .paper-panel .project-snapshot { order: 2; }
   .paper-panel .publication-breakdown { order: 3; }
   .paper-panel .publication-metrics { order: 4; }
+}
+
+/* Concentric & proportional corner-radius system:
+   12px outer shells/overlays -> 8px top-level CV cards/inputs -> 6px inset media, panels & 32-48px controls -> 4px 25-28px chips/tabs & contained screenshots. */
+.profile-card,
+.profile-contact,
+.mobile-profile-contact > div,
+.cv-dialog > div,
+.pet-thought {
+  border-radius: var(--radius-lg);
+}
+.pet-thought::after {
+  border-bottom-right-radius: 2px;
+}
+.resume-row,
+.skill-chip,
+.link-grid a,
+.contact-form input,
+.contact-form textarea,
+.contact-form > .primary-button,
+.project-list .project-card,
+.project-document .project-snapshot {
+  border-radius: var(--radius-md);
+}
+.profile-photo-frame,
+.profile-actions .primary-button,
+.profile-actions .secondary-button,
+.profile-menu,
+.resume-logo > div,
+.paper-visual .project-snapshot,
+.publication-abstract,
+.project-link,
+.document-close,
+.floating-pet .pet-caption button,
+.skip-link {
+  border-radius: var(--radius-sm);
+}
+.availability,
+.resume-award,
+.resume-logo img,
+.project-snapshot-tab,
+.section-toggle-control,
+.tech-pause {
+  border-radius: var(--radius-xs);
+}
+.project-snapshot-frame--contain .project-snapshot-img {
+  border-radius: var(--radius-xs);
+}
+.skip-link {
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.skill-chip,
+.link-grid a,
+.contact-form input,
+.contact-form textarea {
+  border: 1px solid var(--line);
+}
+.link-grid a {
+  box-shadow: var(--shadow);
+}
+.link-grid .link-card--featured {
+  background: #fcf9f5;
+}
+.skill-chip:hover,
+.link-grid a:hover {
+  border-color: #dfbaa0;
+}
+.skill-chip[aria-expanded="true"],
+.link-grid .link-card--featured:hover {
+  border-color: var(--accent);
+}
+.project-link:hover,
+.document-close:hover {
+  background: #fff8f1;
+  border-color: #dfbaa0;
+  color: var(--ink);
+}
+.project-link--primary:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+.resume-trigger:focus-visible {
+  outline-offset: -2px;
+  border-radius: var(--radius-md);
+}
+a.project-snapshot-frame:focus-visible {
+  outline-offset: -2px;
 }
 
 .about-points a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }

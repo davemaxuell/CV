@@ -61,6 +61,25 @@ with sync_playwright() as p:
         card_boxes=[card.bounding_box() for card in cards.all()]
         assert max(b['width'] for b in card_boxes)-min(b['width'] for b in card_boxes)<=1, (width, [b['width'] for b in card_boxes])
         assert max(b['height'] for b in card_boxes)-min(b['height'] for b in card_boxes)<=1, (width, [b['height'] for b in card_boxes])
+        radii=page.evaluate('''() => {
+            const r = (sel) => parseFloat(getComputedStyle(document.querySelector(sel)).borderTopLeftRadius);
+            return {
+                profileCard: r('.profile-card'),
+                profilePhoto: r('.profile-photo-frame'),
+                resumeRow: r('.resume-row'),
+                resumeLogo: r('.resume-logo > div'),
+                resumeAward: r('.resume-award'),
+                projectCard: r('.project-list .project-card'),
+                projectLink: r('.project-list .project-link'),
+                projectTab: r('.project-snapshot-tab'),
+                skillChip: r('.skill-chip'),
+                sectionControl: r('.section-toggle-control'),
+            };
+        }''')
+        assert radii['profileCard']==12 and radii['profilePhoto']==6, radii
+        assert radii['resumeRow']==8 and radii['resumeLogo']==6 and radii['resumeAward']==4, radii
+        assert radii['projectCard']==8 and radii['projectLink']==6 and radii['projectTab']==4, radii
+        assert radii['skillChip']==8 and radii['sectionControl']==4, radii
         for card in cards.all():
             assert card.locator('.project-brief dt').all_inner_texts()==['Problem','Approach','Outcome'], card.locator('h3').inner_text()
             assert card.get_by_role('button',name=f"Read case study: {card.locator('h3').inner_text()}",exact=True).count()==1

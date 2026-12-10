@@ -19,7 +19,7 @@ a { color: var(--academic-accent); text-decoration: none; text-underline-offset:
 a:hover { text-decoration: underline; }
 button { font: inherit; cursor: pointer; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--academic-accent); outline-offset: 4px; border-radius: 2px; }
-.academic-skip { position: fixed; left: 16px; top: -70px; padding: 10px 16px; z-index: 100; background: #fff; border: 1px solid var(--academic-accent); }
+.academic-skip { position: fixed; left: 16px; top: -70px; padding: 10px 16px; z-index: 100; background: #fff; border: 1px solid var(--academic-accent); border-radius: 3px; }
 .academic-skip:focus { top: 8px; }
 .academic-nav { position: fixed; inset: 0 0 auto; height: 60px; z-index: 20; background: #fff; border-bottom: 1px solid #e8e8e8; }
 .academic-nav-inner { max-width: 960px; width: calc(100% - 48px); margin: 0 auto; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
@@ -63,8 +63,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .academic-date { font-size: 14px; color: #626262; white-space: nowrap; font-variant-numeric: tabular-nums; padding-top: 2px; }
 .academic-entry-body > p { margin-top: 3px; }
 .academic-organization { display: flex; align-items: center; gap: 8px; }
-.academic-logo { display: inline-flex; flex: 0 0 22px; align-items: center; justify-content: center; width: 22px; height: 22px; overflow: hidden; }
-.academic-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.academic-logo { display: inline-flex; flex: 0 0 22px; align-items: center; justify-content: center; width: 22px; height: 22px; border: 0; border-radius: 3px; padding: 0; overflow: hidden; }
+.academic-logo img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 2px; }
 .academic-muted, .academic-author, .academic-venue { color: #626262; }
 .academic-section-note { margin-top: 0; margin-bottom: 20px; font-size: 14px; color: #626262; }
 .academic-publications { display: grid; gap: 28px; }
