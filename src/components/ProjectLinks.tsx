@@ -18,12 +18,12 @@ export const ProjectLinks = ({ project: p }: { project: Project }) => (
     )}
     {p.modelUrl && (
       <a className="project-link" href={p.modelUrl} {...external} aria-label={`View ${p.title} on Hugging Face`}>
-        View model <ArrowUpRight size={12} aria-hidden="true" />
+        Model <ArrowUpRight size={12} aria-hidden="true" />
       </a>
     )}
     {p.submissionUrl && (
       <a className="project-link" href={p.submissionUrl} {...external} aria-label={`View ${p.title} on Devpost`}>
-        Award on Devpost <ArrowUpRight size={12} aria-hidden="true" />
+        Devpost <ArrowUpRight size={12} aria-hidden="true" />
       </a>
     )}
     {p.certificateUrl && (

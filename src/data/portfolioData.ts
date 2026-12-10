@@ -822,6 +822,16 @@ export const projects: Project[] = [
     limitations: "The 4.3926 score comes from the local 400-essay validation proxy (also used for checkpoint selection) rather than hidden test evaluation, and GRPO rollouts were not strictly fold-isolated. The base model edged out post-trained checkpoints on score consistency (4.018), while leaderboard RMSE and Spearman reflect the team's separate scoring model.",
     role: "Trained the rationale generation model (SFT, DPO, GRPO, and thinking distillation); numeric rubric scoring was developed separately within Team BUFS_NLP.",
     tags: ["SFT → DPO → GRPO", "Qwen3.5-9B", "LLM Evaluation", "Korean NLP"],
+    evidenceSheet: {
+      heading: "Evaluation & Leaderboard Summary",
+      items: [
+        { label: "Official rank", value: "19th / 53 teams · RMSE 0.4690 · Spearman 0.6950" },
+        { label: "Rationale judge", value: "4.3926 post-trained vs. 4.3039 SFT · 4.2473 base" },
+        { label: "Rubric sub-scores", value: "Domain fit 4.877 · Faithfulness 4.663 · Specificity 4.070" },
+        { label: "Backbone & compute", value: "Qwen3.5-9B (SFT → DPO → GRPO) · 1× L40S 48 GB" }
+      ],
+      caption: "Official NIKL leaderboard metrics (Sept. 2026) alongside 400-essay local Qwen3.6-35B judge comparisons."
+    },
     modelUrl: "https://huggingface.co/davemaxuellkr/260814-writer-model",
     leaderboardUrl: "https://kli.korean.go.kr/benchmark/taskOrdtm/taskLeaderBoard.do?taskOrdtmId=205&clCd=ING_TASK&subMenuId=sub04"
   },
@@ -906,7 +916,17 @@ export const projects: Project[] = [
     decisions: [],
     results: [],
     role: "Undergraduate researcher — built the end-to-end RAG pipeline and evaluation workflow.",
-    tags: ["Lightweight LLM", "Quantization", "RAG", "Public Service"]
+    tags: ["Lightweight LLM", "Quantization", "RAG", "Public Service"],
+    evidenceSheet: {
+      heading: "System & Program Specification",
+      items: [
+        { label: "Program", value: "KIRD Real Challenge Program (Jun. – Sept. 2025)" },
+        { label: "Pipeline", value: "Document extraction → dense retrieval → grounded generation" },
+        { label: "Inference target", value: "Quantized lightweight LLM for low-latency serving" },
+        { label: "Scope & role", value: "Multilingual resident Q&A · end-to-end build & evaluation" }
+      ],
+      caption: "Architecture and delivery scope under the KIRD Real Challenge Program."
+    }
   },
   {
     id: "korea-tourism-analytics",

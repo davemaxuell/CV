@@ -53,6 +53,12 @@ export interface ProjectMetric {
   value: string;
 }
 
+export interface ProjectEvidenceSheet {
+  heading: string;
+  items: ProjectMetric[];
+  caption: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -74,6 +80,7 @@ export interface Project {
   role?: string;
   tags: string[];
   snapshots?: Snapshot[];
+  evidenceSheet?: ProjectEvidenceSheet;
   liveUrl?: string;
   repositoryUrl?: string;
   modelUrl?: string;

@@ -58,6 +58,9 @@ with sync_playwright() as p:
         page.locator('#projects').scroll_into_view_if_needed()
         cards=page.locator('.project-list .project-card')
         assert cards.count()==7
+        card_boxes=[card.bounding_box() for card in cards.all()]
+        assert max(b['width'] for b in card_boxes)-min(b['width'] for b in card_boxes)<=1, (width, [b['width'] for b in card_boxes])
+        assert max(b['height'] for b in card_boxes)-min(b['height'] for b in card_boxes)<=1, (width, [b['height'] for b in card_boxes])
         for card in cards.all():
             assert card.locator('.project-brief dt').all_inner_texts()==['Problem','Approach','Outcome'], card.locator('h3').inner_text()
             assert card.get_by_role('button',name=f"Read case study: {card.locator('h3').inner_text()}",exact=True).count()==1

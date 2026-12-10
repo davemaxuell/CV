@@ -1822,10 +1822,11 @@ html { scrollbar-gutter: stable; }
   }
 }
 
-/* Projects as case studies: evidence on the left, reasoning on the right. */
-.project-list { display: grid; gap: 16px; container-type: inline-size; }
+/* Projects as uniform case-study boxes: evidence on the left (5/12), reasoning on the right (7/12), equal box heights. */
+.project-list { display: grid; gap: 16px; grid-auto-rows: 1fr; container-type: inline-size; }
 .project-list .project-card {
   width: auto;
+  height: 100%;
   flex: none;
   min-width: 0;
   display: grid;
@@ -1837,14 +1838,51 @@ html { scrollbar-gutter: stable; }
   overflow: hidden;
 }
 .project-list .project-card--text { grid-template-columns: minmax(0, 1fr); }
-.project-list .project-snapshot { margin: 0; border-bottom: 0; border-right: 1px solid var(--line); }
-.project-list .project-copy { padding: 20px 24px 22px; gap: 12px; }
-.project-list .project-copy > p { display: block; overflow: visible; -webkit-line-clamp: unset; margin: 0; }
+.project-list .project-snapshot { margin: 0; border-bottom: 0; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+.project-evidence-frame {
+  width: 100%;
+  min-height: 248px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.project-evidence-heading {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+.project-evidence-list { margin: 0; display: grid; }
+.project-evidence-list > div {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 2px 12px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+.project-evidence-list > div:first-child { padding-top: 2px; border-top: 0; }
+.project-evidence-list > div:last-child { padding-bottom: 0; }
+.project-evidence-list dt { font-size: 0.75rem; line-height: 1.45; font-weight: 500; color: var(--body); }
+.project-evidence-list dd { margin: 0; font-size: 0.8125rem; line-height: 1.45; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.project-list .project-copy { padding: 18px 22px 20px; gap: 12px; min-width: 0; }
+.project-list .project-copy p { display: block; overflow: visible; -webkit-line-clamp: unset; margin: 0; }
+.project-header { display: grid; gap: 3px; }
+.project-header .project-period { display: block; font-variant-numeric: tabular-nums; }
+.project-header .project-result { font-size: 0.875rem; line-height: 1.45; margin-top: 1px; }
+.project-footer { margin-top: auto; padding-top: 4px; display: grid; gap: 8px; }
+.project-footer .project-actions { margin-top: 0; gap: 6px; }
 .project-list .project-tools { font-size: 0.8125rem; line-height: 1.6; color: var(--body); }
 .project-list .project-link,
-.project-document .project-link { min-height: 40px; padding: 8px 10px; }
+.project-document .project-link { min-height: 38px; padding: 7px 10px; }
 .project-list .project-link--github,
-.project-document .project-link--github { width: 40px; padding: 0; justify-content: center; }
+.project-document .project-link--github { width: 38px; padding: 0; justify-content: center; }
 .project-link--primary { border-color: var(--accent); color: var(--accent-hover); font-weight: 500; }
 .project-link--primary:hover { background: var(--accent-soft); }
 .project-brief { display: grid; gap: 8px; margin: 2px 0 0; }
@@ -1853,12 +1891,14 @@ html { scrollbar-gutter: stable; }
 .project-brief dd { margin: 0; max-width: 72ch; font-size: 0.9375rem; line-height: 1.6; color: var(--body); }
 .project-snapshot-caption { margin: 0; padding: 10px 14px 14px; font-size: 0.8125rem; line-height: 1.55; color: var(--body); }
 @container (max-width: 720px) {
-  .project-list .project-card { grid-template-columns: minmax(0, 1fr); }
+  .project-list .project-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .project-list .project-snapshot { border-right: 0; border-bottom: 1px solid var(--line); }
+  .project-evidence-frame { min-height: 0; }
 }
 @container (max-width: 440px) {
   .project-list .project-copy { padding: 16px; }
   .project-brief > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .project-evidence-list > div { grid-template-columns: minmax(0, 1fr); gap: 1px; }
 }
 
 /* Case study dialog. */
