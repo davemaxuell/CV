@@ -94,9 +94,27 @@ with sync_playwright() as p:
         assert page.locator('#experience .resume-summary-item').count()>=14
         assert page.locator('#publications .resume-summary-item').count()==12
         assert page.locator('#publications .resume-preview-trigger').count()==0
+        pub_rows=page.locator('#publications .resume-row')
+        closed_pub_boxes=[r.bounding_box() for r in pub_rows.all()]
+        assert max(b['width'] for b in closed_pub_boxes)-min(b['width'] for b in closed_pub_boxes)<=1, (width, [b['width'] for b in closed_pub_boxes])
+        assert max(b['height'] for b in closed_pub_boxes)-min(b['height'] for b in closed_pub_boxes)<=1, (width, [b['height'] for b in closed_pub_boxes])
+        closed_pub_height=closed_pub_boxes[0]['height']
         pub_trigger = page.locator('#publications .resume-trigger').first
         pub_trigger.click()
         page.wait_for_timeout(380)
+        sibling_pub_boxes=[r.bounding_box() for r in pub_rows.all()[1:]]
+        assert all(abs(b['height']-closed_pub_height)<=1 for b in sibling_pub_boxes), (width, closed_pub_height, [b['height'] for b in sibling_pub_boxes])
+        pub_radii=page.evaluate('''() => {
+            const r = (sel) => parseFloat(getComputedStyle(document.querySelector(sel)).borderTopLeftRadius);
+            return {
+                row: r('#publications .resume-row'),
+                figureBox: r('#publications .paper-visual .project-snapshot'),
+                abstractBox: r('#publications .publication-abstract'),
+                figureImg: r('#publications .project-snapshot-frame--natural .project-snapshot-img'),
+                award: r('#publications .resume-award'),
+            };
+        }''')
+        assert pub_radii=={'row': 8, 'figureBox': 6, 'abstractBox': 6, 'figureImg': 4, 'award': 4}, pub_radii
         assert page.locator('#publications .publication-abstract').first.is_visible()
         assert 'Abstract' in page.locator('#publications .publication-abstract').first.inner_text()
         pub_row=page.locator('#publications .resume-row').first

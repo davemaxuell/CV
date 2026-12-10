@@ -1943,11 +1943,23 @@ html { scrollbar-gutter: stable; }
 
 /* Expanded paper: the paper's figure and key numbers beside its abstract and breakdown,
    in the same figure-left, text-right split as the project rows. */
+.publication-list { gap: 16px; }
+.publication-list:not(:has(.is-open)) { display: grid; grid-auto-rows: 1fr; }
+.publication-list .resume-row {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--pub-closed-height, 0px);
+}
+.publication-list .resume-trigger { padding: 14px 12px 12px; }
+.publication-list .resume-action { padding: 0 12px 14px; }
+.publication-list .resume-row:not(.is-open) .resume-action { margin-top: auto; }
 a.project-snapshot-frame { cursor: zoom-in; }
 .publication-list .resume-details { container-type: inline-size; }
 .paper-panel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: start; margin-bottom: 16px; }
 .paper-visual, .paper-text { display: grid; gap: 16px; align-content: start; min-width: 0; }
 .paper-visual .project-snapshot { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fcf9f5; }
+.paper-visual .project-snapshot-frame { border-bottom: 1px solid var(--line); }
+.paper-visual .project-snapshot-bar { border-top: 0; border-bottom: 1px solid var(--line); }
 .paper-visual .publication-metrics { grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding-top: 12px; }
 .paper-text .publication-abstract, .paper-text .publication-breakdown { margin: 0; }
 .publication-list .publication-meta { max-width: none; }
@@ -2005,7 +2017,8 @@ a.project-snapshot-frame { cursor: zoom-in; }
 .tech-pause {
   border-radius: var(--radius-xs);
 }
-.project-snapshot-frame--contain .project-snapshot-img {
+.project-snapshot-frame--contain .project-snapshot-img,
+.project-snapshot-frame--natural .project-snapshot-img {
   border-radius: var(--radius-xs);
 }
 .skip-link {
