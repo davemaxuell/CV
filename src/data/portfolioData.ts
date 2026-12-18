@@ -427,6 +427,8 @@ export const publications: Publication[] = [
   },
   {
     id: "pub-kiise-2026",
+    paperUrl: "https://jok.kiise.or.kr/digital-library/109632",
+    paperSource: "Journal of KIISE",
     highlight: "Architected a five-stage multilingual multimodal RAG pipeline with Document Virtual Structure (DVS) and answer validation; outperformed the Hybrid RAG baseline on a five-language benchmark (353 pages, 500 QA pairs) by +10.46 pp Answer Correctness, +12.15 pp Relevance, and +11.65 pp Faithfulness.",
     highlightPoints: [
       "Built a 5-stage multilingual multimodal RAG pipeline with Document Virtual Structure (DVS) and answer validation.",

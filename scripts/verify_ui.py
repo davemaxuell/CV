@@ -141,6 +141,9 @@ with sync_playwright() as p:
             'https://koreascience.kr/article/CFKO202630154054759.do',
             'https://koreascience.kr/article/CFKO202630057630354.page?lang=ko',
         }
+        kiise_link = page.get_by_role('link', name='View paper on Journal of KIISE:', exact=False)
+        assert kiise_link.count() == 1
+        assert kiise_link.get_attribute('href') == 'https://jok.kiise.or.kr/digital-library/109632'
         assert '3 first-author works' in page.locator('#publications .section-context').inner_text()
         for link in page.locator('.cv-navigation a').all():
             assert page.locator(link.get_attribute('href')).count()==1
