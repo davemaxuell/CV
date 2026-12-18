@@ -52,18 +52,9 @@ const aboutPoints: AboutPoint[] = [
     label: "Experimenting",
     avatarContext: "about",
     details: [
-      { text: "Neural Architecture Search", href: "https://arxiv.org/pdf/1611.01578" },
-      { text: "CFPO", href: "https://arxiv.org/pdf/2606.23206" },
-      { text: "Decision Models", href: "https://arxiv.org/pdf/2610.03935" },
+      { text: "Looped Transformer", href: "https://arxiv.org/pdf/2502.05171" },
+      { text: "Latent Thinking" },
       { text: "VLN", href: "https://arxiv.org/pdf/2506.17221" }
-    ]
-  },
-  {
-    label: "Interests",
-    avatarContext: "about",
-    details: [
-      { text: "Spatial Understanding" },
-      { text: "Foundation Models for MLLMs" }
     ]
   }
 ];

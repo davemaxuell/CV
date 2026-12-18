@@ -24,13 +24,14 @@ with sync_playwright() as p:
         assert page.evaluate('document.fonts.check(\'400 16px "Inter Display"\')')
         assert page.locator('.about-copy p').first.evaluate('(e)=>getComputedStyle(e).fontFamily').startswith('"Inter Display"')
         about_points=page.locator('.about-points')
-        assert about_points.locator(':scope > li > strong').all_inner_texts()==['Education','Scholarships','Languages','Core Stack','Technical Experience','Experimenting','Interests']
+        assert about_points.locator(':scope > li > strong').all_inner_texts()==['Education','Scholarships','Languages','Core Stack','Technical Experience','Experimenting']
         assert all(group.locator(':scope > ul > li').count()>=2 for group in about_points.locator(':scope > li').all())
         about_groups={g.locator(':scope > strong').inner_text(): g.locator(':scope > ul').inner_text() for g in about_points.locator(':scope > li').all()}
-        assert 'VLN' in about_groups['Experimenting'] and 'VLN' not in about_groups['Interests']
-        assert {a.inner_text().replace(' ↗',''): a.get_attribute('href') for a in about_points.locator('a').all()}=={'Neural Architecture Search':'https://arxiv.org/pdf/1611.01578','CFPO':'https://arxiv.org/pdf/2606.23206','Decision Models':'https://arxiv.org/pdf/2610.03935','VLN':'https://arxiv.org/pdf/2506.17221'}
+        assert all(s in about_groups['Experimenting'] for s in ('Looped Transformer','Latent Thinking','VLN'))
+        assert {a.inner_text().replace(' ↗',''): a.get_attribute('href') for a in about_points.locator('a').all()}=={'Looped Transformer':'https://arxiv.org/pdf/2502.05171','VLN':'https://arxiv.org/pdf/2506.17221'}
         about_points_text = about_points.inner_text()
-        assert all(s in about_points_text for s in ('Neural Architecture Search','CFPO','Decision Models','Mixture of Experts, Mixture of Depths','RL post-training (PPO, DPO, GRPO, PRM)','Spatial Understanding','Foundation Models for MLLMs','PostgreSQL/pgvector','Expected February 2027','TOEFL iBT 5.0/6.0 (100/120)'))
+        assert all(s in about_points_text for s in ('Looped Transformer','Latent Thinking','VLN','Mixture of Experts, Mixture of Depths','RL post-training (PPO, DPO, GRPO, PRM)','PostgreSQL/pgvector','Expected February 2027','TOEFL iBT 5.0/6.0 (100/120)'))
+        assert all(s not in about_points_text for s in ('Neural Architecture Search','CFPO','Decision Models','Interests','Spatial Understanding','Foundation Models for MLLMs'))
         assert '2027 Goal' not in about_points_text
         assert page.locator('.loss-landscape').count() == 0
         body_box = page.locator('.cv-content').bounding_box()
