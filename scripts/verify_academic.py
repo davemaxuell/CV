@@ -70,6 +70,7 @@ with sync_playwright() as p:
         assert '3 first-author works listed' in page.locator('#publications').inner_text()
         assert '19th of 53 teams' in page.locator('#projects').inner_text()
         assert page.locator('#projects .academic-project-overview').count() == 7
+        assert page.locator('#projects .academic-project-overview li').count() == 21
         assert page.locator('#projects .academic-details .academic-project-brief').count() == 7
         assert all(not brief.is_visible() for brief in page.locator('#projects .academic-project-brief').all())
         assert page.locator('#projects .academic-details summary').filter(has_text='Case study').count() == 7
@@ -79,7 +80,9 @@ with sync_playwright() as p:
         assert 'XAI · Hallucination' not in page.locator('#projects').inner_text()
         assert 'Global Korea Scholarship (GKS-U)' in page.locator('#recognition').inner_text()
         language_text = page.locator('#languages').inner_text()
-        assert all(s in language_text for s in ('Indonesian — Native', 'Korean — TOPIK Level 6', 'English — TOEFL iBT 5.0 / 6.0 (100 / 120)', 'English — TOEIC 955', '2026', 'English — IELTS Academic 7.5', '2021'))
+        assert page.locator('#languages .academic-language-entry').count() == 3
+        assert page.locator('#languages .academic-language-item').count() == 5
+        assert all(s in language_text for s in ('Indonesian', 'Native', 'Korean', 'TOPIK Level 6', 'English', 'TOEFL iBT 5.0 / 6.0 (100 / 120)', 'TOEIC 955', '2026', 'IELTS Academic 7.5', '2021'))
         assert 'Highest Tier' not in language_text and 'Proficiency' not in language_text
 
         # All internal destinations exist; direct links retain their real destinations.

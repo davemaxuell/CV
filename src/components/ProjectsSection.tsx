@@ -38,7 +38,11 @@ const ProjectCard = ({ project: p, onSelectProject }: { project: Project; onSele
           <h3>{p.title}</h3>
           {p.result && <p className="project-result">{p.result}</p>}
         </div>
-        <p className="project-overview">{p.overview}</p>
+        <ul className="project-overview">
+          {p.overview.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
         <div className="project-footer">
           <p className="project-tools">{p.tags.slice(0, 4).join(", ")}</p>
           <div className="project-actions">

@@ -5,7 +5,7 @@
  * FORM: User-pinned https://hoyeonchang.github.io/; measured reference screenshots are the approved direction. */
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
-import { personalInfo, educationList, experiences, publications, projects, recognitions, languageSkills, languageGroups, certificates, skillCategories, techStackPills, getPublicationBreakdown, getProjectBrief } from '../data/portfolioData';
+import { personalInfo, educationList, experiences, publications, projects, recognitions, languageGroups, certificates, skillCategories, techStackPills, getPublicationBreakdown, getProjectBrief } from '../data/portfolioData';
 import type { Experience } from '../types';
 import { InstitutionLogo } from '../components/InstitutionLogo';
 import { useSmoothScroll } from '../components/useSmoothScroll';
@@ -183,7 +183,7 @@ export default function AcademicPage() {
         <div className="academic-entries">{projects.map(project => <DatedEntry key={project.id} date={project.period}>
           <h3>{project.title}</h3>
           {project.result && <p className="academic-result">{project.result}</p>}
-          <p className="academic-project-overview">{project.overview}</p>
+          <ul className="academic-summary-list academic-project-overview">{project.overview.map(point => <li key={point}>{point}</li>)}</ul>
           <div className="academic-links">
             {project.liveUrl && <a href={project.liveUrl} {...external} aria-label={`View project: ${project.title}`}>Live project ↗</a>}
             {project.repositoryUrl && <a className="academic-github-link" href={project.repositoryUrl} {...external} aria-label={`View ${project.title} on GitHub`} title="View on GitHub"><img src="/links/github.svg" alt="" width="18" height="18" /></a>}
@@ -236,8 +236,25 @@ export default function AcademicPage() {
       </Section>
 
       <Section id="languages" title="Languages" collapsedHint={`${languageGroups.length} languages`}>
-        <div className="academic-entries">
-          {languageSkills.map(item => <DatedEntry key={item.id} date={item.year ?? ''}><h3>{item.language} — {item.credential}</h3>{item.issuer && <p>{item.issuer}</p>}</DatedEntry>)}
+        <div className="academic-entries academic-languages">
+          {languageGroups.map(({ language, credentials }) => (
+            <article key={language} className="academic-entry academic-language-entry">
+              <div className="academic-date academic-language-label">{language}</div>
+              <div className="academic-entry-body">
+                <ul className="academic-language-list">
+                  {credentials.map(item => (
+                    <li key={item.id} className="academic-language-item">
+                      <span className="academic-language-main">
+                        <strong className="academic-language-credential">{item.credential}</strong>
+                        {item.issuer && <span className="academic-muted">{item.issuer}</span>}
+                      </span>
+                      {item.year && <span className="academic-language-year">{item.year}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
         </div>
       </Section>
 

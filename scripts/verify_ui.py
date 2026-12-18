@@ -81,7 +81,7 @@ with sync_playwright() as p:
         assert radii['projectCard']==8 and radii['projectLink']==6 and radii['projectTab']==4, radii
         assert radii['skillChip']==8 and radii['sectionControl']==4, radii
         for card in cards.all():
-            assert card.locator('.project-overview').count()==1 and len(card.locator('.project-overview').inner_text().strip())>30, card.locator('h3').inner_text()
+            assert card.locator('.project-overview li').count()==3, card.locator('h3').inner_text()
             assert card.locator('.project-brief').count()==0, card.locator('h3').inner_text()
             assert card.get_by_role('button',name=f"Read case study: {card.locator('h3').inner_text()}",exact=True).count()==1
         assert page.locator('#projects .project-snapshot-img').count()==5
@@ -133,7 +133,7 @@ with sync_playwright() as p:
         assert pub_figure.locator('a.project-snapshot-frame').get_attribute('href').startswith('/papers/')
         pub_trigger.click()
         page.wait_for_timeout(260)
-        assert page.locator('#projects .project-overview').count()==7
+        assert page.locator('#projects .project-overview li').count()==21
         assert page.locator('#projects .project-brief').count()==0
         assert 'GPA: 4.25 / 4.50, Expected graduation: Feb. 2027' in page.locator('#education .resume-summary').first.inner_text()
         assert page.locator('#publications .resume-status').all_text_contents()==['Published in proceedings']*2
@@ -172,8 +172,11 @@ with sync_playwright() as p:
         assert page.get_by_role('link',name='View certificate: MLOps Essentials: Model Deployment to Operations (MLOps의 정석: AI 모델 배포부터 운영까지)',exact=True).get_attribute('href')=='https://drive.google.com/file/d/1_y2flKGx9G1N49SX-_ISFBmgQGHVjJgv/view?usp=sharing'
         lang_text=page.locator('#language-skills').inner_text()
         assert all(s in lang_text for s in ('Indonesian','Native','Korean','TOPIK Level 6 (263 / 300)','English','TOEFL iBT 5.0 / 6.0 (100 / 120)','TOEIC 955 / 990','IELTS Academic 7.5','2024','2026','2021'))
-        language_rows={round(box['y']) for box in (li.bounding_box() for li in page.locator('.language-line > li').all())}
-        assert len(language_rows)==1 if width>=1000 else len(language_rows)==3 if width<=600 else len(language_rows)<=2, (width, language_rows)
+        language_groups=page.locator('.language-list > .language-group')
+        assert language_groups.count()==3
+        assert page.locator('.language-list .language-credential').count()==5
+        language_rows={round(box['y']) for box in (li.bounding_box() for li in language_groups.all())}
+        assert len(language_rows)==3, (width, language_rows)
         assert 'Highest Tier' not in lang_text and 'Proficiency' not in lang_text
         project_trigger=page.get_by_role('button',name='Read case study: Cheongeum (청음) — Voice AI Public-Service Agent',exact=True)
         project_trigger.click()

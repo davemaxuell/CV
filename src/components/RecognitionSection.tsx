@@ -45,18 +45,21 @@ const CredentialSection = ({
 export const RecognitionSection = () => <CredentialSection id="recognition" label="Recognition" collapsedHint={`${recognitions.length} awards`} items={recognitions} />;
 export const LanguageSkillsSection = () => (
   <CollapsibleSection id="language-skills" label="Language Skills" avatarContext="skills" collapsedHint={`${languageGroups.length} languages`}>
-    <ul className="language-line">
+    <ul className="language-list">
       {languageGroups.map(({ language, credentials }) => (
-        <li key={language}>
+        <li key={language} className="language-group">
           <span className="language-name">{language}</span>
-          <span className="language-credentials">
+          <ul className="language-credentials">
             {credentials.map((item) => (
-              <span key={item.id} className="language-credential" data-avatar-context={`recognition:${item.id}`}>
-                {item.credential}
-                {item.year && <span className="language-year">, {item.year}</span>}
-              </span>
+              <li key={item.id} className="language-credential" data-avatar-context={`recognition:${item.id}`}>
+                <span className="language-credential-main">
+                  <span className="language-credential-score">{item.credential}</span>
+                  {item.issuer && <span className="language-issuer">{item.issuer}</span>}
+                </span>
+                {item.year && <span className="language-year">{item.year}</span>}
+              </li>
             ))}
-          </span>
+          </ul>
         </li>
       ))}
     </ul>

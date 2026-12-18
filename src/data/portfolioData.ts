@@ -590,7 +590,11 @@ export const projects: Project[] = [
     subtitle: "Voice-guided web navigation agent for blind, older, and underserved users",
     affiliation: "Team Hunmin-Cheongeum",
     period: "Nov. 2026 – Present",
-    overview: "A voice-guided web assistant that helps blind, older, and immigrant users navigate Korean public-service portals and complete welfare applications by speaking, while keeping identity checks and final submission under the user's control.",
+    overview: [
+      "Voice-guided web assistant helping blind, older, and immigrant users navigate Korean public-service portals.",
+      "Reads page structure first, hides sensitive screens, and hands login and identity verification back to the user.",
+      "Completes a practice disability-pension application by voice with explicit approval before submission."
+    ],
     summary: {
       problem: "Blind, older, and immigrant users often get stuck on Korean public-service portals because of pop-ups, login gates, and complex multi-tab guides.",
       approach: "Built a voice assistant that reads webpage structure first, asks for confirmation before high-impact actions, hides sensitive screens, and hands login and identity checks back to the user.",
@@ -663,7 +667,11 @@ export const projects: Project[] = [
     subtitle: "SCG-LM V2 pretraining and V2.1 task tuning, Global Innovation Build Challenge V2",
     period: "Sept. – Oct. 2026",
     result: "Bronze (3rd place), Track 01 (1,718 participants across three tracks)",
-    overview: "A compact 46.3M-parameter language model trained from scratch on a single GPU for a global AI build challenge. Careful data filtering and task fine-tuning lifted reasoning accuracy to 52.76% and won 3rd place (Bronze) out of 1,718 participants.",
+    overview: [
+      "Compact 46.3M-parameter language model trained from scratch on one H100 GPU for a global AI challenge.",
+      "Used a cleaned 45B-token web and educational dataset followed by targeted multi-task fine-tuning.",
+      "Raised four-task reasoning accuracy to 52.76% and won 3rd place (Bronze) out of 1,718 participants."
+    ],
     summary: {
       problem: "Train a compact language model (under 50M parameters) from scratch that scores strongly on four reasoning benchmarks without losing general language fluency.",
       approach: "Pretrained a 46.3M Llama-style model on 45.0B cleaned web and educational tokens on one H100 GPU, then fine-tuned it across the reasoning tasks.",
@@ -740,7 +748,11 @@ export const projects: Project[] = [
     affiliation: "Nationwide AI Competition, Rookie Track | Team Naratmalssami",
     period: "May 2026 – Present",
     result: "Top 80 / 721 teams (Rookie Track)",
-    overview: "A handwriting learning tool that reads handwritten Korean from learners, finds spelling and grammar mistakes, and gives clear feedback. We generated realistic practice handwriting with diffusion models to overcome scarce training data, placing Top 80 of 721 teams.",
+    overview: [
+      "Handwriting learning tool that reads learners' handwritten Korean, detects errors, and gives clear feedback.",
+      "Generated realistic practice handwriting with diffusion models to overcome scarce labeled training data.",
+      "Placed Top 80 of 721 teams (Rookie Track) with 83.5% error-distribution match against real NIKL learner data."
+    ],
     summary: {
       problem: "Korean learners need detailed feedback on handwritten sentences, but standard vision-language models often misread Hangul or silently fix mistakes, and labeled handwriting data is scarce.",
       approach: "Generated realistic learner errors, rendered them as handwriting images with a Korean-trained OneDM diffusion model, and post-trained dedicated models for reading text, detecting errors, and giving feedback.",
@@ -799,7 +811,11 @@ export const projects: Project[] = [
     affiliation: "National Institute of Korean Language | Team BUFS_NLP",
     period: "Jul. 2026 – Aug. 2026",
     result: "19th of 53 teams (Official leaderboard)",
-    overview: "An AI essay grader built for the National Institute of Korean Language benchmark that scores Korean essays from 1 to 5 and explains the reasoning behind each grade. Multi-stage post-training improved explanation quality and helped our team rank 19th of 53 teams.",
+    overview: [
+      "AI essay grader for the National Institute of Korean Language benchmark scoring Korean essays from 1 to 5.",
+      "Post-trained a 9B model to write rubric-aligned explanations that justify each numeric score.",
+      "Improved explanation judge scores to 4.39 and helped Team BUFS_NLP place 19th of 53 teams."
+    ],
     summary: {
       problem: "Score Korean essays from 1 to 5 across content, organization, and expression while writing clear explanations that match the grading rubric, using 2,000 labeled essays.",
       approach: "Post-trained a score-conditioned Qwen3.5-9B model via SFT, DPO, and GRPO to generate rubric-aligned explanations, benchmarked with a local Qwen3.6-35B judge mirroring the official evaluator.",
@@ -848,7 +864,11 @@ export const projects: Project[] = [
     subtitle: "Evidence-first FDA warning-letter workspace with routed, cited answers",
     affiliation: "Daewoong Foundation Global Scholarship Program | AI & Design Thinking",
     period: "Sept. 2026",
-    overview: "A searchable workspace for pharmaceutical QA teams to review 767 U.S. FDA drug warning letters with linked citations and Korean draft translations. Sending count and date questions to SQL gave 28/28 exact answers and cut initial load time from 24 seconds to under 3 seconds.",
+    overview: [
+      "Searchable workspace for pharmaceutical QA teams covering 767 U.S. FDA drug warning letters with Korean draft translations.",
+      "Routes count and date questions to SQL and checks citations before displaying open-ended answers.",
+      "Achieved 28/28 exact SQL answers and cut initial chat load time from 24 seconds to under 3 seconds."
+    ],
     summary: {
       problem: "Pharmaceutical QA teams reviewing lengthy English FDA warning letters risk compliance blind spots when AI search tools misquote passages, counts, or inspection dates.",
       approach: "Built an evidence-first workspace locked to FDA Drug records that routes count and date questions to PostgreSQL, retrieves cited passages for open-ended queries, and verifies citations before display.",
@@ -915,7 +935,11 @@ export const projects: Project[] = [
     subtitle: "Low-latency administrative Q&A for foreign residents in South Korea",
     affiliation: "KIRD Real Challenge Program",
     period: "Jun. 2025 – Sept. 2025",
-    overview: "A fast, lightweight multilingual chatbot built to help foreign residents in South Korea understand Korean-only public-service and local government guides while running efficiently on limited hardware.",
+    overview: [
+      "Fast, lightweight multilingual chatbot helping foreign residents in South Korea understand Korean-only public-service guides.",
+      "Combines document parsing, dense search, and a quantized language model for responsive low-resource serving.",
+      "Delivered and evaluated a working multilingual prototype under the KIRD Real Challenge Program."
+    ],
     summary: {
       problem: "Foreign residents in South Korea often struggle to navigate local government and public-service guidelines that are only available in Korean.",
       approach: "Built a compact, quantized multilingual search-and-answer pipeline covering document parsing, dense retrieval, and source-grounded response generation.",
@@ -943,7 +967,11 @@ export const projects: Project[] = [
     subtitle: "Do exchange rates and K-culture search interest improve arrival forecasts?",
     affiliation: "Data Analysis & Modeling Project",
     period: "May 2026 – Sept. 2026",
-    overview: "A forecasting study testing whether exchange rates and K-culture search trends help predict next-month tourist arrivals to South Korea. Careful backtesting showed that a simple last-month baseline outperformed more complex models, while adding trend and currency features actually hurt accuracy.",
+    overview: [
+      "Forecasting study testing whether exchange rates and K-culture search trends improve next-month tourist arrival predictions.",
+      "Backtested machine-learning models against simple baselines with strict validation before touching the holdout split.",
+      "Found a last-month baseline won (9.88% error) while adding currency and search-trend features hurt accuracy."
+    ],
     summary: {
       problem: "Test whether K-culture search trends and exchange rates improve one-month-ahead forecasts of international tourist arrivals to South Korea.",
       approach: "Backtested Ridge, Random Forest, and Gradient Boosting models with expanding-window refits against simple baselines, locking model choices on a validation window before evaluating the final holdout period.",
