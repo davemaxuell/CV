@@ -81,7 +81,8 @@ with sync_playwright() as p:
         assert radii['projectCard']==8 and radii['projectLink']==6 and radii['projectTab']==4, radii
         assert radii['skillChip']==8 and radii['sectionControl']==4, radii
         for card in cards.all():
-            assert card.locator('.project-brief dt').all_inner_texts()==['Problem','Approach','Outcome'], card.locator('h3').inner_text()
+            assert card.locator('.project-overview').count()==1 and len(card.locator('.project-overview').inner_text().strip())>30, card.locator('h3').inner_text()
+            assert card.locator('.project-brief').count()==0, card.locator('h3').inner_text()
             assert card.get_by_role('button',name=f"Read case study: {card.locator('h3').inner_text()}",exact=True).count()==1
         assert page.locator('#projects .project-snapshot-img').count()==5
         for snap in page.locator('#projects .project-snapshot-img').all():
@@ -132,8 +133,9 @@ with sync_playwright() as p:
         assert pub_figure.locator('a.project-snapshot-frame').get_attribute('href').startswith('/papers/')
         pub_trigger.click()
         page.wait_for_timeout(260)
-        assert page.locator('#projects .project-brief dd').count()==21
-        assert 'GPA: 4.25 / 4.50 · Expected graduation: Feb. 2027' in page.locator('#education .resume-summary').first.inner_text()
+        assert page.locator('#projects .project-overview').count()==7
+        assert page.locator('#projects .project-brief').count()==0
+        assert 'GPA: 4.25 / 4.50, Expected graduation: Feb. 2027' in page.locator('#education .resume-summary').first.inner_text()
         assert page.locator('#publications .resume-status').all_text_contents()==['Published in proceedings']*2
         hclt_links = page.get_by_role('link', name='View paper on KoreaScience:', exact=False)
         assert hclt_links.count() == 2
@@ -162,7 +164,7 @@ with sync_playwright() as p:
         assert page.get_by_role('button',name='Read case study: Korean Essay Scoring — AI Malpyeong',exact=True).count()==1
         assert page.locator('#recognition .recognition-row').count()==5
         assert 'Excellent Paper Award' not in page.locator('#recognition').inner_text()
-        assert '3rd Place (Bronze) · Track 01: Foundational LLM Development' in page.locator('#recognition').inner_text()
+        assert '3rd Place (Bronze), Track 01: Foundational LLM Development' in page.locator('#recognition').inner_text()
         assert page.get_by_role('link',name='Certificate (PDF): Global Innovation Build Challenge V2 — SLM_v2.1',exact=True).get_attribute('href')=='/certificates/GIBC_V2_SLM_v2_1_Bronze_Dave_Maxuell.pdf'
         assert 'Course Completion Certificates' in page.locator('#certificates').inner_text()
         assert page.locator('#certificates .recognition-row').count()==5
@@ -178,7 +180,7 @@ with sync_playwright() as p:
         dialog=page.get_by_role('dialog')
         dialog.wait_for()
         assert dialog.evaluate('(e)=>e.contains(document.activeElement)')
-        assert dialog.locator('.case-section h3').all_inner_texts()==['Problem','Key decisions','Evaluation','Results','Limitations','Role']
+        assert dialog.locator('.case-section h3').all_inner_texts()==['Problem','Approach','Key decisions','Evaluation','Results','Limitations','Role']
         assert dialog.locator('.case-decisions li').count()>=3
         dialog.get_by_role('button',name='Approval',exact=True).click()
         assert dialog.get_by_role('button',name='Approval',exact=True).get_attribute('aria-pressed')=='true'
@@ -205,6 +207,8 @@ with sync_playwright() as p:
         page.wait_for_timeout(500)
         page.screenshot(path=str(OUT/f'viewport-{width}.png'))
         page.screenshot(path=str(OUT/f'page-{width}.png'),full_page=True)
+        assert '\u00b7' not in page.locator('body').inner_text(), 'Unexpected middle dot in rendered text'
+        assert page.evaluate("() => !Array.from(document.querySelectorAll('*')).some(el => getComputedStyle(el, '::before').content.includes('\\u00b7') || getComputedStyle(el, '::after').content.includes('\\u00b7'))"), 'Unexpected middle dot in CSS pseudo-element'
         assert not errors, errors
         print(json.dumps({'width':width,'layout':'pass','fonts':'pass','logos':'pass','accordion':'pass','project_grid':'pass','visible_evidence':'pass','dialogs':'pass','cv_link':'pass'}),flush=True)
         page.close()

@@ -69,7 +69,9 @@ with sync_playwright() as p:
         paper_details.locator('summary').click()
         assert '3 first-author works listed' in page.locator('#publications').inner_text()
         assert '19th of 53 teams' in page.locator('#projects').inner_text()
-        assert page.locator('#projects .academic-project-brief').count() == 7
+        assert page.locator('#projects .academic-project-overview').count() == 7
+        assert page.locator('#projects .academic-details .academic-project-brief').count() == 7
+        assert all(not brief.is_visible() for brief in page.locator('#projects .academic-project-brief').all())
         assert page.locator('#projects .academic-details summary').filter(has_text='Case study').count() == 7
         assert 'Cheongeum (청음)' in page.locator('#projects').inner_text()
         assert 'SGIS Dongne Type' not in page.locator('#projects').inner_text()
@@ -91,7 +93,7 @@ with sync_playwright() as p:
         assert page.get_by_role('link', name='View SLM_v2.1 — 46M Language Model on Devpost', exact=True).get_attribute('href') == 'https://devpost.com/software/slm_v1'
         assert page.get_by_role('link', name='View certificate for SLM_v2.1 — 46M Language Model', exact=True).get_attribute('href') == '/certificates/GIBC_V2_SLM_v2_1_Bronze_Dave_Maxuell.pdf'
         assert page.get_by_role('link', name='View Korean Essay Scoring — AI Malpyeong on Hugging Face', exact=True).get_attribute('href') == 'https://huggingface.co/davemaxuellkr/260814-writer-model'
-        assert '3rd Place (Bronze) · Track 01: Foundational LLM Development' in page.locator('#recognition').inner_text()
+        assert '3rd Place (Bronze), Track 01: Foundational LLM Development' in page.locator('#recognition').inner_text()
         assert page.get_by_role('link', name='Certificate (PDF): Global Innovation Build Challenge V2 — SLM_v2.1', exact=True).get_attribute('href') == '/certificates/GIBC_V2_SLM_v2_1_Bronze_Dave_Maxuell.pdf'
         assert page.get_by_role('link', name='View certificate: End-to-End Deep Learning (딥러닝 한번에 끝내기)', exact=True).get_attribute('href') == 'https://drive.google.com/file/d/184AS_GqFYK33qzPr4QfVGMuaq2vQD98c/view?usp=sharing'
         assert page.get_by_role('link', name='View certificate: MLOps Essentials: Model Deployment to Operations (MLOps의 정석: AI 모델 배포부터 운영까지)', exact=True).get_attribute('href') == 'https://drive.google.com/file/d/1_y2flKGx9G1N49SX-_ISFBmgQGHVjJgv/view?usp=sharing'
@@ -111,6 +113,7 @@ with sync_playwright() as p:
         assert disclosure.get_attribute('open') is None
         project = page.locator('#projects article').filter(has=page.get_by_role('heading', name='Korean Essay Scoring — AI Malpyeong', exact=True))
         project.locator('summary').click()
+        assert project.locator('.academic-project-brief').is_visible()
         assert 'DPO' in project.inner_text() and 'distillation' in project.inner_text().lower()
         project.locator('summary').click()
 
@@ -146,6 +149,7 @@ with sync_playwright() as p:
         page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
         page.wait_for_timeout(200)
         page.screenshot(path=str(OUT / f'page-{width}.png'), full_page=True)
+        assert '\u00b7' not in page.locator('body').inner_text(), 'Unexpected middle dot in rendered text'
         assert not errors, errors
         print(json.dumps({'width': width, 'layout': 'pass', 'facts': 'pass', 'links': 'pass', 'disclosures': 'pass', 'images': 'pass', 'navigation': 'pass'}), flush=True)
         page.close()

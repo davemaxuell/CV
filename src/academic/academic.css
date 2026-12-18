@@ -147,8 +147,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .academic-about-points li li::before { content: "◦"; color: #626262; }
 .academic-about-term { font-weight: 500; color: #202020; }
 
-/* Projects: problem, approach, and outcome stay visible; the case study sits in the disclosure. */
-.academic-project-brief { margin: 6px 0 0; }
+/* Projects: short plain-English overview stays visible; the breakdown and case study sit in the disclosure. */
+.academic-project-overview { margin: 4px 0 0; max-width: 68ch; color: #363636; }
+.academic-project-brief { margin: 10px 0 0; }
 .academic-project-brief .academic-point { grid-template-columns: 80px minmax(0, 1fr); padding: 3px 0; border-top: 0; }
 .academic-project-brief .academic-point-label { font-size: 14px; color: #626262; }
 .academic-project-brief .academic-point-body { margin: 0; max-width: 68ch; color: #363636; }

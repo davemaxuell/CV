@@ -28,7 +28,7 @@ const CredentialSection = ({
           </div>
           <p>
             {r.issuer}
-            {r.badge ? ` · ${r.badge}` : ""}
+            {r.badge ? ` — ${r.badge}` : ""}
           </p>
           {(r.sourceUrl || r.certificateUrl) && (
             <div className="recognition-links">

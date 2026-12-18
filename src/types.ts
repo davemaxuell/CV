@@ -66,6 +66,8 @@ export interface Project {
   affiliation?: string;
   period: string;
   result?: string;
+  /** Short, plain-English overview shown on the collapsed project card. */
+  overview: string;
   summary: {
     problem: string;
     approach: string;

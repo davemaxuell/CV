@@ -43,8 +43,8 @@ export const PublicationsSection = () => {
       collapsedHint={`${publications.length} papers`}
     >
       <p className="section-context">
-        {publications.filter(p => p.authorRole === 'First author').length} first-author works listed · {publications.filter(p => p.award).length} Excellent Paper Awards
-        {' · '}<a href={personalInfo.scholar} target="_blank" rel="noopener noreferrer">View Google Scholar ↗</a>
+        {publications.filter(p => p.authorRole === 'First author').length} first-author works listed, {publications.filter(p => p.award).length} Excellent Paper Awards
+        {' | '}<a href={personalInfo.scholar} target="_blank" rel="noopener noreferrer">View Google Scholar ↗</a>
       </p>
       <div ref={listRef} className="resume-list publication-list">
         {publications.map((p) => (
@@ -52,7 +52,7 @@ export const PublicationsSection = () => {
             key={p.id}
             avatarContext={`publication:${p.id}`}
             title={p.title}
-            subtitle={`${p.conference} · ${p.authorRole}`}
+            subtitle={`${p.conference} (${p.authorRole})`}
             date={p.year}
             award={p.award}
             status={p.status}
@@ -89,8 +89,8 @@ export const PublicationsSection = () => {
               </div>
             </div>
             <p className="detail-tools publication-meta">
-              {p.pages && <span>Proceedings pp. {p.pages} · </span>}
-              {p.tags.join(" · ")}
+              {p.pages && <span>Proceedings pp. {p.pages} | </span>}
+              {p.tags.join(", ")}
             </p>
           </ResumeRow>
         ))}

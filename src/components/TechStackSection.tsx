@@ -49,7 +49,7 @@ const TechStackMarquee = () => {
                 className="tech-item"
                 key={t.name}
                 data-avatar-context={`tech:${t.name}`}
-                title={`${t.name} · ${t.category}`}
+                title={`${t.name}: ${t.category}`}
               >
                 <img
                   src={`${import.meta.env.BASE_URL}tech/${t.icon}`}

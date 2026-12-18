@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { CollapsibleSection } from "./CollapsibleSection";
 import { ProjectLinks } from "./ProjectLinks";
 import { SnapshotFigure } from "./SnapshotFigure";
-import { projects, getProjectBrief } from "../data/portfolioData";
+import { projects } from "../data/portfolioData";
 import type { Project, ProjectEvidenceSheet } from "../types";
 
 const ProjectEvidence = ({ sheet }: { sheet: ProjectEvidenceSheet }) => (
@@ -38,16 +38,9 @@ const ProjectCard = ({ project: p, onSelectProject }: { project: Project; onSele
           <h3>{p.title}</h3>
           {p.result && <p className="project-result">{p.result}</p>}
         </div>
-        <dl className="project-brief">
-          {getProjectBrief(p).map((row) => (
-            <div key={row.label}>
-              <dt>{row.label}</dt>
-              <dd>{row.text}</dd>
-            </div>
-          ))}
-        </dl>
+        <p className="project-overview">{p.overview}</p>
         <div className="project-footer">
-          <p className="project-tools">{p.tags.slice(0, 4).join(" · ")}</p>
+          <p className="project-tools">{p.tags.slice(0, 4).join(", ")}</p>
           <div className="project-actions">
             <button className="project-link project-link--primary" onClick={() => onSelectProject(p)} aria-label={`Read case study: ${p.title}`}>
               Read case study <ArrowUpRight size={12} aria-hidden="true" />

@@ -1889,6 +1889,7 @@ html { scrollbar-gutter: stable; }
 .project-document .project-link--github { width: 38px; padding: 0; justify-content: center; }
 .project-link--primary { border-color: var(--accent); color: var(--accent-hover); font-weight: 500; }
 .project-link--primary:hover { background: var(--accent-soft); }
+.project-overview { max-width: 68ch; font-size: 0.9375rem; line-height: 1.65; color: var(--body); }
 .project-brief { display: grid; gap: 8px; margin: 2px 0 0; }
 .project-brief > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 2px 14px; align-items: baseline; }
 .project-brief dt { font-size: 0.75rem; line-height: 1.5; font-weight: 600; letter-spacing: 0.02em; color: var(--accent); }
@@ -1917,6 +1918,7 @@ html { scrollbar-gutter: stable; }
 .project-document .case-decisions li::before { content: "•"; position: absolute; left: 1px; top: 0; color: var(--accent); }
 .case-decisions strong { font-weight: 600; color: var(--ink); }
 .case-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 0; }
+.project-document .case-section p + .case-results { margin-top: 14px; }
 .case-results dt { font-size: 0.8125rem; line-height: 1.45; color: var(--body); }
 .case-results dd { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.5; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
 .project-document .document-tools { margin-top: 20px; }
@@ -1932,7 +1934,7 @@ html { scrollbar-gutter: stable; }
 .language-line > li:last-child { flex: 1 1 260px; padding-right: 0; }
 .language-name { font-weight: 600; color: var(--ink); }
 .language-credentials { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; }
-.language-credential + .language-credential::before { content: "·"; margin-right: 8px; }
+.language-credential + .language-credential::before { content: "|"; margin-right: 8px; color: var(--muted); opacity: 0.6; }
 .language-year { font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 @media (max-width: 600px) {
   .language-line { flex-direction: column; }

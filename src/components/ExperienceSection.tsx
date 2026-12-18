@@ -32,7 +32,7 @@ export const ExperienceSection = () => (
               <li key={p}>{p}</li>
             ))}
           </ul>
-          {e.tools && <p className="detail-tools">{e.tools.join(" · ")}</p>}
+          {e.tools && <p className="detail-tools">{e.tools.join(", ")}</p>}
         </ResumeRow>
       ))}
     </div>

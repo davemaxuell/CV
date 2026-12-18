@@ -19,7 +19,7 @@ export const ProjectModal = ({ project, onClose }: { project: Project; onClose: 
       onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
       <div data-avatar-context={`project:${project.id}`} className="project-document">
         <button className="document-close" onClick={onClose} aria-label="Close modal"><X size={18} /></button>
-        <p className="document-meta">{project.period}{project.affiliation && ` · ${project.affiliation}`}</p>
+        <p className="document-meta">{project.period}{project.affiliation && ` | ${project.affiliation}`}</p>
         <h2>{project.title}</h2>
         {project.result && <p className="project-result">{project.result}</p>}
         {project.subtitle && <p className="case-subtitle">{project.subtitle}</p>}
@@ -27,6 +27,10 @@ export const ProjectModal = ({ project, onClose }: { project: Project; onClose: 
         <section className="case-section">
           <h3>Problem</h3>
           <p>{project.summary.problem} {project.context}</p>
+        </section>
+        <section className="case-section">
+          <h3>Approach</h3>
+          <p>{project.summary.approach}</p>
         </section>
         {project.decisions.length > 0 && (
           <section className="case-section">
@@ -44,17 +48,20 @@ export const ProjectModal = ({ project, onClose }: { project: Project; onClose: 
             <p>{project.evaluation}</p>
           </section>
         )}
-        {project.results.length > 0 && (
+        {(project.summary.outcome || project.results.length > 0) && (
           <section className="case-section">
             <h3>Results</h3>
-            <dl className="case-results">
-              {project.results.map((m) => (
-                <div key={m.label}>
-                  <dt>{m.label}</dt>
-                  <dd>{m.value}</dd>
-                </div>
-              ))}
-            </dl>
+            {project.summary.outcome && <p>{project.summary.outcome}</p>}
+            {project.results.length > 0 && (
+              <dl className="case-results">
+                {project.results.map((m) => (
+                  <div key={m.label}>
+                    <dt>{m.label}</dt>
+                    <dd>{m.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </section>
         )}
         {project.limitations && (
@@ -69,7 +76,7 @@ export const ProjectModal = ({ project, onClose }: { project: Project; onClose: 
             <p>{project.role}</p>
           </section>
         )}
-        <p className="document-tools">{project.tags.join(' · ')}</p>
+        <p className="document-tools">{project.tags.join(', ')}</p>
         <div className="project-actions case-links"><ProjectLinks project={project} /></div>
       </div>
     </motion.div>

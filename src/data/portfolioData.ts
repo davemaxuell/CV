@@ -26,7 +26,7 @@ const aboutPoints: AboutPoint[] = [
     details: [
       { term: "Indonesian", text: "Native" },
       { term: "Korean", text: "TOPIK Level 6 (263/300)" },
-      { term: "English", text: "TOEFL iBT 5.0/6.0 (100/120) · TOEIC 955 · IELTS 7.5" }
+      { term: "English", text: "TOEFL iBT 5.0/6.0 (100/120), TOEIC 955, IELTS 7.5" }
     ]
   },
   {
@@ -71,7 +71,7 @@ const aboutPoints: AboutPoint[] = [
 export const personalInfo = {
   name: "Dave Maxuell",
   title: "Undergraduate Student",
-  tagline: "AI research · LLM, VLM, VLA/VLN & Multimodal RAG",
+  tagline: "AI research | LLM, VLM, VLA/VLN & Multimodal RAG",
   status: "Available for Research & Roles",
   location: "Busan, South Korea",
   email: "davemaxuell@gmail.com",
@@ -223,7 +223,7 @@ export const skillCategories: SkillCategory[] = [
     items: [
       "Indonesian (Native)",
       "Korean (TOPIK Level 6 — 263/300)",
-      "English (TOEFL iBT 5.0/6.0 — 100/120 · TOEIC 955 · IELTS 7.5)",
+      "English (TOEFL iBT 5.0/6.0 — 100/120, TOEIC 955, IELTS 7.5)",
       "Academic Technical Writing"
     ]
   }
@@ -292,7 +292,7 @@ export const experiences: Experience[] = [
     role: "AI Application Intern",
     period: "Dec. 2025 – Mar. 2026",
     current: false,
-    department: "QA Team · On-Premise Regulatory AI Agent",
+    department: "QA Team — On-Premise Regulatory AI Agent",
     highlight: "Independently designed and deployed an on-premise Qwen3.6 27B + vLLM regulatory AI agent monitoring 22 GMP/FDA sites; 88% reported employee satisfaction.",
     highlightPoints: [
       "Independently designed and deployed an on-premise Qwen3.6 27B + vLLM regulatory AI agent with structured tool calling.",
@@ -413,7 +413,7 @@ export const publications: Publication[] = [
       { label: "8B PRM-GRPO Edit F0.5", value: "43.66 (+4.05 vs. SFT)" },
       { label: "Corrected-Sentence Exact Match", value: "62.15% (+9.87 pp)" },
       { label: "Error-Set Exact Match", value: "28.68% (+1.66 pp)" },
-      { label: "Annotated Synthetic Corpus", value: "50,000 images · 77,813 errors" }
+      { label: "Annotated Synthetic Corpus", value: "50,000 images, 77,813 errors" }
     ],
     figures: [
       {
@@ -453,7 +453,7 @@ export const publications: Publication[] = [
       { label: "Answer Correctness (vs. Hybrid)", value: "0.5466 (+10.65 pp)" },
       { label: "Answer Relevance (vs. Hybrid)", value: "0.6318 (+13.94 pp)" },
       { label: "Faithfulness (vs. Hybrid)", value: "0.6953 (+12.55 pp)" },
-      { label: "5-Language Benchmark", value: "353 pages · 2,392 chunks · 500 QA (50 unanswerable)" }
+      { label: "5-Language Benchmark", value: "353 pages, 2,392 chunks, 500 QA (50 unanswerable)" }
     ],
     figures: [
       {
@@ -496,7 +496,7 @@ export const publications: Publication[] = [
       limitations: "Covers 3 languages and 4 domains; expanding language coverage and live user testing remains future work."
     },
     metrics: [
-      { label: "Multilingual Corpus", value: "6,000 dialogues · 3 languages (275 OOD)" },
+      { label: "Multilingual Corpus", value: "6,000 dialogues, 3 languages (275 OOD)" },
       { label: "Llama 3.2-3B BERTScore", value: "0.91" },
       { label: "Llama 3.2-3B ChrF", value: "0.71" },
       { label: "Llama 3.2-3B LLM-as-Judge", value: "0.64" }
@@ -540,7 +540,7 @@ export const publications: Publication[] = [
       { label: "Error Preservation", value: "41.04% → 62.30% (+21.26 pp)" },
       { label: "Overall Over-Correction", value: "39.78% → 22.63% (−17.15 pp)" },
       { label: "Spelling & Phonological Over-Correction", value: "55.5% → 35.1% (−20.4 pp)" },
-      { label: "Synthetic Dataset / Train Split", value: "60,000 total · 40,000 SFT" }
+      { label: "Synthetic Dataset / Train Split", value: "60,000 total, 40,000 SFT" }
     ],
     figures: [
       {
@@ -590,10 +590,11 @@ export const projects: Project[] = [
     subtitle: "Voice-guided web navigation agent for blind, older, and underserved users",
     affiliation: "Team Hunmin-Cheongeum",
     period: "Nov. 2026 – Present",
+    overview: "A voice-guided web assistant that helps blind, older, and immigrant users navigate Korean public-service portals and complete welfare applications by speaking, while keeping identity checks and final submission under the user's control.",
     summary: {
-      problem: "Blind, older, and immigrant users often get blocked on Korean public-service portals by pop-ups, login gates, and dense multi-tab guides.",
-      approach: "Built a voice agent that parses DOM text first, confirms high-impact actions, masks sensitive screenshots, and hands identity verification back to the user.",
-      outcome: "Completes a mock disability-pension application end-to-end by voice; a controlled user study with blind adults is planned."
+      problem: "Blind, older, and immigrant users often get stuck on Korean public-service portals because of pop-ups, login gates, and complex multi-tab guides.",
+      approach: "Built a voice assistant that reads webpage structure first, asks for confirmation before high-impact actions, hides sensitive screens, and hands login and identity checks back to the user.",
+      outcome: "Completes a practice disability-pension application from start to finish by voice; a controlled user study with blind adults is planned next."
     },
     context: "Certificate dialogs, CAPTCHAs, and image-only document checklists frequently stall users, while traditional screen readers traverse entire navigation menus before reaching the form.",
     decisions: [
@@ -659,13 +660,14 @@ export const projects: Project[] = [
   {
     id: "scg-lm-v2",
     title: "SLM_v2.1 — 46M Language Model",
-    subtitle: "SCG-LM V2 pretraining and V2.1 task tuning · Global Innovation Build Challenge V2",
+    subtitle: "SCG-LM V2 pretraining and V2.1 task tuning, Global Innovation Build Challenge V2",
     period: "Sept. – Oct. 2026",
-    result: "Bronze (3rd place), Track 01 · 1,718 participants across three tracks",
+    result: "Bronze (3rd place), Track 01 (1,718 participants across three tracks)",
+    overview: "A compact 46.3M-parameter language model trained from scratch on a single GPU for a global AI build challenge. Careful data filtering and task fine-tuning lifted reasoning accuracy to 52.76% and won 3rd place (Bronze) out of 1,718 participants.",
     summary: {
-      problem: "Pretrain a sub-50M-parameter language model from scratch that maximizes zero-shot accuracy across four reasoning benchmarks without degrading general language modeling.",
-      approach: "Pretrained a 46.3M Llama-style decoder on 45.0B tokens on a single H100 GPU, followed by multi-task fine-tuning on benchmark training splits.",
-      outcome: "Four-task mean accuracy rose from 47.12% to 52.76% while WikiText-103 perplexity shifted from 23.85 to 25.46, winning 3rd place (Bronze) in Track 01."
+      problem: "Train a compact language model (under 50M parameters) from scratch that scores strongly on four reasoning benchmarks without losing general language fluency.",
+      approach: "Pretrained a 46.3M Llama-style model on 45.0B cleaned web and educational tokens on one H100 GPU, then fine-tuned it across the reasoning tasks.",
+      outcome: "Lifted four-task average accuracy from 47.12% to 52.76% while WikiText-103 perplexity moved from 23.85 to 25.46, winning 3rd place (Bronze) in Track 01."
     },
     context: "Under a 50M-parameter budget, downstream accuracy on HellaSwag, ARC-Easy, PIQA, and WinoGrande trades off sharply against general language-modeling perplexity, requiring strict decontamination across a 22.45B-token web corpus.",
     decisions: [
@@ -737,11 +739,12 @@ export const projects: Project[] = [
     subtitle: "Diffusion synthetic handwriting augmentation & VLM/LLM post-training",
     affiliation: "Nationwide AI Competition, Rookie Track | Team Naratmalssami",
     period: "May 2026 – Present",
-    result: "Top 80 / 721 teams · Rookie Track",
+    result: "Top 80 / 721 teams (Rookie Track)",
+    overview: "A handwriting learning tool that reads handwritten Korean from learners, finds spelling and grammar mistakes, and gives clear feedback. We generated realistic practice handwriting with diffusion models to overcome scarce training data, placing Top 80 of 721 teams.",
     summary: {
-      problem: "Korean L2 learners need granular feedback on handwritten sentences, but off-the-shelf VLMs misread Hangul and labeled learner handwriting corpora are scarce.",
-      approach: "Synthesized realistic learner errors, rendered handwriting images via a Korean-trained OneDM diffusion model, and post-trained dedicated models for OCR, error detection, and feedback.",
-      outcome: "Placed Top 80 of 721 teams; synthetic sentence-level errors achieved 83.5% distributional similarity against 235,842 real NIKL learner errors across eight axes."
+      problem: "Korean learners need detailed feedback on handwritten sentences, but standard vision-language models often misread Hangul or silently fix mistakes, and labeled handwriting data is scarce.",
+      approach: "Generated realistic learner errors, rendered them as handwriting images with a Korean-trained OneDM diffusion model, and post-trained dedicated models for reading text, detecting errors, and giving feedback.",
+      outcome: "Placed Top 80 of 721 teams in the Rookie Track; synthetic sentence-level errors matched 235,842 real NIKL learner errors with 83.5% average similarity across eight linguistic dimensions."
     },
     context: "Effective diagnostic feedback requires transcribing learner mistakes verbatim, whereas pretrained VLMs rely on language priors that silently auto-correct errors.",
     decisions: [
@@ -764,7 +767,7 @@ export const projects: Project[] = [
     ],
     evaluation: "Evaluated transcription, error detection, and correction independently via CER, Error F1, and Correction Accuracy, alongside eight-axis distributional validation against the NIKL learner corpus.",
     results: [
-      { label: "Competition placement", value: "Top 80 of 721 teams · Rookie Track" },
+      { label: "Competition placement", value: "Top 80 of 721 teams (Rookie Track)" },
       { label: "Synthetic error fidelity", value: "83.5% mean similarity across 8 axes vs. 235,842 real NIKL learner errors; 99.9% of tag-combination mass covered" },
       { label: "Released corpus (Jul. 2026)", value: "1,436,790 annotated errors across 1,186,269 sentences" },
       { label: "Follow-on research", value: "Led to two HCLT 2026 papers on handwriting error diagnosis and VLM over-correction (see Research)" }
@@ -792,14 +795,15 @@ export const projects: Project[] = [
   {
     id: "malpyeong-writing-2026",
     title: "Korean Essay Scoring — AI Malpyeong",
-    subtitle: "글쓰기 채점 능력 평가 · Multi-stage post-training pipeline",
+    subtitle: "글쓰기 채점 능력 평가 (Multi-stage post-training pipeline)",
     affiliation: "National Institute of Korean Language | Team BUFS_NLP",
     period: "Jul. 2026 – Aug. 2026",
-    result: "19th of 53 teams · Official leaderboard",
+    result: "19th of 53 teams (Official leaderboard)",
+    overview: "An AI essay grader built for the National Institute of Korean Language benchmark that scores Korean essays from 1 to 5 and explains the reasoning behind each grade. Multi-stage post-training improved explanation quality and helped our team rank 19th of 53 teams.",
     summary: {
-      problem: "Score Korean essays from 1–5 across content, organization, and expression while generating rubric-aligned rationales from 2,000 labeled essays.",
-      approach: "Post-trained a score-conditioned Qwen3.5-9B rationale generator via SFT, DPO, and GRPO, benchmarked with a local Qwen3.6-35B judge mirroring the official evaluator.",
-      outcome: "Lifted local judge rationale quality from 4.30 (SFT) to 4.39; Team BUFS_NLP placed 19th of 53 teams on the official leaderboard (RMSE 0.469, Spearman 0.695)."
+      problem: "Score Korean essays from 1 to 5 across content, organization, and expression while writing clear explanations that match the grading rubric, using 2,000 labeled essays.",
+      approach: "Post-trained a score-conditioned Qwen3.5-9B model via SFT, DPO, and GRPO to generate rubric-aligned explanations, benchmarked with a local Qwen3.6-35B judge mirroring the official evaluator.",
+      outcome: "Lifted local judge explanation scores from 4.30 (SFT) to 4.39; Team BUFS_NLP placed 19th of 53 teams on the official leaderboard (RMSE 0.469, Spearman 0.695)."
     },
     context: "Generated rationales must stay faithful to both the essay text and the assigned numeric rubric scores, while the entire inference pipeline must fit on a single 48 GB L40S GPU (≤14B models recommended).",
     decisions: [
@@ -828,10 +832,10 @@ export const projects: Project[] = [
     evidenceSheet: {
       heading: "Evaluation & Leaderboard Summary",
       items: [
-        { label: "Official rank", value: "19th / 53 teams · RMSE 0.4690 · Spearman 0.6950" },
-        { label: "Rationale judge", value: "4.3926 post-trained vs. 4.3039 SFT · 4.2473 base" },
-        { label: "Rubric sub-scores", value: "Domain fit 4.877 · Faithfulness 4.663 · Specificity 4.070" },
-        { label: "Backbone & compute", value: "Qwen3.5-9B (SFT → DPO → GRPO) · 1× L40S 48 GB" }
+        { label: "Official rank", value: "19th / 53 teams (RMSE 0.4690, Spearman 0.6950)" },
+        { label: "Rationale judge", value: "4.3926 post-trained vs. 4.3039 SFT, 4.2473 base" },
+        { label: "Rubric sub-scores", value: "Domain fit 4.877, Faithfulness 4.663, Specificity 4.070" },
+        { label: "Backbone & compute", value: "Qwen3.5-9B (SFT → DPO → GRPO), 1× L40S 48 GB" }
       ],
       caption: "Official NIKL leaderboard metrics (Sept. 2026) alongside 400-essay local Qwen3.6-35B judge comparisons."
     },
@@ -844,10 +848,11 @@ export const projects: Project[] = [
     subtitle: "Evidence-first FDA warning-letter workspace with routed, cited answers",
     affiliation: "Daewoong Foundation Global Scholarship Program | AI & Design Thinking",
     period: "Sept. 2026",
+    overview: "A searchable workspace for pharmaceutical QA teams to review 767 U.S. FDA drug warning letters with linked citations and Korean draft translations. Sending count and date questions to SQL gave 28/28 exact answers and cut initial load time from 24 seconds to under 3 seconds.",
     summary: {
-      problem: "QA teams reviewing lengthy English FDA warning letters risk compliance blind spots when retrieval systems misquote passages, counts, or inspection dates.",
-      approach: "Built an evidence-routed workspace that enforces deterministic FDA Drug corpus filtering, dispatches queries to SQL metadata or cited passages, and validates citations before display.",
-      outcome: "Deployed over 767 FDA drug warning letters; matched independent SQL ground truth on 28/28 count and date queries and cut initial chat load from 24.0 s to 2.6 s."
+      problem: "Pharmaceutical QA teams reviewing lengthy English FDA warning letters risk compliance blind spots when AI search tools misquote passages, counts, or inspection dates.",
+      approach: "Built an evidence-first workspace locked to FDA Drug records that routes count and date questions to PostgreSQL, retrieves cited passages for open-ended queries, and verifies citations before display.",
+      outcome: "Deployed over 767 FDA drug warning letters, matched independent SQL ground truth on 28/28 live count and date queries, and cut initial chat load from 24.0 s to 2.6 s."
     },
     context: "Korean pharmaceutical QA staff frequently cross-reference dense English FDA warning letters where approximate or uncited answers cannot be trusted.",
     decisions: [
@@ -910,10 +915,11 @@ export const projects: Project[] = [
     subtitle: "Low-latency administrative Q&A for foreign residents in South Korea",
     affiliation: "KIRD Real Challenge Program",
     period: "Jun. 2025 – Sept. 2025",
+    overview: "A fast, lightweight multilingual chatbot built to help foreign residents in South Korea understand Korean-only public-service and local government guides while running efficiently on limited hardware.",
     summary: {
-      problem: "Foreign residents in South Korea struggle to navigate Korean-only local government and public-service guidelines.",
-      approach: "Built an end-to-end quantized multilingual RAG pipeline spanning document parsing, dense retrieval, and grounded response generation.",
-      outcome: "Delivered and evaluated the working multilingual prototype under the KIRD Real Challenge Program."
+      problem: "Foreign residents in South Korea often struggle to navigate local government and public-service guidelines that are only available in Korean.",
+      approach: "Built a compact, quantized multilingual search-and-answer pipeline covering document parsing, dense retrieval, and source-grounded response generation.",
+      outcome: "Delivered and evaluated a working multilingual prototype under the KIRD Real Challenge Program."
     },
     context: "The system needed to maintain low inference latency under tight compute constraints while serving accurate answers across multiple languages.",
     decisions: [],
@@ -926,7 +932,7 @@ export const projects: Project[] = [
         { label: "Program", value: "KIRD Real Challenge Program (Jun. – Sept. 2025)" },
         { label: "Pipeline", value: "Document extraction → dense retrieval → grounded generation" },
         { label: "Inference target", value: "Quantized lightweight LLM for low-latency serving" },
-        { label: "Scope & role", value: "Multilingual resident Q&A · end-to-end build & evaluation" }
+        { label: "Scope & role", value: "Multilingual resident Q&A, end-to-end build & evaluation" }
       ],
       caption: "Architecture and delivery scope under the KIRD Real Challenge Program."
     }
@@ -937,10 +943,11 @@ export const projects: Project[] = [
     subtitle: "Do exchange rates and K-culture search interest improve arrival forecasts?",
     affiliation: "Data Analysis & Modeling Project",
     period: "May 2026 – Sept. 2026",
+    overview: "A forecasting study testing whether exchange rates and K-culture search trends help predict next-month tourist arrivals to South Korea. Careful backtesting showed that a simple last-month baseline outperformed more complex models, while adding trend and currency features actually hurt accuracy.",
     summary: {
-      problem: "Evaluate whether K-culture search trends and exchange rates improve one-month-ahead forecasts of international tourist arrivals to South Korea.",
-      approach: "Backtested Ridge, Random Forest, and Gradient Boosting models with expanding-window refits against naive baselines, selecting models strictly on a validation window before holdout testing.",
-      outcome: "A last-month naive baseline won validation and achieved 9.88% holdout WAPE (vs. 28.68% seasonal naive), whereas adding exchange-rate and search-trend features degraded Random Forest accuracy."
+      problem: "Test whether K-culture search trends and exchange rates improve one-month-ahead forecasts of international tourist arrivals to South Korea.",
+      approach: "Backtested Ridge, Random Forest, and Gradient Boosting models with expanding-window refits against simple baselines, locking model choices on a validation window before evaluating the final holdout period.",
+      outcome: "A last-month naive baseline won validation and achieved 9.88% holdout error (WAPE) vs. 28.68% for seasonal naive, whereas adding exchange-rate and search-trend features degraded Random Forest accuracy."
     },
     context: "The series spans only 129 monthly observations (2015–2025), includes a severe COVID-19 structural break near zero arrivals, and relies on normalized search-interest indices rather than raw query volumes.",
     decisions: [
@@ -1000,7 +1007,7 @@ export const educationList: EducationItem[] = [
     gpa: "4.25 / 4.50",
     expectedGraduation: "Feb. 2027",
     highlightPoints: [
-      "GPA: 4.25 / 4.50 · Expected graduation: Feb. 2027",
+      "GPA: 4.25 / 4.50, Expected graduation: Feb. 2027",
       "Double majors in Computer Science and Finance & Economics (8th semester)."
     ],
     details: [
@@ -1030,9 +1037,9 @@ export const recognitions: RecognitionItem[] = [
   {
     id: "rec-gibc-2026",
     title: "Global Innovation Build Challenge V2 — SLM_v2.1",
-    issuer: "GIBC Organizing Team · 1,718 participants across three tracks",
+    issuer: "GIBC Organizing Team (1,718 participants across three tracks)",
     year: "Oct. 2026",
-    badge: "3rd Place (Bronze) · Track 01: Foundational LLM Development",
+    badge: "3rd Place (Bronze), Track 01: Foundational LLM Development",
     sourceUrl: "https://devpost.com/software/slm_v1",
     sourceLabel: "Award on Devpost",
     certificateUrl: "/certificates/GIBC_V2_SLM_v2_1_Bronze_Dave_Maxuell.pdf",
@@ -1041,7 +1048,7 @@ export const recognitions: RecognitionItem[] = [
   {
     id: "rec-malpyeong-2026",
     title: "AI Malpyeong — Korean Writing Assessment",
-    issuer: "National Institute of Korean Language · Team BUFS_NLP",
+    issuer: "National Institute of Korean Language (Team BUFS_NLP)",
     year: "2026",
     badge: "19th of 53 teams on the official leaderboard",
     sourceUrl: "https://kli.korean.go.kr/benchmark/taskOrdtm/taskLeaderBoard.do?taskOrdtmId=205&clCd=ING_TASK&subMenuId=sub04"
@@ -1056,7 +1063,7 @@ export const recognitions: RecognitionItem[] = [
   {
     id: "rec-scholarship",
     title: "Busan Foreign Student Scholarship Recipient",
-    issuer: "Busan Metropolitan City & BUFS · City inclusion & youth initiatives",
+    issuer: "Busan Metropolitan City & BUFS (City inclusion & youth initiatives)",
     year: "Mar. – Nov. 2024",
     badge: "Merit Scholar"
   },
@@ -1116,7 +1123,7 @@ export const certificates: RecognitionItem[] = [
   {
     id: "cert-aiffel-dl",
     title: "End-to-End Deep Learning (딥러닝 한번에 끝내기)",
-    issuer: "AIFFEL Campus · Modulabs ((주) 모두의연구소)",
+    issuer: "AIFFEL Campus, Modulabs ((주) 모두의연구소)",
     year: "Completed",
     badge: "AIFFEL AI Learning System",
     certificateUrl: "https://drive.google.com/file/d/184AS_GqFYK33qzPr4QfVGMuaq2vQD98c/view?usp=sharing",
@@ -1125,7 +1132,7 @@ export const certificates: RecognitionItem[] = [
   {
     id: "cert-aiffel-math",
     title: "AI by Hand: Deep Learning Mathematics with Python (내 손으로 이해하는 딥러닝 기초수학)",
-    issuer: "AIFFEL Campus · Modulabs ((주) 모두의연구소)",
+    issuer: "AIFFEL Campus, Modulabs ((주) 모두의연구소)",
     year: "Completed",
     badge: "AIFFEL AI Learning System",
     certificateUrl: "https://drive.google.com/file/d/1RqpL4i1tCOtc24q5s_DgcDTEadwk3s8G/view?usp=sharing",
@@ -1134,7 +1141,7 @@ export const certificates: RecognitionItem[] = [
   {
     id: "cert-aiffel-mlops",
     title: "MLOps Essentials: Model Deployment to Operations (MLOps의 정석: AI 모델 배포부터 운영까지)",
-    issuer: "AIFFEL Campus · Modulabs ((주) 모두의연구소)",
+    issuer: "AIFFEL Campus, Modulabs ((주) 모두의연구소)",
     year: "Completed",
     badge: "AIFFEL AI Learning System",
     certificateUrl: "https://drive.google.com/file/d/1_y2flKGx9G1N49SX-_ISFBmgQGHVjJgv/view?usp=sharing",
@@ -1143,7 +1150,7 @@ export const certificates: RecognitionItem[] = [
   {
     id: "cert-aiffel-genai-biz",
     title: "Business Survival Strategy in the Generative AI Era (생성AI 시대 비즈니스 생존 전략)",
-    issuer: "AIFFEL Campus · Modulabs ((주) 모두의연구소)",
+    issuer: "AIFFEL Campus, Modulabs ((주) 모두의연구소)",
     year: "Completed",
     badge: "AIFFEL AI Learning System",
     certificateUrl: "https://drive.google.com/file/d/1gsOygqOzmGmyRgZ3w5lCTvYl7ihIcOB0/view?usp=sharing",
@@ -1152,7 +1159,7 @@ export const certificates: RecognitionItem[] = [
   {
     id: "cert-aiffel-ethics",
     title: "AI Ethics & Trustworthy AI Usage (직장인을 위한 AI 윤리: 신뢰할 수 있는 AI 활용법)",
-    issuer: "AIFFEL Campus · Modulabs ((주) 모두의연구소)",
+    issuer: "AIFFEL Campus, Modulabs ((주) 모두의연구소)",
     year: "Completed",
     badge: "AIFFEL AI Learning System",
     certificateUrl: "https://drive.google.com/file/d/1-jquUqkMeSqZTd4U2FsV1DXEl4fvkzE5/view?usp=sharing",

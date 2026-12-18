@@ -70,13 +70,13 @@ function ExperienceEntries({ items }: { items: Experience[] }) {
   return <div className="academic-entries">{items.map(item => <DatedEntry key={item.id} date={item.period}>
     <h3>{item.role}</h3>
     <p className="academic-organization"><InstitutionLogo id={item.id} company={item.company} className="academic-logo" />
-      <span>{item.company}{item.id === 'teaching-assistant' && ' · BUFS'}</span>
+      <span>{item.company}{item.id === 'teaching-assistant' && ', BUFS'}</span>
     </p>
     {item.highlightPoints.length > 0 && <ul className="academic-summary-list">{item.highlightPoints.map(point => <li key={point}>{point}</li>)}</ul>}
     <details className="academic-details"><summary>Work details</summary>
       {item.department && <p>{item.department}</p>}
       <ul>{item.points.map(point => <li key={point}>{point}</li>)}</ul>
-      {item.tools && <p className="academic-muted">{item.tools.join(' · ')}</p>}
+      {item.tools && <p className="academic-muted">{item.tools.join(', ')}</p>}
     </details>
   </DatedEntry>)}</div>;
 }
@@ -112,7 +112,7 @@ export default function AcademicPage() {
     <main className="academic-main">
       <section id="about" className="academic-intro" aria-labelledby="academic-name">
         <h1 id="academic-name">{personalInfo.name}</h1>
-        <p className="academic-subtitle">Undergraduate student · AI research</p>
+        <p className="academic-subtitle">Undergraduate student, AI research</p>
         <figure className="academic-portrait"><img src={portrait} alt="Dave Maxuell" width="960" height="1280" fetchPriority="high" /></figure>
         <p className="academic-email">Email: <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a></p>
         <div className="academic-bio">
@@ -127,7 +127,7 @@ export default function AcademicPage() {
           </ul>
           <p className="academic-about-note">{personalInfo.aboutNote}</p>
         </div>
-        <p className="academic-availability">{personalInfo.status} · <a href={`mailto:${personalInfo.email}`}>Get in touch</a></p>
+        <p className="academic-availability">{personalInfo.status} — <a href={`mailto:${personalInfo.email}`}>Get in touch</a></p>
       </section>
 
       <Section id="education" title="Education" collapsedHint={`${educationList.length} entries`}>
@@ -144,10 +144,10 @@ export default function AcademicPage() {
       </Section>
 
       <Section id="publications" title="Publications" collapsedHint={`${publications.length} papers`}>
-        <p className="academic-section-note">{publications.filter(item => item.authorRole === 'First author').length} first-author works listed · <a href={personalInfo.scholar} {...external}>Google Scholar ↗</a></p>
+        <p className="academic-section-note">{publications.filter(item => item.authorRole === 'First author').length} first-author works listed | <a href={personalInfo.scholar} {...external}>Google Scholar ↗</a></p>
         <div className="academic-publications">{chronologicalPublications.map(paper => <article key={paper.id} className="academic-publication">
           <h3>{paper.paperUrl ? <a href={paper.paperUrl} {...external}>{paper.title}</a> : paper.title}</h3>
-          <p className="academic-author">Dave Maxuell · {paper.authorRole}</p>
+          <p className="academic-author">Dave Maxuell ({paper.authorRole})</p>
           <p className="academic-venue">{paper.conference}</p>
           {paper.status && <p className="academic-result">{paper.status}</p>}
           {paper.award && <p className="academic-result">{paper.award.replace(' 🏆', '')}</p>}
@@ -170,7 +170,7 @@ export default function AcademicPage() {
               ))}
             </div>
             <dl className="academic-metrics">{paper.metrics.map(metric => <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}</dl>
-            <p className="academic-muted">{paper.pages && `Proceedings pp. ${paper.pages} · `}{paper.tags.join(' · ')}</p>
+            <p className="academic-muted">{paper.pages && `Proceedings pp. ${paper.pages} | `}{paper.tags.join(', ')}</p>
           </details>
         </article>)}</div>
       </Section>
@@ -183,14 +183,7 @@ export default function AcademicPage() {
         <div className="academic-entries">{projects.map(project => <DatedEntry key={project.id} date={project.period}>
           <h3>{project.title}</h3>
           {project.result && <p className="academic-result">{project.result}</p>}
-          <div className="academic-breakdown academic-project-brief">
-            {getProjectBrief(project).map(item => (
-              <div key={item.label} className="academic-point">
-                <span className="academic-point-label">{item.label}</span>
-                <p className="academic-point-body">{item.text}</p>
-              </div>
-            ))}
-          </div>
+          <p className="academic-project-overview">{project.overview}</p>
           <div className="academic-links">
             {project.liveUrl && <a href={project.liveUrl} {...external} aria-label={`View project: ${project.title}`}>Live project ↗</a>}
             {project.repositoryUrl && <a className="academic-github-link" href={project.repositoryUrl} {...external} aria-label={`View ${project.title} on GitHub`} title="View on GitHub"><img src="/links/github.svg" alt="" width="18" height="18" /></a>}
@@ -202,6 +195,14 @@ export default function AcademicPage() {
           <details className="academic-details"><summary>Case study</summary>
             {project.subtitle && <p>{project.subtitle}</p>}
             {project.affiliation && <p className="academic-muted">{project.affiliation}</p>}
+            <div className="academic-breakdown academic-project-brief">
+              {getProjectBrief(project).map(item => (
+                <div key={item.label} className="academic-point">
+                  <span className="academic-point-label">{item.label}</span>
+                  <p className="academic-point-body">{item.text}</p>
+                </div>
+              ))}
+            </div>
             <p><strong>Why it is hard.</strong> {project.context}</p>
             {project.decisions.length > 0 && <>
               <p><strong>Key decisions.</strong></p>
@@ -211,7 +212,7 @@ export default function AcademicPage() {
             {project.results.length > 0 && <dl className="academic-metrics">{project.results.map(metric => <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}</dl>}
             {project.limitations && <p><strong>Limitations.</strong> {project.limitations}</p>}
             {project.role && <p><strong>Role.</strong> {project.role}</p>}
-            <p className="academic-muted">{project.tags.join(' · ')}</p>
+            <p className="academic-muted">{project.tags.join(', ')}</p>
           </details>
         </DatedEntry>)}</div>
       </Section>
@@ -231,7 +232,7 @@ export default function AcademicPage() {
 
       <Section id="skills" title="Technical Skills" collapsedHint={`${skillCategories.length - 1} areas`}>
         <div className="academic-tech-stack">{techStackPills.map(tech => <span key={tech.name}><img src={`/tech/${tech.icon}`} alt="" width="24" height="24" loading="lazy" />{tech.name}</span>)}</div>
-        <div className="academic-skills">{skillCategories.filter(skill => skill.id !== 'human-languages').map(skill => <details key={skill.id} className="academic-details"><summary>{skill.title}</summary><p>{skill.items.join(' · ')}</p></details>)}</div>
+        <div className="academic-skills">{skillCategories.filter(skill => skill.id !== 'human-languages').map(skill => <details key={skill.id} className="academic-details"><summary>{skill.title}</summary><p>{skill.items.join(', ')}</p></details>)}</div>
       </Section>
 
       <Section id="languages" title="Languages" collapsedHint={`${languageGroups.length} languages`}>
@@ -253,9 +254,9 @@ export default function AcademicPage() {
       </Section>
 
       <footer className="academic-footer" id="contact">
-        <p>{personalInfo.name} · {personalInfo.location}</p>
-        <p><a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a><span aria-hidden="true"> · </span><a href={`tel:${personalInfo.phone.replace(/[^0-9+]/g, '')}`}>{personalInfo.phone}</a></p>
-        <p><a href={personalInfo.cvUrl} {...external}>View CV ↗</a><span aria-hidden="true"> · </span><a href={portfolioUrl} {...external}>Interactive portfolio ↗</a></p>
+        <p>{personalInfo.name}, {personalInfo.location}</p>
+        <p><a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a><span aria-hidden="true"> | </span><a href={`tel:${personalInfo.phone.replace(/[^0-9+]/g, '')}`}>{personalInfo.phone}</a></p>
+        <p><a href={personalInfo.cvUrl} {...external}>View CV ↗</a><span aria-hidden="true"> | </span><a href={portfolioUrl} {...external}>Interactive portfolio ↗</a></p>
       </footer>
     </main>
   </>;
