@@ -429,46 +429,47 @@ export const publications: Publication[] = [
     id: "pub-kiise-2026",
     paperUrl: "https://jok.kiise.or.kr/digital-library/109632",
     paperSource: "Journal of KIISE",
-    highlight: "Architected a five-stage multilingual multimodal RAG pipeline with Document Virtual Structure (DVS) and answer validation; outperformed the Hybrid RAG baseline on a five-language benchmark (353 pages, 500 QA pairs) by +10.46 pp Answer Correctness, +12.15 pp Relevance, and +11.65 pp Faithfulness.",
+    highlight: "Proposed MDSAR with stage-wise asymmetric Document Virtual Structure (DVS)—injected during embedding and anchor-based context expansion, but excluded from cross-encoder reranking—combined with document-adaptive indexing and dual-query retrieval; beat Hybrid RAG on 5 languages (353 pages, 500 QA) by +10.65 pp Answer Correctness, +13.94 pp Relevance, and +12.55 pp Faithfulness.",
     highlightPoints: [
-      "Built a 5-stage multilingual multimodal RAG pipeline with Document Virtual Structure (DVS) and answer validation.",
-      "Created a 5-language benchmark (353 pages, 2,392 chunks, 500 QA with 50 unanswerable) plus DVS ablations.",
-      "Beat Hybrid RAG by +10.46 pp Answer Correctness, +12.15 pp Relevance, and +11.65 pp Faithfulness."
+      "Proposed asymmetric DVS: injected in embedding and context expansion, excluded from cross-encoder reranking.",
+      "Paired document-adaptive indexing with dual-query retrieval (original + KO translation) and language weights.",
+      "Beat Hybrid RAG by +10.65 pp Correctness, +13.94 pp Relevance, and +12.55 pp Faithfulness across 5 languages."
     ],
-    title: "Multilingual Multimodal RAG System for International Student Support",
-    conference: "KIISE 2026 (Korea Institute of Information Scientists and Engineers)",
+    title: "MDSAR: Multilingual Multimodal Document-Structure-Aware RAG System for International Student Support",
+    conference: "Journal of KIISE (Vol. 53, No. 12, pp. 1463–1475, 2026)",
     year: "2026",
     authorRole: "First author",
     award: "Excellent Paper Award 🏆",
-    abstract: "International students rely on dense, heterogeneous university handbooks and administrative regulations across multiple languages, where flat-chunk Hybrid RAG fragments hierarchical context and hallucinates on unsupported queries. We present a five-stage multilingual multimodal RAG system integrating document-adaptive indexing, Document Virtual Structure (DVS), dual-query hybrid retrieval, cross-encoder reranking, and answer validation. Evaluated on a five-language benchmark (353 pages, 2,392 chunks, 500 QA pairs including 50 unanswerable cases) alongside DVS component ablations, our system outperforms the Hybrid RAG baseline by +10.46 pp in Answer Correctness, +12.15 pp in Answer Relevance, and +11.65 pp in Faithfulness.",
-    summary: "Developed a multilingual multimodal RAG system combining document-adaptive indexing, Document Virtual Structure (DVS), dual-query hybrid retrieval, cross-encoder reranking, and answer validation. Evaluated on a five-language benchmark covering 353 pages, 2,392 chunks, and 500 QA pairs (50 unanswerable), outperforming the Hybrid RAG baseline by +10.46 percentage points in Answer Correctness, +12.15 in Answer Relevance, and +11.65 in Faithfulness, alongside DVS component ablation studies.",
+    abstract: "Administrative information for international students is scattered across multiple institutions and is written predominantly in Korean, which limits multilingual access. This paper proposes a multilingual multimodal retrieval-augmented generation system for international-student administrative support, termed Multilingual Document-Structure-Aware RAG (MDSAR). Its central design represents document hierarchy as a Document Virtual Structure (DVS) and uses this structural signal asymmetrically across retrieval stages: DVS is injected during embedding and context expansion but excluded from cross-encoder reranking. MDSAR further combines document-type-adaptive indexing with dual-query retrieval that uses both the original query and its Korean translation. Experiments on a document-grounded evaluation set covering four official document domains and five languages—Korean, English, Indonesian, Vietnamese, and Uzbek—showed that MDSAR improved Recall@10/20 as well as answer correctness, relevance, and faithfulness over vanilla and hybrid RAG. Stage-wise ablation results indicated that applying DVS selectively according to the objective of each retrieval stage was more effective than injecting it uniformly across all stages.",
+    summary: "Proposed MDSAR (Multilingual Document-Structure-Aware RAG), whose core contribution is stage-wise asymmetric use of Document Virtual Structure (DVS): injecting lightweight hierarchical paths during BGE-M3 embedding and anchor-based context expansion while excluding them from cross-encoder reranking so metadata does not dilute query–body matching. Combined with document-type-adaptive multimodal indexing, dual-query retrieval (original + Korean translation with English pivot for Uzbek and language-adaptive dense/sparse weights), and validation-loop generation. Evaluated across 4 official domains and 5 languages (353 pages, 2,392 chunks, 500 QA including 50 unanswerable), MDSAR beat Hybrid RAG by +10.65 pp Answer Correctness (0.5466), +13.94 pp Answer Relevance (0.6318), and +12.55 pp Faithfulness (0.6953), with +5.31 to +17.57 pp correctness gains across all 5 languages; stage-wise ablations showed removing DVS at embedding dropped correctness −4.11 pp while injecting DVS uniformly into reranking hurt performance.",
     explanation: {
-      problem: "Flat-chunk Hybrid RAG fragments multilingual university handbooks and hallucinates on unsupported policy questions.",
-      approach: "Combined document-adaptive indexing, Document Virtual Structure (DVS), dual-query retrieval, cross-encoder reranking, and answer validation.",
-      evaluation: "Benchmarked across 5 languages (353 pages, 2,392 chunks, 500 QA including 50 unanswerable) with DVS ablations.",
-      results: "Outperformed Hybrid RAG by +10.46 pp Correctness, +12.15 pp Relevance, and +11.65 pp Faithfulness (KIISE Excellent Paper)."
+      problem: "Administrative guidance for international students is scattered across heterogeneous Korean PDFs, where flat-chunk Hybrid RAG loses hierarchy and suffers cross-lingual retrieval mismatch.",
+      approach: "Represented document hierarchy as Document Virtual Structure (DVS) and applied it asymmetrically—injected at embedding and anchor-based context expansion, excluded from cross-encoder reranking—paired with adaptive indexing, dual-query retrieval with language-adaptive weights, and answer validation.",
+      evaluation: "Evaluated on 4 official domains across 5 languages (353 pages, 2,392 chunks, 500 QA including 50 unanswerable) against Vanilla/Hybrid RAG plus stage-wise DVS ablations and per-language analysis.",
+      results: "Beat Hybrid RAG by +10.65 pp Correctness (0.5466), +13.94 pp Relevance (0.6318), +12.55 pp Faithfulness (0.6953), and +2.72 pp Recall@20, with +5.31 to +17.57 pp gains across all 5 languages; removing DVS at embedding dropped Correctness −4.11 pp while uniform DVS in reranking hurt performance.",
+      limitations: "Regex-based DVS extraction limits transfer to unseen document layouts, evaluation covered 4 official documents (500 QA) without external-institution transfer or live logs, and higher Recall traded off lower MRR."
     },
     metrics: [
-      { label: "Answer Correctness (vs. Hybrid RAG)", value: "+10.46 pp" },
-      { label: "Answer Relevance (vs. Hybrid RAG)", value: "+12.15 pp" },
-      { label: "Faithfulness (vs. Hybrid RAG)", value: "+11.65 pp" },
+      { label: "Answer Correctness (vs. Hybrid)", value: "0.5466 (+10.65 pp)" },
+      { label: "Answer Relevance (vs. Hybrid)", value: "0.6318 (+13.94 pp)" },
+      { label: "Faithfulness (vs. Hybrid)", value: "0.6953 (+12.55 pp)" },
       { label: "5-Language Benchmark", value: "353 pages · 2,392 chunks · 500 QA (50 unanswerable)" }
     ],
     figures: [
       {
         src: "/papers/kiise2026-rag-retrieval.webp",
         label: "Retrieval",
-        alt: "MDSAR retrieval pipeline: language detection selects dense and sparse weights for Korean, English, Vietnamese, Indonesian, and Uzbek; the query searches 2,392 chunks indexed with Document Virtual Structure; a cross-encoder reranks the top 50 to 5; DVS expansion grows them to 10 before generation",
-        caption: "Figure 2. Language-weighted hybrid search, cross-encoder reranking from 50 to 5, and DVS expansion to 10."
+        alt: "MDSAR retrieval pipeline: language detection selects dense and sparse weights for Korean, English, Vietnamese, Indonesian, and Uzbek; the query searches 2,392 chunks indexed with Document Virtual Structure; a cross-encoder reranks the top 50 to 5 without DVS injection; DVS expansion grows them to 10 before generation",
+        caption: "Figure 2. Language-weighted dual-query hybrid search, non-DVS cross-encoder reranking (50 → 5), and DVS expansion to 10."
       },
       {
         src: "/papers/kiise2026-rag-indexing.webp",
         label: "Indexing",
         alt: "Document indexing pipeline: academic, visa, finance, and insurance PDFs go through PDF type detection, Docling item iteration, document-specific post-processing, chunking with header-preserving tables and Kiwi sentence splitting, and BGE-M3 hybrid embedding into a vector database",
-        caption: "Figure 1. Indexing: PDF type detection, Docling parsing, per-document clean-up, chunking, and BGE-M3 embedding."
+        caption: "Figure 1. Document-adaptive indexing: PDF type detection, Docling parsing, DVS extraction, chunking, and BGE-M3 embedding."
       }
     ],
-    tags: ["Multimodal RAG", "Document Virtual Structure (DVS)", "Dual-Query Hybrid Retrieval", "Cross-Encoder Reranking", "Ablation Study"]
+    tags: ["MDSAR", "Asymmetric DVS", "Document-Adaptive Indexing", "Dual-Query Hybrid Retrieval", "Stage-Wise Ablation"]
   },
   {
     id: "pub-hclt-2025",

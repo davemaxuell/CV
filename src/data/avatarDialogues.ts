@@ -217,9 +217,9 @@ export const avatarDialogues: Record<string, AvatarDialogue> = {
   'publication:pub-kiise-2026': {
     label: 'Multilingual RAG paper',
     lines: [
-      "My first-author KIISE paper studied multilingual student support and received an Excellent Paper Award in 2026.",
-      "I combined document-adaptive indexing, retrieval, reranking, and answer validation in this paper. Each stage tackles a different source of mistakes.",
-      "I evaluated this system on a five-language benchmark covering 353 pages. The paper reports gains in correctness, relevance, and faithfulness.",
+      "My first-author Journal of KIISE paper introduces MDSAR, applying Document Virtual Structure asymmetrically across retrieval stages.",
+      "I inject DVS during embedding and context expansion, but leave it out of cross-encoder reranking—ablations confirmed that beats uniform injection.",
+      "Across five languages and 353 pages, MDSAR beat Hybrid RAG by +10.65 pp correctness, +13.94 pp relevance, and +12.55 pp faithfulness.",
     ],
   },
   'publication:pub-hclt-2025': {
