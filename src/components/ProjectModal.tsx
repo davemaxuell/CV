@@ -19,7 +19,10 @@ export const ProjectModal = ({ project, onClose }: { project: Project; onClose: 
       onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
       <div data-avatar-context={`project:${project.id}`} className="project-document">
         <button className="document-close" onClick={onClose} aria-label="Close modal"><X size={18} /></button>
-        <p className="document-meta">{project.period}{project.affiliation && ` | ${project.affiliation}`}</p>
+        <p className="document-meta">
+          <span className="document-affiliation">{project.affiliation ?? ""}</span>
+          <span className="document-date">{project.period}</span>
+        </p>
         <h2>{project.title}</h2>
         {project.result && <p className="project-result">{project.result}</p>}
         {project.subtitle && <p className="case-subtitle">{project.subtitle}</p>}

@@ -34,8 +34,10 @@ const ProjectCard = ({ project: p, onSelectProject }: { project: Project; onSele
       ) : null}
       <div className="project-copy">
         <div className="project-header">
-          <p className="project-period">{p.period}</p>
-          <h3>{p.title}</h3>
+          <div className="project-title-row">
+            <h3>{p.title}</h3>
+            <p className="project-period">{p.period}</p>
+          </div>
           {p.result && <p className="project-result">{p.result}</p>}
         </div>
         <ul className="project-overview">

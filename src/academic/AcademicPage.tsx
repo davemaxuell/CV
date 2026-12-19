@@ -62,13 +62,20 @@ function Section({
   </section>;
 }
 
-function DatedEntry({ date, children }: { date: string; children: ReactNode }) {
-  return <article className="academic-entry"><div className="academic-date">{date}</div><div className="academic-entry-body">{children}</div></article>;
+function DatedEntry({ date, title, children }: { date: string; title: ReactNode; children: ReactNode }) {
+  return (
+    <article className="academic-entry">
+      <div className="academic-entry-head">
+        <h3>{title}</h3>
+        {date && <span className="academic-date">{date}</span>}
+      </div>
+      <div className="academic-entry-body">{children}</div>
+    </article>
+  );
 }
 
 function ExperienceEntries({ items }: { items: Experience[] }) {
-  return <div className="academic-entries">{items.map(item => <DatedEntry key={item.id} date={item.period}>
-    <h3>{item.role}</h3>
+  return <div className="academic-entries">{items.map(item => <DatedEntry key={item.id} date={item.period} title={item.role}>
     <p className="academic-organization"><InstitutionLogo id={item.id} company={item.company} className="academic-logo" />
       <span>{item.company}{item.id === 'teaching-assistant' && ', BUFS'}</span>
     </p>
@@ -131,8 +138,7 @@ export default function AcademicPage() {
       </section>
 
       <Section id="education" title="Education" collapsedHint={`${educationList.length} entries`}>
-        <div className="academic-entries">{educationList.map(item => <DatedEntry key={item.id} date={item.period}>
-          <h3>{item.degree}</h3>
+        <div className="academic-entries">{educationList.map(item => <DatedEntry key={item.id} date={item.period} title={item.degree}>
           <p className="academic-organization"><InstitutionLogo id={item.id} company={item.institution} className="academic-logo" /><span>{item.institution}</span></p>
           {item.highlightPoints.length > 0 && <ul className="academic-summary-list">{item.highlightPoints.map(point => <li key={point}>{point}</li>)}</ul>}
           <details className="academic-details"><summary>Program details</summary><ul>{item.details.map(detail => <li key={detail}>{detail}</li>)}</ul></details>
@@ -146,7 +152,10 @@ export default function AcademicPage() {
       <Section id="publications" title="Publications" collapsedHint={`${publications.length} papers`}>
         <p className="academic-section-note">{publications.filter(item => item.authorRole === 'First author').length} first-author works listed | <a href={personalInfo.scholar} {...external}>Google Scholar ↗</a></p>
         <div className="academic-publications">{chronologicalPublications.map(paper => <article key={paper.id} className="academic-publication">
-          <h3>{paper.paperUrl ? <a href={paper.paperUrl} {...external}>{paper.title}</a> : paper.title}</h3>
+          <div className="academic-entry-head">
+            <h3>{paper.paperUrl ? <a href={paper.paperUrl} {...external}>{paper.title}</a> : paper.title}</h3>
+            <span className="academic-date">{paper.year}</span>
+          </div>
           <p className="academic-author">Dave Maxuell ({paper.authorRole})</p>
           <p className="academic-venue">{paper.conference}</p>
           {paper.status && <p className="academic-result">{paper.status}</p>}
@@ -180,8 +189,7 @@ export default function AcademicPage() {
       </Section>
 
       <Section id="projects" title="Projects" collapsedHint={`${projects.length} projects`}>
-        <div className="academic-entries">{projects.map(project => <DatedEntry key={project.id} date={project.period}>
-          <h3>{project.title}</h3>
+        <div className="academic-entries">{projects.map(project => <DatedEntry key={project.id} date={project.period} title={project.title}>
           {project.result && <p className="academic-result">{project.result}</p>}
           <ul className="academic-summary-list academic-project-overview">{project.overview.map(point => <li key={point}>{point}</li>)}</ul>
           <div className="academic-links">
@@ -218,8 +226,8 @@ export default function AcademicPage() {
       </Section>
 
       <Section id="recognition" title="Awards & Recognition" collapsedHint={`${recognitions.length} awards`}>
-        <div className="academic-entries">{recognitions.map(item => <DatedEntry key={item.id} date={item.year}>
-          <h3>{item.title}</h3><p>{item.issuer}</p>
+        <div className="academic-entries">{recognitions.map(item => <DatedEntry key={item.id} date={item.year} title={item.title}>
+          <p className="academic-muted">{item.issuer}</p>
           {item.badge && <p className="academic-result">{item.badge}</p>}
           {(item.sourceUrl || item.certificateUrl) && (
             <div className="academic-links">
@@ -239,16 +247,16 @@ export default function AcademicPage() {
         <div className="academic-entries academic-languages">
           {languageGroups.map(({ language, credentials }) => (
             <article key={language} className="academic-entry academic-language-entry">
-              <div className="academic-date academic-language-label">{language}</div>
               <div className="academic-entry-body">
                 <ul className="academic-language-list">
-                  {credentials.map(item => (
+                  {credentials.map((item, index) => (
                     <li key={item.id} className="academic-language-item">
+                      {index === 0 ? <h3 className="academic-language-label">{language}</h3> : <span className="academic-language-spacer" aria-hidden="true" />}
                       <span className="academic-language-main">
-                        <strong className="academic-language-credential">{item.credential}</strong>
+                        <span className="academic-language-credential">{item.credential}</span>
                         {item.issuer && <span className="academic-muted">{item.issuer}</span>}
                       </span>
-                      {item.year && <span className="academic-language-year">{item.year}</span>}
+                      {item.year && <span className="academic-date academic-language-year">{item.year}</span>}
                     </li>
                   ))}
                 </ul>
@@ -259,8 +267,8 @@ export default function AcademicPage() {
       </Section>
 
       <Section id="certificates" title="Course Completion Certificates" collapsedHint={`${certificates.length} certificates`}>
-        <div className="academic-entries">{certificates.map(item => <DatedEntry key={item.id} date={item.year}>
-          <h3>{item.title}</h3><p>{item.issuer}</p>
+        <div className="academic-entries">{certificates.map(item => <DatedEntry key={item.id} date={item.year} title={item.title}>
+          <p className="academic-muted">{item.issuer}</p>
           {item.badge && <p className="academic-result">{item.badge}</p>}
           {item.certificateUrl && (
             <div className="academic-links">

@@ -128,6 +128,26 @@ with sync_playwright() as p:
             image.scroll_into_view_if_needed()
             expect(image).to_have_js_property('complete', True)
             assert image.evaluate('(i)=>i.naturalWidth>0'), image.get_attribute('src')
+        assert page.locator('#publications .academic-date').count() == 4
+        date_styles = page.evaluate('''() => Array.from(new Set(Array.from(document.querySelectorAll('.academic-date')).map((el) => {
+            const cs = getComputedStyle(el);
+            return `${cs.fontFamily}|${cs.fontSize}|${cs.fontWeight}|${cs.color}`;
+        })))''')
+        assert len(date_styles) == 1, (width, date_styles)
+        title_styles = page.evaluate('''() => Array.from(new Set(Array.from(document.querySelectorAll('.academic-entry-head h3, .academic-language-label')).map((el) => {
+            const cs = getComputedStyle(el);
+            return `${cs.fontFamily}|${cs.fontSize}|${cs.fontWeight}|${cs.color}`;
+        })))''')
+        assert len(title_styles) == 1, (width, title_styles)
+        if width >= 810:
+            right_check = page.evaluate('''() => Array.from(document.querySelectorAll('.academic-entry-head')).map((head) => {
+                const date = head.querySelector('.academic-date');
+                if (!date) return null;
+                const hr = head.getBoundingClientRect();
+                const dr = date.getBoundingClientRect();
+                return { topGap: dr.top - hr.top, rightGap: hr.right - dr.right };
+            }).filter(Boolean)''')
+            assert all(c['topGap'] <= 12 and c['rightGap'] <= 2 for c in right_check), right_check
         for date in page.locator('.academic-date').all():
             assert date.evaluate('(e)=>getComputedStyle(e).whiteSpace==="nowrap" && e.scrollWidth<=e.clientWidth'), date.inner_text()
 

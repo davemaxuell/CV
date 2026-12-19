@@ -213,6 +213,44 @@ with sync_playwright() as p:
         page.screenshot(path=str(OUT/f'page-{width}.png'),full_page=True)
         assert '\u00b7' not in page.locator('body').inner_text(), 'Unexpected middle dot in rendered text'
         assert page.evaluate("() => !Array.from(document.querySelectorAll('*')).some(el => getComputedStyle(el, '::before').content.includes('\\u00b7') || getComputedStyle(el, '::after').content.includes('\\u00b7'))"), 'Unexpected middle dot in CSS pseudo-element'
+        unity = page.evaluate('''() => {
+            const pick = (sel) => Array.from(document.querySelectorAll(sel)).map((el) => {
+                const cs = getComputedStyle(el);
+                return `${cs.fontFamily}|${cs.fontSize}|${cs.fontWeight}|${cs.color}`;
+            });
+            return {
+                dateStyles: Array.from(new Set(pick('.resume-date, .project-period, .recognition-date, .language-year'))),
+                titleStyles: Array.from(new Set(pick('.resume-title, .project-copy h3, .recognition-heading h3, .language-name'))),
+            };
+        }''')
+        assert len(unity['dateStyles']) == 1, (width, unity['dateStyles'])
+        assert len(unity['titleStyles']) == 1, (width, unity['titleStyles'])
+        if width >= 1000:
+            date_positions = page.evaluate('''() => {
+                const checks = [];
+                const checkRow = (sel, dateSel, boxSel) => {
+                    for (const row of document.querySelectorAll(sel)) {
+                        const date = row.querySelector(dateSel);
+                        const box = boxSel ? row.querySelector(boxSel) : row;
+                        if (!date || !box) continue;
+                        const dr = date.getBoundingClientRect();
+                        const br = box.getBoundingClientRect();
+                        checks.push({
+                            sel,
+                            topGap: dr.top - br.top,
+                            rightGap: br.right - dr.right,
+                        });
+                    }
+                };
+                checkRow('#experience .resume-row', '.resume-date', null);
+                checkRow('#publications .resume-row', '.resume-date', null);
+                checkRow('#education .resume-row', '.resume-date', null);
+                checkRow('#projects .project-card', '.project-period', null);
+                checkRow('#recognition .recognition-row', '.recognition-date', null);
+                checkRow('#certificates .recognition-row', '.recognition-date', null);
+                return checks;
+            }''')
+            assert all(c['topGap'] <= 24 and c['rightGap'] <= 48 for c in date_positions), date_positions
         assert not errors, errors
         print(json.dumps({'width':width,'layout':'pass','fonts':'pass','logos':'pass','accordion':'pass','project_grid':'pass','visible_evidence':'pass','dialogs':'pass','cv_link':'pass'}),flush=True)
         page.close()

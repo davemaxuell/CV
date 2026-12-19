@@ -39,7 +39,13 @@ export const ResumeRow = ({
       >
         {icon && <span className="resume-logo">{icon}</span>}
         <span className="resume-heading">
-          <span className="resume-title">{title}</span>
+          <span className="resume-head-row">
+            <span className="resume-title">{title}</span>
+            <span className="resume-meta-corner">
+              <span className="resume-date">{date}</span>
+              <ChevronDown className="resume-chevron" size={14} aria-hidden="true" />
+            </span>
+          </span>
           <span className="resume-subtitle">{subtitle}</span>
           {status && <span className="resume-status">{status}</span>}
           {award && <span className="resume-award">{award}</span>}
@@ -57,8 +63,6 @@ export const ResumeRow = ({
             summary && <span className="resume-summary">{summary}</span>
           )}
         </span>
-        <span className="resume-date">{date}</span>
-        <ChevronDown className="resume-chevron" size={14} aria-hidden="true" />
       </button>
       {action && <div className="resume-action">{action}</div>}
       <AnimatePresence initial={false}>

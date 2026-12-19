@@ -23,8 +23,7 @@ const CredentialSection = ({
         <article key={r.id} data-avatar-context={`recognition:${r.id}`} className="recognition-row">
           <div className="recognition-heading">
             <h3>{r.title}</h3>
-            <span className="dot-leader" />
-            <span>{r.year}</span>
+            <span className="recognition-date">{r.year}</span>
           </div>
           <p>
             {r.issuer}
